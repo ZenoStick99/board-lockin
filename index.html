@@ -280,6 +280,79 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
  .tabs{margin-bottom:14px}
 }
 
+
+/* Mobile header compactness + reliable sticky navigation */
+@media(max-width:700px){
+ html{overflow-x:clip!important}
+ body{overflow-x:clip!important}
+ header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:9px;
+  row-gap:7px;
+  padding:11px 12px 10px!important;
+ }
+ .header-copy{grid-column:1;grid-row:1;min-width:0}
+ .header-copy>small{font-size:7px;padding:3px 6px;letter-spacing:.1em}
+ .header-copy h1{font-size:clamp(19px,5.7vw,24px)!important;line-height:1.08;margin:5px 0 0!important;white-space:nowrap;letter-spacing:-.04em}
+ .header-copy p{display:none!important}
+ .header-tools{display:contents!important}
+ .board-countdown{
+  grid-column:2;grid-row:1;
+  width:clamp(154px,47vw,190px);
+  min-width:0;
+  padding:6px 7px;
+  border-radius:9px;
+ }
+ .countdown-label{font-size:7px;letter-spacing:.07em;white-space:nowrap}
+ .countdown-units{gap:3px;margin:4px 0 2px}
+ .countdown-units b{font-size:17px;line-height:1}
+ .countdown-units span{font-size:7px;margin-top:3px;letter-spacing:.04em}
+ .countdown-date{font-size:8px;line-height:1.2}
+ #accountActions{
+  grid-column:1/-1;grid-row:2;
+  width:100%;min-width:0;
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:8px;
+ }
+ .account-welcome{align-items:flex-start;gap:0}
+ .account-welcome-label{font-size:8px}
+ .account-username{font-size:11px;max-width:150px}
+ #accountActions button{padding:5px 9px;font-size:10px}
+ /* Keep the navigation attached to the viewport while the page scrolls. */
+ .tabs{
+  position:sticky!important;
+  top:0!important;
+  z-index:1500!important;
+  isolation:isolate;
+  display:flex;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin:0 -12px 13px!important;
+  padding:7px 12px 8px!important;
+  min-height:54px;
+  background:rgba(243,246,250,.98)!important;
+  border-bottom:1px solid #d7e0ea;
+  box-shadow:0 5px 14px #14264018;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  overscroll-behavior-x:contain;
+ }
+ .tabs button{flex:0 0 auto;min-height:38px;padding:7px 11px;font-size:11px}
+}
+@media(max-width:380px){
+ header{column-gap:6px;padding-inline:9px!important}
+ .header-copy h1{font-size:19px!important}
+ .board-countdown{width:154px}
+ .countdown-label{font-size:6.5px}
+ .countdown-units b{font-size:16px}
+ .countdown-date{font-size:7px}
+ .tabs{margin-left:-10px!important;margin-right:-10px!important;padding-left:10px!important;padding-right:10px!important}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
