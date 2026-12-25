@@ -151,6 +151,10 @@ main.wrap{min-height:calc(100vh - 110px)}
 .day-locked>div:last-child{opacity:.68}.day-locked .task{background:#f7f8fa;border-style:dashed}.day-locked .task input{cursor:not-allowed}
 #daily .grid .card{border:1px solid #e4eaf1;background:#f8fafc;padding:12px 14px}
 
+/* Mandatory first-login onboarding page */
+.onboarding-screen{display:none;min-height:100vh;padding:24px 16px;background:radial-gradient(ellipse at 12% 8%,#24415f 0,transparent 38%),linear-gradient(135deg,#0b1728,#142640 58%,#1c344e);color:var(--ink);place-items:start center}
+.onboarding-shell{width:min(100%,920px)}.onboarding-brand{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 0 20px}.onboarding-card{background:#fff;border:1px solid #ffffff45;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 80px #0005}.onboarding-card h1{font-size:clamp(25px,4vw,32px);margin:8px 0}.setup-section-title{font-size:14px;margin:22px 0 10px;color:#263b56}.setup-chapters-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.setup-chapters-heading p{margin:4px 0}.setup-progress{font-size:12px;font-weight:750;color:#18776f;background:#e7f6f3;border-radius:9px;padding:8px 11px}.setup-required-note{text-align:center;font-size:11px;color:var(--muted);margin:12px 0 0}
+@media(max-width:600px){.onboarding-screen{padding:14px 10px}.onboarding-card{border-radius:16px}.onboarding-brand{margin:4px 0 14px}}
 /* PCM/PCB chapter check-in */
 .stream-overlay{position:fixed;inset:0;z-index:1200;background:#081321c9;backdrop-filter:blur(7px);display:none;place-items:center;padding:18px}.stream-card{width:min(100%,560px);background:#fff;border-radius:22px;padding:30px;box-shadow:0 28px 90px #0006}.stream-card h2{font-size:25px;margin:8px 0;color:var(--ink)}.stream-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.stream-option{border:1px solid #dfe7ef;background:#f8fafc;border-radius:15px;padding:20px;text-align:left;cursor:pointer;color:var(--ink)}.stream-option b{display:block;font-size:20px;margin-bottom:5px}.stream-option span{font-size:12px;color:var(--muted)}.stream-option.selected{border:2px solid #168b91;background:#eaf7f5}.stream-continue{width:100%;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:13px;font-weight:750;cursor:pointer}.stream-continue:disabled{opacity:.45;cursor:not-allowed}.chapter-subject{border:1px solid #e4eaf1;border-radius:15px;padding:15px;margin:14px 0;background:#fbfcfe}.chapter-subject-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.chapter-subject-head h3{margin:0}.chapter-stats{font-size:12px;color:var(--muted)}.chapter-row{display:grid;grid-template-columns:minmax(170px,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #edf0f4}.chapter-name{font-weight:600;font-size:13px}.chapter-statuses{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.chapter-status{border:1px solid #dfe6ed;background:#fff;color:#536276;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:750;cursor:pointer}.chapter-status.complete.active{background:#e6f6ee;border-color:#a9ddc2;color:#176c45}.chapter-status.partial.active{background:#fff4df;border-color:#efd39b;color:#8c6018}.chapter-status.incomplete.active{background:#fff0ef;border-color:#f0c3c0;color:#a34440}.chapter-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.chapter-toolbar button{border:1px solid #dfe6ed;background:#fff;border-radius:9px;padding:8px 11px;color:var(--ink);cursor:pointer;font-weight:650}.chapter-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.chapter-summary .card{margin:0;padding:10px}.chapter-summary .metric{font-size:20px}.chapter-legend{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chapter-legend span{border-radius:8px;padding:5px 8px;font-size:10px;font-weight:750}.chapter-legend .c{background:#e6f6ee;color:#176c45}.chapter-legend .p{background:#fff4df;color:#8c6018}.chapter-legend .i{background:#fff0ef;color:#a34440}@media(max-width:620px){.stream-options{grid-template-columns:1fr}.stream-card{padding:23px}.chapter-row{grid-template-columns:1fr;gap:8px}.chapter-statuses{justify-content:flex-start}.chapter-summary{grid-template-columns:1fr 1fr}}
 </style></head><body>
@@ -177,6 +181,27 @@ main.wrap{min-height:calc(100vh - 110px)}
       <div class="login-footnote"><span class="secure-dot"></span> Your progress is saved to your private account.</div>
     </div>
     <div class="login-bottom">FOCUS ON THE WORK. TRACK THE PROGRESS.</div>
+  </div>
+</section>
+<section id="onboardingScreen" class="onboarding-screen">
+  <div class="onboarding-shell">
+    <div class="onboarding-brand"><div class="brand-mark">BL</div><div><div class="brand-name">BOARD LOCK-IN</div><div class="brand-caption">ACCOUNT SETUP · CLASS XII 2027</div></div></div>
+    <div class="onboarding-card">
+      <div class="eyebrow">ONE-TIME SETUP</div>
+      <h1>Set up your study tracker</h1>
+      <p class="muted">Choose your stream, then select a status for every chapter. You must complete this step before opening your planner.</p>
+      <h3 class="setup-section-title">01 · Choose your stream</h3>
+      <div class="stream-options">
+        <button type="button" class="stream-option setup-stream-option" data-stream="PCM"><b>PCM</b><span>Physics · Chemistry · Mathematics</span></button>
+        <button type="button" class="stream-option setup-stream-option" data-stream="PCB"><b>PCB</b><span>Physics · Chemistry · Biology</span></button>
+      </div>
+      <div class="setup-chapters-heading"><div><h3 class="setup-section-title">02 · Chapter check-ins</h3><p class="muted">Choose one status for each chapter.</p></div><div id="setupProgress" class="setup-progress">Choose a stream to begin</div></div>
+      <div class="chapter-legend"><span class="c">Fully complete</span><span class="p">Partially complete</span><span class="i">Incomplete</span></div>
+      <div class="chapter-summary" id="setupChapterSummary"></div>
+      <div id="setupChapterList"><p class="muted">Your chapter list will appear after selecting PCM or PCB.</p></div>
+      <button id="finishSetupBtn" class="stream-continue" type="button" disabled>Complete setup and open planner</button>
+      <p class="setup-required-note">All chapters require a status before you can continue. Your choices are saved to your account.</p>
+    </div>
   </div>
 </section>
 <div id="usernameExistsModal" class="notice-overlay" role="dialog" aria-modal="true" aria-labelledby="usernameExistsTitle" style="display:none">
@@ -285,7 +310,7 @@ const chapterSubjects={
 };
 const key='boardLockinV2';let state={};let cloudReady=false;
 function setPlannerLocked(locked){
-  document.querySelectorAll('#days input,#subjectlist input,#chapterList button,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
+  document.querySelectorAll('#days input,#subjectlist input,#chapterList button,#setupChapterList button,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
   document.getElementById('plannerLockNotice').style.display=locked?'block':'none';
 }
 function save(){if(!cloudReady){setAuthStatus('Sign in to save progress to your account.');return}update();queueCloudSave()}
@@ -299,8 +324,8 @@ function tick(k,v){if(!cloudReady){setAuthStatus('Sign in to check in and save p
 function update(){let total=144,done=0,full=0;for(let i=0;i<48;i++){let n=0;for(let j=0;j<3;j++)if(checked('d'+i+'s'+j)){done++;n++}if(n===3)full++}let p=Math.round(done/total*100);document.getElementById('percent').textContent=p+'%';document.getElementById('overallbar').style.width=p+'%';document.getElementById('done').textContent=done+' / 144';document.getElementById('daysdone').textContent=full+' / 48';let next=schedule.findIndex((x,i)=>[0,1,2].some(j=>!checked('d'+i+'s'+j)));document.getElementById('nextday').textContent=next<0?'All slots checked':schedule[next][0]}
 function renderDays(){const f=document.querySelector('.filter button.active')?.dataset.filter||'all',q=document.getElementById('search').value.toLowerCase(),today=indiaDateKey();let backlog=0,locked=0;for(let i=0;i<schedule.length;i++){if(dateStatus(i)==='future')locked++;if(dateStatus(i)==='past')for(let j=0;j<3;j++)if(!checked('d'+i+'s'+j))backlog++}document.getElementById('indiaToday').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}).format(new Date());document.getElementById('backlogCount').textContent=backlog;document.getElementById('lockedDays').textContent=locked;document.getElementById('days').innerHTML=schedule.map((d,i)=>{const tasks=[...d.slice(1),'Recall / questions / error correction'],status=dateStatus(i),n=tasks.filter((_,j)=>checked('d'+i+'s'+j)).length,pending=3-n,match=(d.join(' ')+' '+(i+1)).toLowerCase().includes(q);if(!match||(f==='todo'&&n===3)||(f==='done'&&n!==3)||(f==='backlog'&&(status!=='past'||n===3)))return '';const label=status==='future'?'UPCOMING DAY TASK · unlocks '+planDateKey(i):status==='today'?'TODAY\'S TASK':pending&&status==='past'?'BACKLOG · '+pending+' pending':'PAST DATE · OPEN';const tasksHtml=tasks.map((t,j)=>'<label class="task"><input type="checkbox" data-k="d'+i+'s'+j+'" '+(checked('d'+i+'s'+j)?'checked':'')+(status==='future'?' disabled':'')+'><span>'+t+'</span></label>').join('');return '<div class="day '+(status==='future'?'day-locked':'')+'"><div class="date">'+d[0]+'<div class="muted">'+n+'/3 complete</div><div class="day-status '+(status==='future'?'locked':status==='today'?'today':pending?'backlog':'past')+'">'+label+'</div></div><div>'+tasksHtml+'</div></div>'}).join('')||'<p class="muted">No matching days.</p>';document.querySelectorAll('#days input').forEach(el=>el.addEventListener('change',e=>{tick(e.target.dataset.k,e.target.checked);renderDays()}))}
 function renderSubjects(){const active=state.stream==='PCB'?['Physics','Chemistry','Biology','English','Practical / Viva']:['Physics','Chemistry','Math','English','Practical / Viva'];document.getElementById('subjectlist').innerHTML=active.map(s=>[s,subjects[s]||chapterSubjects[s]]).map(([s,items])=>'<div class="subject"><h3>'+s+'</h3>'+items.map((t,i)=>{let k='sub'+s+i;return '<label><input type="checkbox" data-k="'+k+'" '+(checked(k)?'checked':'')+'> '+t+'</label>'}).join('')+'</div>').join('');document.querySelectorAll('#subjectlist input').forEach(el=>el.addEventListener('change',e=>tick(e.target.dataset.k,e.target.checked)))}
-function renderChapterTracker(){
- const stream=state.stream,list=document.getElementById('chapterList'),summary=document.getElementById('chapterSummary');
+function renderChapterTracker(listId='chapterList',summaryId='chapterSummary'){
+ const stream=state.stream,list=document.getElementById(listId),summary=document.getElementById(summaryId);
  if(!stream){list.innerHTML='<p class="muted">Choose PCM or PCB to load your chapter list.</p>';summary.innerHTML='';return}
  const selected=stream==='PCM'?['Physics','Chemistry','Math']:['Physics','Chemistry','Biology'];
  const totals={complete:0,partial:0,incomplete:0,unset:0};let html='';
@@ -315,9 +340,47 @@ function renderChapterTracker(){
  });
  summary.innerHTML='<div class="card"><div class="muted">Fully complete</div><div class="metric">'+totals.complete+'</div></div><div class="card"><div class="muted">Partially complete</div><div class="metric">'+totals.partial+'</div></div><div class="card"><div class="muted">Incomplete</div><div class="metric">'+totals.incomplete+'</div><div class="muted">'+totals.unset+' not checked</div></div>';
  list.innerHTML=html;
- list.querySelectorAll('[data-chapter-key]').forEach(btn=>btn.addEventListener('click',()=>{if(!cloudReady)return;state[btn.dataset.chapterKey]=btn.dataset.status;save();renderChapterTracker()}));
+ list.querySelectorAll('[data-chapter-key]').forEach(btn=>btn.addEventListener('click',()=>{if(!cloudReady)return;state[btn.dataset.chapterKey]=btn.dataset.status;save();renderChapterTracker();if(listId!=='chapterList')renderChapterTracker(listId,summaryId);updateSetupProgress()}));
 }
 let pendingStream=null;
+function setupChapterKeys(){
+ if(!state.stream)return [];
+ const names=state.stream==='PCM'?['Physics','Chemistry','Math']:['Physics','Chemistry','Biology'];
+ return names.flatMap(subject=>chapterSubjects[subject].map((_,index)=>'chapter|'+subject+'|'+index));
+}
+function isChapterSetupComplete(){const keys=setupChapterKeys();return !!state.stream&&keys.length>0&&keys.every(k=>['complete','partial','incomplete'].includes(state[k]));}
+function updateSetupProgress(){
+ const keys=setupChapterKeys(),done=keys.filter(k=>['complete','partial','incomplete'].includes(state[k])).length;
+ document.getElementById('setupProgress').textContent=state.stream?(done+' / '+keys.length+' chapters checked'):'Choose a stream to begin';
+ document.getElementById('finishSetupBtn').disabled=!isChapterSetupComplete();
+}
+function showOnboarding(){
+ document.getElementById('loginScreen').style.display='none';
+ document.querySelector('header').style.display='none';
+ document.querySelector('main.wrap').style.display='none';
+ document.getElementById('streamSetupModal').style.display='none';
+ document.getElementById('onboardingScreen').style.display='grid';
+ document.querySelectorAll('.setup-stream-option').forEach(b=>b.classList.toggle('selected',b.dataset.stream===state.stream));
+ renderChapterTracker('setupChapterList','setupChapterSummary');
+ updateSetupProgress();
+}
+function finishOnboarding(){
+ if(!isChapterSetupComplete())return;
+ save();
+ document.getElementById('onboardingScreen').style.display='none';
+ document.querySelector('header').style.display='flex';
+ document.querySelector('main.wrap').style.display='block';
+ document.querySelector('.tabs button[data-tab="overview"]').click();
+ document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+state.stream+' + English • 2027';
+ renderSubjects();renderChapterTracker();update();
+}
+document.getElementById('finishSetupBtn').addEventListener('click',finishOnboarding);
+document.querySelectorAll('.setup-stream-option').forEach(b=>b.addEventListener('click',()=>{
+ if(!cloudReady)return;
+ state.stream=b.dataset.stream;
+ document.querySelectorAll('.setup-stream-option').forEach(x=>x.classList.toggle('selected',x===b));
+ save();renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress();
+}));
 function showStreamSetup(){pendingStream=state.stream||null;document.querySelectorAll('.stream-option').forEach(b=>b.classList.toggle('selected',b.dataset.stream===pendingStream));document.getElementById('saveStreamBtn').disabled=!pendingStream;document.getElementById('streamSetupModal').style.display='grid'}
 document.querySelectorAll('.stream-option').forEach(b=>b.addEventListener('click',()=>{pendingStream=b.dataset.stream;document.querySelectorAll('.stream-option').forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('saveStreamBtn').disabled=false}));
 document.getElementById('saveStreamBtn').addEventListener('click',()=>{if(!pendingStream||!cloudReady)return;state.stream=pendingStream;document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+pendingStream+' + English • 2027';save();renderSubjects();renderChapterTracker();document.getElementById('streamSetupModal').style.display='none';document.querySelector('.tabs button[data-tab="chapters"]').click()});
@@ -363,7 +426,7 @@ async function registerAndSync(){
  if(cloudChannel)await cloud.removeChannel(cloudChannel);
  cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
   .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
-   if(payload.new&&payload.new.state){state=payload.new.state;renderDays();renderSubjects();renderChapterTracker();renderPapers();update()}
+   if(payload.new&&payload.new.state){state=payload.new.state;renderDays();renderSubjects();renderChapterTracker();renderPapers();update();if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}}
   }).subscribe();
  setAuthStatus('Connected · your progress follows this account on every device.');
 }
@@ -496,7 +559,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
-    if(cloudReady&&!state.stream)showStreamSetup();else{document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+state.stream+' + English • 2027';renderSubjects();renderChapterTracker();}
+    if(cloudReady){if(!isChapterSetupComplete())showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+state.stream+' + English • 2027';renderSubjects();renderChapterTracker();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
