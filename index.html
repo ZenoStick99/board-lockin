@@ -292,6 +292,10 @@ function renderPapers(){document.getElementById('paperlist').innerHTML=Array.fro
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
+// Re-evaluate date locks at IST midnight even if the planner stays open.
+setInterval(()=>renderDays(),60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDays()});
+window.addEventListener('focus',renderDays);
 
 /* Cloud sync: one shared progress record per account, across all devices. */
 const SUPABASE_URL = "https://avfcmxmhdmxuaazvfjjf.supabase.co";
