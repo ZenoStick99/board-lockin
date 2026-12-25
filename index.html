@@ -881,7 +881,7 @@ function updateTimetableForStream(){
 function updatePYQSubjects(){
  const stream=state.stream==='PCB'?'PCB':'PCM';
  document.querySelectorAll('[data-pyq-stream]').forEach(card=>{
-  card.hidden=card.dataset.pyqStream!=='ALL'&&card.dataset.pyqStream!==stream;
+  card.hidden=card.dataset.pyqStream==='PCB'&&stream!=='PCB'||card.dataset.pyqStream==='PCM'&&stream!=='PCM';
  });
 }
 function openResourceDetail(key){
