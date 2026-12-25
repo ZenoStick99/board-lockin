@@ -423,6 +423,24 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
 .resource-empty-state h3{margin:13px 0 4px;font-size:17px}
 .resource-empty-state p{max-width:500px;margin:0;color:#68768a;font-size:12px}
 .resource-empty-state span{font-size:10px;color:#8491a2;margin-top:10px}
+
+/* Resource collections open as standalone, full-screen in-app pages. */
+body.resource-page-open{overflow:hidden}
+body.resource-page-open>header,body.resource-page-open>main>.tabs,body.resource-page-open>main>.page:not(#resources){display:none!important}
+body.resource-page-open>main.wrap{max-width:none;margin:0;padding:0}
+body.resource-page-open #resources.page{display:block!important;position:fixed;inset:0;z-index:5000;overflow:hidden;background:#f3f6fa;padding:0}
+body.resource-page-open #resources .resources-wrap{height:100%;overflow:auto;padding:clamp(18px,4vw,48px);max-width:1180px;margin:0 auto}
+body.resource-page-open #resources .resource-detail-stack{position:fixed;inset:0;z-index:5001;overflow:auto;background:#f3f6fa;padding:clamp(18px,4vw,48px)}
+body.resource-page-open #resources .resource-detail{max-width:1100px;min-height:100%;margin:0 auto;background:#fff;border:1px solid #e1e8f0;border-radius:22px;padding:clamp(18px,3vw,36px);box-shadow:0 18px 60px #14264018}
+body.resource-page-open #resources .resource-detail-top{position:sticky;top:0;background:#fff;padding:0 0 17px;z-index:2}
+body.resource-page-open #resources .resource-detail-content{min-height:55vh}
+@media(max-width:650px){
+ body.resource-page-open #resources .resource-detail-stack{padding:0}
+ body.resource-page-open #resources .resource-detail{min-height:100%;border:0;border-radius:0;padding:18px 15px}
+ body.resource-page-open #resources .resource-detail-heading{align-items:flex-start;padding:22px 0 17px}
+ body.resource-page-open #resources .resource-detail-content{padding:18px 0}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -753,12 +771,14 @@ function openResourceDetail(key){
  document.querySelector('#resources .resource-grid').hidden=true;
  document.querySelector('#resources .resources-note').hidden=true;
  stack.hidden=false;
- window.scrollTo({top:0,behavior:'smooth'});
+ document.body.classList.add('resource-page-open');
+ window.scrollTo({top:0,behavior:'instant'});
 }
 function closeResourceDetail(){
  const stack=document.getElementById('resourceDetailStack');
  if(!stack)return;
  stack.hidden=true;
+ document.body.classList.remove('resource-page-open');
  document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=true);
  document.querySelector('#resources .resources-intro').hidden=false;
  document.querySelector('#resources .resource-grid').hidden=false;
