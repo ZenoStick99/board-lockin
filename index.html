@@ -404,6 +404,25 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
 .syllabus-progress-bar i{background:linear-gradient(90deg,#168b91,#36aaa1);transition:width .25s ease}
 .syllabus-progress-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#68768a;font-size:11px}
 @media(max-width:600px){.syllabus-progress-card{padding:15px}.syllabus-progress-value{font-size:26px}.syllabus-progress-meta{font-size:10px}}
+
+.resource-card-clickable{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.resource-card-clickable:hover,.resource-card-clickable:focus-visible{transform:translateY(-3px);border-color:#b8c9dc;box-shadow:0 14px 34px #14264018;outline:none}
+.resource-card-clickable:focus-visible{outline:3px solid #168b9140;outline-offset:3px}
+.resource-detail-stack[hidden],.resource-detail[hidden]{display:none!important}
+.resource-detail-stack{margin-top:4px}
+.resource-detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:17px;border-bottom:1px solid #e1e8f0}
+.resource-back{border:1px solid #d7e1ec;background:#fff;color:#24364d;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+.resource-detail-label{font-size:9px;font-weight:800;letter-spacing:.14em;color:#8290a2}
+.resource-detail-heading{display:flex;align-items:center;gap:14px;padding:27px 0 20px;border-bottom:1px solid #e1e8f0}
+.resource-detail-heading .resource-icon{background:var(--resource-soft);color:var(--resource-accent);width:52px;height:52px;flex-basis:52px;font-size:22px}
+.resource-detail-heading h2{font-size:clamp(22px,3vw,29px);margin:0 0 4px;color:#17243a}
+.resource-detail-heading p{margin:0;color:#68768a;font-size:12px}
+.resource-detail-content{padding:22px 0}
+.resource-empty-state{min-height:240px;border:1px dashed #cbd8e6;background:linear-gradient(135deg,#fff,#f7f9fc);border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.resource-empty-state-icon{width:44px;height:44px;border-radius:14px;background:#e8f5f4;color:#168b91;display:grid;place-items:center;font-size:23px;font-weight:700}
+.resource-empty-state h3{margin:13px 0 4px;font-size:17px}
+.resource-empty-state p{max-width:500px;margin:0;color:#68768a;font-size:12px}
+.resource-empty-state span{font-size:10px;color:#8491a2;margin-top:10px}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -493,12 +512,18 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
   <div class="resources-wrap">
     <div class="resources-intro"><div><div class="resources-kicker">YOUR STUDY LIBRARY</div><h2>Find what you need.<br>Focus on the paper.</h2><p>Previous year questions, practice papers and official exam information — arranged so you can find them quickly.</p></div><div class="resources-count"><b>04</b>Resource collections</div></div>
     <div class="resource-grid">
-      <article class="resource-card" style="--resource-accent:#3975bd;--resource-soft:#eaf1ff"><div class="resource-card-head"><div class="resource-icon">PY</div><div><h3>Previous Year Questions</h3><p>CBSE board questions organised by subject and year.</p></div></div><div class="resource-empty"><span>＋</span><div><b>Collection ready</b><span>Question papers and solutions will appear here.</span></div></div></article>
-      <article class="resource-card" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-card-head"><div class="resource-icon">SP</div><div><h3>Sample Papers</h3><p>Official sample papers, practice sets and marking schemes.</p></div></div><div class="resource-empty"><span>＋</span><div><b>Collection ready</b><span>Sample papers and marking schemes will appear here.</span></div></div></article>
-      <article class="resource-card" style="--resource-accent:#a9782c;--resource-soft:#fbf2df"><div class="resource-card-head"><div class="resource-icon">⌑</div><div><h3>Board Examination Timetable</h3><p>Exam dates, subject-wise schedule and important notices.</p></div></div><div class="resource-empty"><span>＋</span><div><b>Collection ready</b><span>Board timetable and updates will appear here.</span></div></div></article>
-      <article class="resource-card" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-card-head"><div class="resource-icon">＋</div><div><h3>Additional Resources</h3><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-empty"><span>＋</span><div><b>Collection ready</b><span>Extra revision material will appear here.</span></div></div></article>
+      <article class="resource-card resource-card-clickable" role="button" tabindex="0" data-resource-open="timetable" aria-label="Open Board Examination Timetable" style="--resource-accent:#a9782c;--resource-soft:#fbf2df"><div class="resource-card-head"><div class="resource-icon">⌑</div><div><h3>Board Examination Timetable</h3><p>Exam dates, subject-wise schedule and important notices.</p></div></div><div class="resource-empty"><span>↗</span><div><b>Open collection</b><span>View this resource section.</span></div></div></article>
+      <article class="resource-card resource-card-clickable" role="button" tabindex="0" data-resource-open="pyq" aria-label="Open Previous Year Questions" style="--resource-accent:#3975bd;--resource-soft:#eaf1ff"><div class="resource-card-head"><div class="resource-icon">PY</div><div><h3>Previous Year Questions</h3><p>CBSE board questions organised by subject and year.</p></div></div><div class="resource-empty"><span>↗</span><div><b>Open collection</b><span>View this resource section.</span></div></div></article>
+      <article class="resource-card resource-card-clickable" role="button" tabindex="0" data-resource-open="sample" aria-label="Open Sample Papers" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-card-head"><div class="resource-icon">SP</div><div><h3>Sample Papers</h3><p>Official sample papers, practice sets and marking schemes.</p></div></div><div class="resource-empty"><span>↗</span><div><b>Open collection</b><span>View this resource section.</span></div></div></article>
+      <article class="resource-card resource-card-clickable" role="button" tabindex="0" data-resource-open="additional" aria-label="Open Additional Resources" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-card-head"><div class="resource-icon">＋</div><div><h3>Additional Resources</h3><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-empty"><span>↗</span><div><b>Open collection</b><span>View this resource section.</span></div></div></article>
     </div>
-    <div class="resources-note">The library layout is ready. Resource uploads, external links and admin controls can be added as a separate next step.</div>
+    <div class="resources-note">Choose a collection to open its dedicated page. Uploads and external links can be added next.</div>
+    <div class="resource-detail-stack" id="resourceDetailStack" hidden>
+      <div class="resource-detail" id="resourceDetail-timetable" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#a9782c;--resource-soft:#fbf2df"><div class="resource-icon">⌑</div><div><h2>Board Examination Timetable</h2><p>Exam dates, subject-wise schedule and important notices.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Your official CBSE Class XII board examination timetable will be displayed here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+      <div class="resource-detail" id="resourceDetail-pyq" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#3975bd;--resource-soft:#eaf1ff"><div class="resource-icon">PY</div><div><h2>Previous Year Questions</h2><p>CBSE board questions organised by subject and year.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Previous year question papers and solutions will be organised here by subject and examination year.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+      <div class="resource-detail" id="resourceDetail-sample" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Sample Papers</h2><p>Official sample papers, practice sets and marking schemes.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Official CBSE sample papers, practice sets and marking schemes will be collected here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+      <div class="resource-detail" id="resourceDetail-additional" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-icon">＋</div><div><h2>Additional Resources</h2><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Extra revision notes, formula sheets and useful study references will be available here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+    </div>
   </div>
 </section>
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted"><b>Main roadmap begins 1 January.</b> Use this tracker for subject-wise revision and practice. Your remaining syllabus chapters are listed as a note at the top of Daily plan.</p><div id="subjectlist"></div></div></section>
@@ -719,6 +744,32 @@ function updateBoardCountdown(){
  if(left===0){const label=document.querySelector('.countdown-label');if(label)label.textContent='YOUR BOARD EXAMS HAVE BEGUN';}
 }
 updateBoardCountdown();setInterval(updateBoardCountdown,1000);updateIndiaClock();setInterval(updateIndiaClock,1000);
+
+function openResourceDetail(key){
+ const stack=document.getElementById('resourceDetailStack');
+ if(!stack)return;
+ document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=el.id!=='resourceDetail-'+key);
+ document.querySelector('#resources .resources-intro').hidden=true;
+ document.querySelector('#resources .resource-grid').hidden=true;
+ document.querySelector('#resources .resources-note').hidden=true;
+ stack.hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeResourceDetail(){
+ const stack=document.getElementById('resourceDetailStack');
+ if(!stack)return;
+ stack.hidden=true;
+ document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=true);
+ document.querySelector('#resources .resources-intro').hidden=false;
+ document.querySelector('#resources .resource-grid').hidden=false;
+ document.querySelector('#resources .resources-note').hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#resources [data-resource-open]').forEach(card=>{
+ card.addEventListener('click',()=>openResourceDetail(card.dataset.resourceOpen));
+ card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openResourceDetail(card.dataset.resourceOpen)}});
+});
+document.querySelectorAll('#resources [data-resource-back]').forEach(button=>button.addEventListener('click',closeResourceDetail));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='daily')setTimeout(focusCurrentRoadmapDay,80)}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
