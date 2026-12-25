@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Board Lock-in | Class XII</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Board Lock-in | Class XII</title>
 <style>
 :root{--bg:#f3f6fa;--card:#fff;--ink:#17243a;--muted:#68768a;--line:#e4eaf1;--navy:#142640;--teal:#168b91;--pale:#e8f5f4;--gold:#f5ead0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,Segoe UI,Arial}header{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--navy);color:white;padding:22px clamp(16px,3vw,42px)}header small{color:#b9c8d8;letter-spacing:.12em;text-transform:uppercase}h1{font-size:30px;margin:5px 0}header p{margin:0;color:#d4deea}.wrap{width:100%;max-width:1480px;margin:0 auto;padding:clamp(14px,2vw,30px) clamp(14px,2.5vw,36px)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button,.filter button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--ink);cursor:pointer}.tabs button.active,.filter button.active{background:var(--navy);color:white;border-color:var(--navy)}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 6px 22px #1426400a;margin-bottom:13px}.muted{color:var(--muted)}.metric{font-size:28px;font-weight:750;margin:3px 0}.bar{height:9px;background:#e8edf3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0}.day{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.date{font-weight:700}.task{display:flex;gap:9px;align-items:flex-start;margin:5px 0}.task input{accent-color:var(--teal);margin-top:4px}.tag{display:inline-block;background:var(--pale);color:#176a6e;padding:2px 8px;border-radius:20px;font-size:11px;margin-left:5px}.subject{margin:8px 0 16px}.subject h3{margin:0 0 7px}.subject label{display:block;padding:5px 0}.subject input{accent-color:var(--teal)}input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;width:100%}textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filter input{max-width:260px}.hint{background:var(--gold);padding:12px;border-radius:12px}.paper{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);padding:20px}@media(max-width:600px){.day{grid-template-columns:1fr;gap:3px}.paper{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 
@@ -177,6 +177,69 @@ main.wrap{min-height:calc(100vh - 110px)}
 @keyframes plannerProgress{0%{width:0}25%{width:34%}65%{width:76%}100%{width:100%}}
 @keyframes plannerCardIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.planner-loader-mark:after,.planner-progress-fill{animation-duration:2.5s;animation-timing-function:linear}}
+
+/* Phone-first refinements for iOS Safari and Android Chrome */
+@media(max-width:700px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:12px}
+  body{font-size:14px;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+  header{padding:18px 16px 16px;gap:12px}
+  header h1{font-size:clamp(22px,6vw,27px);overflow-wrap:anywhere}
+  header p{line-height:1.45}
+  .wrap{padding:12px 12px 24px}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;margin:0 -12px 14px;padding:2px 12px 9px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .tabs button{flex:0 0 auto;min-height:42px;padding:9px 13px;font-size:12px;white-space:nowrap;scroll-snap-align:start}
+  .card{border-radius:14px;padding:15px;margin-bottom:11px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .metric{font-size:25px}
+  .filter{gap:7px}
+  .filter button{min-height:40px;padding:8px 11px}
+  .filter input{max-width:none;min-width:100%;min-height:42px;font-size:16px}
+  .day{grid-template-columns:1fr;gap:8px;padding:13px 0}
+  .day .date{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:10px 11px}
+  .day .date .muted{margin:0;text-align:right}
+  .day-status{grid-column:1/-1;width:max-content;max-width:100%;font-size:9px;overflow-wrap:anywhere}
+  .day .task{gap:10px;padding:10px 11px;margin:5px 0;border-radius:10px;line-height:1.45}
+  .day .task input,.subject input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:var(--teal)}
+  .subject{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .subject label{display:flex;gap:9px;align-items:flex-start;padding:9px 2px;line-height:1.4}
+  .chapter-subject{padding:12px;margin:11px 0;border-radius:13px}
+  .chapter-row{grid-template-columns:minmax(0,1fr);gap:9px;padding:12px 0}
+  .chapter-name{font-size:14px;line-height:1.4}
+  .chapter-statuses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .chapter-status{min-height:42px;padding:8px 5px;font-size:10px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  .chapter-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .chapter-summary .card{padding:9px 7px}
+  .chapter-summary .metric{font-size:21px}
+  .chapter-summary .muted{font-size:10px;line-height:1.3}
+  .paper{grid-template-columns:1fr;gap:8px}
+  .paper input,.paper textarea, input[type=text],input[type=number],textarea,select{font-size:16px;min-height:42px}
+  .row{grid-template-columns:1fr;gap:9px}
+  .syllabus-note{padding:14px}
+  .syllabus-note-subjects{grid-template-columns:1fr;gap:8px}
+  .phase-divider{align-items:flex-start;flex-direction:column;gap:3px;padding:11px 12px}
+  .onboarding-screen{padding:12px 9px calc(18px + env(safe-area-inset-bottom))}
+  .onboarding-card{padding:19px 14px}
+  .setup-chapters-heading{align-items:flex-start}
+  .stream-overlay{padding:12px}
+  .stream-card{padding:20px 16px;border-radius:17px;max-height:calc(100dvh - 24px);overflow-y:auto}
+  .stream-options{gap:9px;margin:16px 0}
+  .stream-option{padding:15px}
+  .authbar button,.cloudbtn,.stream-continue,.notice-card button{min-height:44px}
+  footer{padding:18px 12px;font-size:11px}
+}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+  .chapter-statuses{gap:5px}
+  .chapter-status{font-size:9px;padding:8px 3px}
+  .chapter-summary .metric{font-size:19px}
+  header{padding-inline:13px}
+  .wrap{padding-inline:10px}
+}
+@media(hover:none){
+  .tabs button:hover,.chapter-status:hover,#accountActions button:hover{transform:none;box-shadow:none}
+  button,.chapter-status,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
