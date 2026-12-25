@@ -140,7 +140,6 @@ async function registerAndSync(){
   if(readError){setAuthStatus('Could not load device: '+readError.message);return}
   if(existing){
     state=existing.state||{};
-    localStorage.setItem(key,JSON.stringify(state));
     renderDays();renderSubjects();renderPapers();update();
   }else{
     const {error}=await cloud.from('device_progress').insert({owner_id:cloudUser.id,device_id:deviceId,device_name:deviceName,state:state});
