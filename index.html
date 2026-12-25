@@ -131,21 +131,16 @@ main.wrap{min-height:calc(100vh - 110px)}
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
 
-<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="devices">Devices</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav>
+<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Three revision cycles</h2><p><b>Revision 1 · 25–31 Dec</b> — complete first-pass revision and rebuild recall.</p><p><b>Revision 2 · January</b> — strengthen concepts, solve questions and attempt timed papers.</p><p><b>Revision 3 · 1–10 Feb</b> — final recall, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically in this browser on this device. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card"><h2>Daily check-ins</h2><p class="muted">Tick a slot when its work is genuinely complete. Saturdays are weekly tests; Sundays are recovery / light revision.</p><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted">Tick topics as you complete revision and practice. This tracker is separate from daily slots.</p><div id="subjectlist"></div></div></section>
 <section id="papers" class="page"><div class="card"><h2>Paper scoreboard</h2><p class="muted">Record your score and the three most important errors from each timed paper.</p><div id="paperlist"></div></div></section>
-<section id="devices" class="page">
-<div class="card"><h2>Device progress viewer</h2><p class="muted">Choose a device to inspect its complete saved planner. This view is read-only.</p>
-<select id="deviceSelect" class="device-select"><option value="">Sign in to load devices</option></select>
-<div id="deviceMeta" class="muted"></div><div id="deviceViewer" class="readonly-view"><p class="muted">Your registered devices will appear here after sign-in.</p></div></div>
-</section>
 <section id="admin" class="page">
 <div class="card"><h2>Admin dashboard</h2><p class="muted">All registered accounts · read-only access</p>
 <div class="grid" id="adminStats"></div>
 <label class="muted">Select student<select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
-<label class="muted">Select device<select id="adminDeviceSelect" class="device-select"><option value="">Select a student first</option></select></label>
+
 <div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div></div>
 </section>
 <section id="guide" class="page"><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
@@ -224,61 +219,39 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
 
-/* Cloud sync: one independently tracked record per browser/device. */
+/* Cloud sync: one shared progress record per account, across all devices. */
 const SUPABASE_URL = "https://avfcmxmhdmxuaazvfjjf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wmbOpiLYEI4s6qFHr13RKA_U-kRbTp_";
 const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const deviceIdKey = "boardLockinDeviceId";
-const deviceNameKey = "boardLockinDeviceName";
-let deviceId = localStorage.getItem(deviceIdKey);
-if(!deviceId){deviceId=crypto.randomUUID();localStorage.setItem(deviceIdKey,deviceId)}
-let deviceName = localStorage.getItem(deviceNameKey) || ((/Android|iPhone|iPad/i.test(navigator.userAgent)) ? "Phone" : "Computer");
-localStorage.setItem(deviceNameKey,deviceName);
-let cloudUser = null, cloudChannel = null, cloudSaveTimer = null, deviceRows = [];
-
+let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
 function setAuthStatus(message){document.getElementById('authStatus').textContent=message}
 function queueCloudSave(){
-  if(!cloudUser)return;
-  clearTimeout(cloudSaveTimer);
-  cloudSaveTimer=setTimeout(async()=>{
-    const payload={owner_id:cloudUser.id,device_id:deviceId,device_name:deviceName,state:state,updated_at:new Date().toISOString()};
-    const {error}=await cloud.from('device_progress').upsert(payload,{onConflict:'owner_id,device_id'});
-    if(error)setAuthStatus('Cloud save issue: '+error.message);
-    else setAuthStatus('Synced · '+deviceName+' · '+new Date().toLocaleTimeString());
-  },650);
+ if(!cloudUser)return;
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(async()=>{
+  const {error}=await cloud.from('account_progress').upsert({owner_id:cloudUser.id,state:state,updated_at:new Date().toISOString()},{onConflict:'owner_id'});
+  if(error)setAuthStatus('Cloud save issue: '+error.message);
+  else setAuthStatus('Synced to your account · '+new Date().toLocaleTimeString());
+ },650);
 }
 async function registerAndSync(){
-  if(!cloudUser)return;
-  cloudReady=false;setPlannerLocked(true);
-  setAuthStatus('Connecting this device…');
-  const {data:existing,error:readError}=await cloud.from('device_progress').select('*').eq('owner_id',cloudUser.id).eq('device_id',deviceId).maybeSingle();
-  if(readError){setAuthStatus('Could not load device: '+readError.message);return}
-  if(existing){
-    state=existing.state||{};
-    renderDays();renderSubjects();renderPapers();update();
-  }else{
-    const {error}=await cloud.from('device_progress').insert({owner_id:cloudUser.id,device_id:deviceId,device_name:deviceName,state:state});
-    if(error){setAuthStatus('Could not register device: '+error.message);return}
-  }
-  await loadDeviceRows();
-  cloudReady=true;setPlannerLocked(false);
-  if(cloudChannel)await cloud.removeChannel(cloudChannel);
-  cloudChannel=cloud.channel('device-progress-'+cloudUser.id)
-    .on('postgres_changes',{event:'*',schema:'public',table:'device_progress',filter:'owner_id=eq.'+cloudUser.id},async()=>{await loadDeviceRows()})
-    .subscribe();
-  setAuthStatus('Connected · '+deviceName+' · changes sync automatically');
-}
-async function loadDeviceRows(){
-  if(!cloudUser)return;
-  const {data,error}=await cloud.from('device_progress').select('device_id,device_name,updated_at,state').eq('owner_id',cloudUser.id).order('updated_at',{ascending:false});
-  if(error){setAuthStatus('Could not load devices: '+error.message);return}
-  deviceRows=data||[];
-  const sel=document.getElementById('deviceSelect');
-  const prior=sel.value;
-  sel.innerHTML=deviceRows.map(r=>'<option value="'+r.device_id+'">'+escapeHtml(r.device_name)+(r.device_id===deviceId?' (this device)':'')+'</option>').join('')||'<option value="">No devices yet</option>';
-  if(deviceRows.some(r=>r.device_id===prior))sel.value=prior;
-  else if(deviceRows.length)sel.value=deviceRows[0].device_id;
-  if(sel.value)renderSelectedDevice();
+ if(!cloudUser)return;
+ cloudReady=false;setPlannerLocked(true);setAuthStatus('Loading your account progress…');
+ const {data:existing,error:readError}=await cloud.from('account_progress').select('*').eq('owner_id',cloudUser.id).maybeSingle();
+ if(readError){setAuthStatus('Could not load account progress: '+readError.message);return}
+ if(existing){state=existing.state||{}}
+ else{
+  const {error}=await cloud.from('account_progress').insert({owner_id:cloudUser.id,state:state});
+  if(error){setAuthStatus('Could not create account progress: '+error.message);return}
+ }
+ renderDays();renderSubjects();renderPapers();update();
+ cloudReady=true;setPlannerLocked(false);
+ if(cloudChannel)await cloud.removeChannel(cloudChannel);
+ cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
+   if(payload.new&&payload.new.state){state=payload.new.state;renderDays();renderSubjects();renderPapers();update()}
+  }).subscribe();
+ setAuthStatus('Connected · your progress follows this account on every device.');
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function renderSelectedDevice(){
@@ -301,52 +274,37 @@ function renderSelectedDevice(){
 document.getElementById('deviceSelect').addEventListener('change',renderSelectedDevice);
 
 let adminProgressRows=[];
-function dailyCompletion(s){
-  let done=0;for(let i=0;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;
-  return Math.round(done/144*100);
-}
+function dailyCompletion(s){let done=0;for(let i=0;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/144*100)}
 async function loadAdminDashboard(){
-  const {data,error}=await cloud.rpc('admin_list_all_progress');
-  if(error){document.getElementById('adminTab').style.display='none';return}
-  adminProgressRows=data||[];
-  document.getElementById('adminTab').style.display='inline-block';
-  const users=[...new Map(adminProgressRows.map(r=>[r.user_id,r])).values()];
-  document.getElementById('adminStats').innerHTML=
-    '<div class="card"><div class="muted">Registered students</div><div class="metric">'+users.length+'</div></div>'+
-    '<div class="card"><div class="muted">Registered devices</div><div class="metric">'+adminProgressRows.length+'</div></div>'+
-    '<div class="card"><div class="muted">Average daily completion</div><div class="metric">'+(users.length?Math.round(users.reduce((a,u)=>a+dailyCompletion(adminProgressRows.filter(r=>r.user_id===u.user_id)[0]?.state),0)/users.length):0)+'%</div></div>';
-  const sel=document.getElementById('adminUserSelect');
-  sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
-  renderAdminDevices();
-}
-function renderAdminDevices(){
-  const uid=document.getElementById('adminUserSelect').value;
-  const rows=adminProgressRows.filter(r=>r.user_id===uid);
-  const sel=document.getElementById('adminDeviceSelect');
-  sel.innerHTML=rows.map(r=>'<option value="'+r.device_id+'">'+escapeHtml(r.device_name)+'</option>').join('')||'<option value="">No registered devices</option>';
-  renderAdminSelected();
+ const {data,error}=await cloud.rpc('admin_list_all_progress');
+ if(error){document.getElementById('adminTab').style.display='none';return}
+ adminProgressRows=data||[];
+ document.getElementById('adminTab').style.display='inline-block';
+ const users=adminProgressRows,withProgress=users.filter(u=>u.state);
+ document.getElementById('adminStats').innerHTML=
+  '<div class="card"><div class="muted">Registered students</div><div class="metric">'+users.length+'</div></div>'+
+  '<div class="card"><div class="muted">Students with saved progress</div><div class="metric">'+withProgress.length+'</div></div>'+
+  '<div class="card"><div class="muted">Average daily completion</div><div class="metric">'+(withProgress.length?Math.round(withProgress.reduce((a,u)=>a+dailyCompletion(u.state),0)/withProgress.length):0)+'%</div></div>';
+ const sel=document.getElementById('adminUserSelect');
+ sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
+ renderAdminSelected();
 }
 function renderAdminSelected(){
-  const uid=document.getElementById('adminUserSelect').value;
-  const did=document.getElementById('adminDeviceSelect').value;
-  const row=adminProgressRows.find(r=>r.user_id===uid&&r.device_id===did);
-  const out=document.getElementById('adminViewer');
-  if(!row){out.innerHTML='<p class="muted">No device progress available for this account.</p>';return}
-  const liveState=state;
-  state=row.state||{};
-  renderDays();renderSubjects();renderPapers();update();
-  const overview=document.querySelector('#overview .grid').innerHTML;
-  const daily=document.getElementById('days').innerHTML;
-  const subjectHtml=document.getElementById('subjectlist').innerHTML;
-  const papers=document.getElementById('paperlist').innerHTML;
-  state=liveState;
-  renderDays();renderSubjects();renderPapers();update();
-  out.innerHTML='<div class="card"><h3>'+escapeHtml(row.username)+' · '+dailyCompletion(row.state)+'% daily completion</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papers+'</div>';
-  out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
-  document.getElementById('adminMeta').textContent='Device: '+row.device_name+' · Last updated: '+new Date(row.updated_at).toLocaleString();
+ const row=adminProgressRows.find(r=>r.user_id===document.getElementById('adminUserSelect').value);
+ const out=document.getElementById('adminViewer');
+ if(!row||!row.state){out.innerHTML='<p class="muted">This student has no saved progress yet.</p>';return}
+ const liveState=state;state=row.state||{};
+ renderDays();renderSubjects();renderPapers();update();
+ const overview=document.querySelector('#overview .grid').innerHTML;
+ const daily=document.getElementById('days').innerHTML;
+ const subjectHtml=document.getElementById('subjectlist').innerHTML;
+ const papers=document.getElementById('paperlist').innerHTML;
+ state=liveState;renderDays();renderSubjects();renderPapers();update();
+ out.innerHTML='<div class="card"><h3>'+escapeHtml(row.username)+' · '+dailyCompletion(row.state)+'% daily completion</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papers+'</div>';
+ out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
+ document.getElementById('adminMeta').textContent=row.updated_at?'Last updated: '+new Date(row.updated_at).toLocaleString():'No saved progress yet';
 }
-document.getElementById('adminUserSelect').addEventListener('change',renderAdminDevices);
-document.getElementById('adminDeviceSelect').addEventListener('change',renderAdminSelected);
+document.getElementById('adminUserSelect').addEventListener('change',renderAdminSelected);
 function usernameEmail(raw){
   const username=raw.trim().toLowerCase();
   if(!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(username))throw new Error('Username must be 3–20 characters: letters, numbers, dots, underscores or hyphens.');
