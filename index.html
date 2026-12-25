@@ -420,7 +420,7 @@ document.querySelectorAll('.setup-stream-option').forEach(b=>b.addEventListener(
 }));
 function showStreamSetup(){pendingStream=state.stream||null;document.querySelectorAll('.stream-option').forEach(b=>b.classList.toggle('selected',b.dataset.stream===pendingStream));document.getElementById('saveStreamBtn').disabled=!pendingStream;document.getElementById('streamSetupModal').style.display='grid'}
 document.querySelectorAll('.stream-option').forEach(b=>b.addEventListener('click',()=>{pendingStream=b.dataset.stream;document.querySelectorAll('.stream-option').forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('saveStreamBtn').disabled=false}));
-document.getElementById('saveStreamBtn').addEventListener('click',()=>{if(!pendingStream||!cloudReady)return;state.stream=pendingStream;document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+pendingStream+' + English • 2027';save();renderSubjects();renderChapterTracker();document.getElementById('streamSetupModal').style.display='none';document.querySelector('.tabs button[data-tab="chapters"]').click()});
+document.getElementById('saveStreamBtn').addEventListener('click',()=>{if(!pendingStream||!cloudReady)return;state.stream=pendingStream;schedule=buildSchedule();document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+pendingStream+' + English • 2027';save();renderDays();renderSubjects();renderChapterTracker();document.getElementById('streamSetupModal').style.display='none';document.querySelector('.tabs button[data-tab="chapters"]').click()});
 document.getElementById('changeStreamBtn').addEventListener('click',showStreamSetup);
 function renderPapers(){document.getElementById('paperlist').innerHTML=Array.from({length:8},(_,i)=>{let k='paper'+i;return '<div class="card"><b>Paper '+(i+1)+'</b><div class="row"><label class="muted">Subject<input type="text" data-k="'+k+'s" value="'+(state[k+'s']||'')+'" placeholder="Subject"></label><label class="muted">Date<input type="text" data-k="'+k+'d" value="'+(state[k+'d']||'')+'" placeholder="Date"></label></div><label class="muted">Score<input type="text" data-k="'+k+'m" value="'+(state[k+'m']||'')+'" placeholder="e.g. 62/70"></label><label class="muted">Top 3 errors / corrections<textarea data-k="'+k+'e" placeholder="Record the three biggest errors">'+(state[k+'e']||'')+'</textarea></label><label class="task"><input type="checkbox" data-k="'+k+'f" '+(checked(k+'f')?'checked':'')+'> Errors fixed and revisited</label></div>'}).join('');document.querySelectorAll('#paperlist [data-k]').forEach(el=>el.addEventListener('change',e=>{let k=e.target.dataset.k;state[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()}))}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
@@ -489,14 +489,14 @@ function renderAdminSelected(){
  const row=adminProgressRows.find(r=>r.user_id===document.getElementById('adminUserSelect').value);
  const out=document.getElementById('adminViewer');
  if(!row||!row.state){out.innerHTML='<p class="muted">This student has no saved progress yet.</p>';return}
- const liveState=state;state=row.state||{};
+ const liveState=state,liveSchedule=schedule;state=row.state||{};schedule=buildSchedule();
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  const overview=document.querySelector('#overview .grid').innerHTML;
  const daily=document.getElementById('days').innerHTML;
  const subjectHtml=document.getElementById('subjectlist').innerHTML;
  renderChapterTracker();const chapterSummaryHtml=document.getElementById('chapterSummary').innerHTML;const chapterHtml=document.getElementById('chapterList').innerHTML;
  const papers=document.getElementById('paperlist').innerHTML;
- state=liveState;renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
+ state=liveState;schedule=liveSchedule;renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  out.innerHTML='<div class="card"><h3>'+escapeHtml(row.username)+' · '+dailyCompletion(row.state)+'% daily completion</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectHtml+'</div><div class="card"><h3>Chapter check-in · '+escapeHtml(row.state.stream||'Not selected')+'</h3><div class="chapter-summary">'+chapterSummaryHtml+'</div>'+chapterHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papers+'</div>';
  out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
  document.getElementById('adminMeta').textContent=row.updated_at?'Last updated: '+new Date(row.updated_at).toLocaleString():'No saved progress yet';
