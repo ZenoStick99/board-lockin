@@ -383,8 +383,8 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
 .resources-intro p{margin:0;color:#68768a;max-width:580px}
 .resources-count{white-space:nowrap;background:#fff;border:1px solid #dfe7f1;border-radius:12px;padding:10px 14px;color:#68768a;font-size:11px}
 .resources-count b{display:block;color:#17243a;font-size:20px}
-.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.resource-card{background:#fff;border:1px solid #e0e7f0;border-radius:18px;padding:21px;min-height:225px;box-shadow:0 8px 28px #14264009;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px;margin:0 auto}
+.resource-card{background:#fff;border:1px solid #e0e7f0;border-radius:18px;padding:clamp(17px,2.5vw,25px);aspect-ratio:1/1;min-height:0;box-shadow:0 8px 28px #14264009;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .resource-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--resource-accent,#168b91)}
 .resource-card-head{display:flex;align-items:flex-start;gap:13px}
 .resource-icon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:var(--resource-soft,#e8f5f4);color:var(--resource-accent,#168b91);display:grid;place-items:center;font-size:20px;font-weight:800}
@@ -393,7 +393,7 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
 .resource-card .resource-empty b{display:block;color:#45566d;font-size:11px}
 .resource-card .resource-empty span{display:block}
 .resources-note{margin-top:18px;border:1px solid #dce6f0;background:#f0f5fb;border-radius:13px;padding:13px 15px;color:#607188;font-size:11px}
-@media(max-width:650px){.resources-top{align-items:flex-start;padding:17px 14px}.resources-top h1{font-size:19px}.resources-back{padding:8px 10px;font-size:11px}.resources-intro{align-items:flex-start;flex-direction:column}.resources-count{align-self:stretch}.resource-grid{grid-template-columns:1fr}.resource-card{min-height:195px;padding:17px}}
+@media(max-width:650px){.resources-top{align-items:flex-start;padding:17px 14px}.resources-top h1{font-size:19px}.resources-back{padding:8px 10px;font-size:11px}.resources-intro{align-items:flex-start;flex-direction:column}.resources-count{align-self:stretch}.resource-grid{grid-template-columns:1fr;max-width:460px}.resource-card{aspect-ratio:auto;min-height:195px;padding:17px}}
 
 .syllabus-progress-card{padding:19px 21px;border:1px solid #cddce9;background:linear-gradient(110deg,#fff 0%,#f2f7fc 100%);margin-bottom:14px}
 .syllabus-progress-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
