@@ -470,7 +470,7 @@ async function registerAndSync(){
  if(cloudChannel)await cloud.removeChannel(cloudChannel);
  cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
   .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
-   if(payload.new&&payload.new.state){state=payload.new.state;schedule=buildSchedule();renderDays();renderSyllabusPhase();renderSubjects();renderChapterTracker();renderPapers();update();if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}}
+   if(payload.new&&payload.new.state){state=payload.new.state;schedule=buildSchedule();renderDays();renderSubjects();renderChapterTracker();renderPapers();update();if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}}
   }).subscribe();
  setAuthStatus('Connected · your progress follows this account on every device.');
 }
@@ -603,7 +603,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
-    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt)showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();renderSyllabusPhase();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
+    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt)showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();renderDays();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
