@@ -295,7 +295,7 @@ function buildSchedule(){
  const partial=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='partial');
  const complete=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='complete');
  const dates=[];
- const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',weekday:'short'}).replace(',',' ·')};
+ const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'})+' · '+dt.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'})};
  const makeTask=(items,phase)=>{
   if(!items.length)return phase==='setup'?'Syllabus audit · identify any missed concepts':'Chapter revision · NCERT recall and key concepts';
   const subject=items[0].subject, names=items.map(x=>x.name);
