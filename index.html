@@ -300,7 +300,9 @@ window.addEventListener('focus',renderDays);
 /* Cloud sync: one shared progress record per account, across all devices. */
 const SUPABASE_URL = "https://avfcmxmhdmxuaazvfjjf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wmbOpiLYEI4s6qFHr13RKA_U-kRbTp_";
-const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+});
 let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
 function setAuthStatus(message){document.getElementById('authStatus').textContent=message}
 function queueCloudSave(){
@@ -428,7 +430,9 @@ document.getElementById('signUpSubmitBtn').addEventListener('click',async()=>{
   else if(data.session)setAuthStatus('Account created. Connecting…');
   else setAuthStatus('Account created, but email confirmation is still enabled. Turn it off in Supabase Auth settings.');
 });
-cloud.auth.onAuthStateChange(async(_event,session)=>{
+cloud.auth.onAuthStateChange((_event,session)=>{
+  // Keep Supabase's auth callback synchronous; run data requests after the callback returns.
+  setTimeout(async()=>{
   cloudUser=session?.user||null;
   if(cloudUser){
     document.getElementById('authUsername').disabled=true;
@@ -453,7 +457,7 @@ cloud.auth.onAuthStateChange(async(_event,session)=>{
     signout.id='signOutBtn';
     signout.type='button';
     signout.textContent='Sign out';
-    signout.addEventListener('click',()=>cloud.auth.signOut());
+    signout.addEventListener('click',async()=>{const {error}=await cloud.auth.signOut({scope:'local'});if(error)setAuthStatus('Sign-out issue: '+error.message)});
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
@@ -470,6 +474,7 @@ cloud.auth.onAuthStateChange(async(_event,session)=>{
     setAuthStatus('Signed out · sign in to access your cloud-saved planner.');
     if(cloudChannel){cloud.removeChannel(cloudChannel);cloudChannel=null}
   }
+  },0);
 });
 
 </script></body></html>
