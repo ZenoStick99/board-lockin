@@ -21,6 +21,8 @@
   <button id="signInBtn">Sign in</button><button id="signUpBtn">Create account</button>
   <div class="authstatus" id="authStatus">Use the same username and password on every device to sync your planner.</div>
 </section>
+<div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
+
 <nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="devices">Devices</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Three revision cycles</h2><p><b>Revision 1 · 25–31 Dec</b> — complete first-pass revision and rebuild recall.</p><p><b>Revision 2 · January</b> — strengthen concepts, solve questions and attempt timed papers.</p><p><b>Revision 3 · 1–10 Feb</b> — final recall, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically in this browser on this device. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card"><h2>Daily check-ins</h2><p class="muted">Tick a slot when its work is genuinely complete. Saturdays are weekly tests; Sundays are recovery / light revision.</p><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
@@ -92,15 +94,20 @@ const subjects={
 "English":["Flamingo prose","Flamingo poetry","Vistas","Reading comprehension","Notice / invitation","Formal letter","Article / report writing"],
 "Practical / Viva":["Physics practical file + viva","Chemistry practical file + viva","Diagrams, experiments and key definitions"]
 };
-const key='boardLockinV2';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};function save(){localStorage.setItem(key,JSON.stringify(state));update();queueCloudSave()}
-function checked(k){return !!state[k]}function tick(k,v){state[k]=v;save()}
+const key='boardLockinV2';let state={};let cloudReady=false;
+function setPlannerLocked(locked){
+  document.querySelectorAll('#days input,#subjectlist input,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
+  document.getElementById('plannerLockNotice').style.display=locked?'block':'none';
+}
+function save(){if(!cloudReady){setAuthStatus('Sign in to save progress to your account.');return}update();queueCloudSave()}
+function checked(k){return !!state[k]}function tick(k,v){if(!cloudReady){setAuthStatus('Sign in to check in and save progress.');return}state[k]=v;save()}
 function update(){let total=144,done=0,full=0;for(let i=0;i<48;i++){let n=0;for(let j=0;j<3;j++)if(checked('d'+i+'s'+j)){done++;n++}if(n===3)full++}let p=Math.round(done/total*100);document.getElementById('percent').textContent=p+'%';document.getElementById('overallbar').style.width=p+'%';document.getElementById('done').textContent=done+' / 144';document.getElementById('daysdone').textContent=full+' / 48';let next=schedule.findIndex((x,i)=>[0,1,2].some(j=>!checked('d'+i+'s'+j)));document.getElementById('nextday').textContent=next<0?'All slots checked':schedule[next][0]}
 function renderDays(){let f=document.querySelector('.filter button.active')?.dataset.filter||'all',q=document.getElementById('search').value.toLowerCase();document.getElementById('days').innerHTML=schedule.map((d,i)=>{let tasks=[...d.slice(1),'Recall / questions / error correction'];let n=tasks.filter((_,j)=>checked('d'+i+'s'+j)).length;let match=(d.join(' ')+' '+(i+1)).toLowerCase().includes(q);if(!match||(f==='todo'&&n===3)||(f==='done'&&n!==3))return '';return '<div class="day"><div class="date">'+d[0]+'<div class="muted">'+n+'/3 complete</div></div><div>'+tasks.map((t,j)=>'<label class="task"><input type="checkbox" data-k="d'+i+'s'+j+'" '+(checked('d'+i+'s'+j)?'checked':'')+'><span>'+t+'</span></label>').join('')+'</div></div>'}).join('')||'<p class="muted">No matching days.</p>';document.querySelectorAll('#days input').forEach(el=>el.addEventListener('change',e=>{tick(e.target.dataset.k,e.target.checked);renderDays()}))}
 function renderSubjects(){document.getElementById('subjectlist').innerHTML=Object.entries(subjects).map(([s,items])=>'<div class="subject"><h3>'+s+'</h3>'+items.map((t,i)=>{let k='sub'+s+i;return '<label><input type="checkbox" data-k="'+k+'" '+(checked(k)?'checked':'')+'> '+t+'</label>'}).join('')+'</div>').join('');document.querySelectorAll('#subjectlist input').forEach(el=>el.addEventListener('change',e=>tick(e.target.dataset.k,e.target.checked)))}
 function renderPapers(){document.getElementById('paperlist').innerHTML=Array.from({length:8},(_,i)=>{let k='paper'+i;return '<div class="card"><b>Paper '+(i+1)+'</b><div class="row"><label class="muted">Subject<input type="text" data-k="'+k+'s" value="'+(state[k+'s']||'')+'" placeholder="Subject"></label><label class="muted">Date<input type="text" data-k="'+k+'d" value="'+(state[k+'d']||'')+'" placeholder="Date"></label></div><label class="muted">Score<input type="text" data-k="'+k+'m" value="'+(state[k+'m']||'')+'" placeholder="e.g. 62/70"></label><label class="muted">Top 3 errors / corrections<textarea data-k="'+k+'e" placeholder="Record the three biggest errors">'+(state[k+'e']||'')+'</textarea></label><label class="task"><input type="checkbox" data-k="'+k+'f" '+(checked(k+'f')?'checked':'')+'> Errors fixed and revisited</label></div>'}).join('');document.querySelectorAll('#paperlist [data-k]').forEach(el=>el.addEventListener('change',e=>{let k=e.target.dataset.k;state[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()}))}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
-renderDays();renderSubjects();renderPapers();update();
+renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
 
 /* Cloud sync: one independently tracked record per browser/device. */
 const SUPABASE_URL = "https://avfcmxmhdmxuaazvfjjf.supabase.co";
@@ -127,6 +134,7 @@ function queueCloudSave(){
 }
 async function registerAndSync(){
   if(!cloudUser)return;
+  cloudReady=false;setPlannerLocked(true);
   setAuthStatus('Connecting this device…');
   const {data:existing,error:readError}=await cloud.from('device_progress').select('*').eq('owner_id',cloudUser.id).eq('device_id',deviceId).maybeSingle();
   if(readError){setAuthStatus('Could not load device: '+readError.message);return}
@@ -139,6 +147,7 @@ async function registerAndSync(){
     if(error){setAuthStatus('Could not register device: '+error.message);return}
   }
   await loadDeviceRows();
+  cloudReady=true;setPlannerLocked(false);
   if(cloudChannel)await cloud.removeChannel(cloudChannel);
   cloudChannel=cloud.channel('device-progress-'+cloudUser.id)
     .on('postgres_changes',{event:'*',schema:'public',table:'device_progress',filter:'owner_id=eq.'+cloudUser.id},async()=>{await loadDeviceRows()})
@@ -211,6 +220,7 @@ cloud.auth.onAuthStateChange(async(_event,session)=>{
     signout.style.display='inline-block';
     await registerAndSync();
   }else{
+    cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
     document.getElementById('authPassword').disabled=false;
     document.getElementById('signInBtn').style.display='inline-block';
