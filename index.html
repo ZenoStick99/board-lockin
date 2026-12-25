@@ -360,7 +360,8 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
  overflow-y:auto;
  overflow-x:hidden;
  overscroll-behavior:contain;
- scroll-snap-type:y mandatory;
+ scroll-snap-type:y proximity;
+ scroll-behavior:smooth;
  scrollbar-gutter:stable;
  border:1px solid #e1e8f0;
  border-radius:14px;
@@ -372,10 +373,10 @@ header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),li
  min-height:100%;
  align-content:start;
  scroll-snap-align:start;
- scroll-snap-stop:always;
+ scroll-snap-stop:normal;
  padding:17px 2px;
 }
-#days .phase-divider{scroll-snap-align:start;scroll-snap-stop:always}
+#days .phase-divider{scroll-snap-align:start;scroll-snap-stop:normal}
 #days:focus-visible{outline:3px solid #9bb7df;outline-offset:2px}
 @media(max-width:600px){
  #days{height:clamp(330px,54vh,450px);padding:0 11px}
