@@ -308,13 +308,15 @@ function buildSchedule(){
     return a.index-b.index;
    });
  };
- const queues={},cursors={};
- [...selected,'English'].forEach(subject=>{queues[subject]=makeQueue(subject,'Rev 2');cursors[subject]=0});
+ const queues={},cursors={},queuePhases={};
  const nextChapter=(subject,phase)=>{
+  if(queuePhases[subject]!==phase){
+   queues[subject]=makeQueue(subject,phase);cursors[subject]=0;queuePhases[subject]=phase;
+  }
   if(!queues[subject]||!queues[subject].length)return subject+': '+phase+' — mixed chapter recall';
   const item=queues[subject][cursors[subject]++%queues[subject].length];
-  const action=item.status==='incomplete'?'Syllabus completion + NCERT':item.status==='partial'?'Weak-area revision + PYQs':'Chapter revision';
-  return subject+': '+phase+' — '+item.name+(item.status==='incomplete'?' · finish pending concepts':item.status==='partial'?' · focus on weak areas':'');
+  const action=item.status==='incomplete'?'finish pending concepts + NCERT':item.status==='partial'?'revise weak areas + PYQs':'revise NCERT + board questions';
+  return subject+': '+phase+' — '+item.name+' · '+action;
  };
  const backlog=[];
  for(let i=ROADMAP_START_INDEX;i<48;i++){
@@ -347,16 +349,13 @@ function buildSchedule(){
    backlogCursor+=carry.length;
    generated=['RECOVERY + LIGHT REVISION','45–60 min: formulas / definitions / flashcards',carry.length?'Plan next week + clear backlog: '+carry.join(' · '):'Plan next week + clear any pending backlog'];
   }else{
-   const third=selected[2];
-   const pairs={
-    1:['Chemistry',third],
-    2:[third,'English'],
-    3:['English','Physics'],
-    4:['Chemistry',third],
-    5:[third,'English'],
-    6:['Physics','Chemistry']
-   };
-   const pair=pairs[weekday]||['Physics','Chemistry'];
+   const third=selected[2],week=Math.floor((day-ROADMAP_START_INDEX)/7)%3;
+   const weeklyPairs=[
+    {1:['Chemistry',third],2:[third,'English'],3:['English','Physics'],4:['Chemistry',third],5:[third,'English']},
+    {1:['Physics','Chemistry'],2:[third,'English'],3:['English','Physics'],4:['Chemistry',third],5:[third,'English']},
+    {1:['Chemistry','Physics'],2:[third,'English'],3:['English',third],4:['Chemistry','Physics'],5:[third,'English']}
+   ];
+   const pair=weeklyPairs[week][weekday]||['Physics','Chemistry'];
    generated=[nextChapter(pair[0],phase),nextChapter(pair[1],phase),'20–30 PYQs / NCERT questions + 15-min closed-book recall'];
    if(day>=38){
     // Final-polish cycle revisits the highest-priority chapters more frequently.
