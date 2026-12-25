@@ -763,18 +763,8 @@ function updateBoardCountdown(){
 }
 updateBoardCountdown();setInterval(updateBoardCountdown,1000);updateIndiaClock();setInterval(updateIndiaClock,1000);
 
-function openResourceDetail(key){
- const stack=document.getElementById('resourceDetailStack');
- if(!stack)return;
- document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=el.id!=='resourceDetail-'+key);
- document.querySelector('#resources .resources-intro').hidden=true;
- document.querySelector('#resources .resource-grid').hidden=true;
- document.querySelector('#resources .resources-note').hidden=true;
- stack.hidden=false;
- document.body.classList.add('resource-page-open');
- window.scrollTo({top:0,behavior:'instant'});
-}
-function closeResourceDetail(){
+let resourceHistoryOpen=false;
+function showResourceCollection(){
  const stack=document.getElementById('resourceDetailStack');
  if(!stack)return;
  stack.hidden=true;
@@ -785,6 +775,36 @@ function closeResourceDetail(){
  document.querySelector('#resources .resources-note').hidden=false;
  window.scrollTo({top:0,behavior:'smooth'});
 }
+function openResourceDetail(key){
+ const stack=document.getElementById('resourceDetailStack');
+ if(!stack)return;
+ document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=el.id!=='resourceDetail-'+key);
+ document.querySelector('#resources .resources-intro').hidden=true;
+ document.querySelector('#resources .resource-grid').hidden=true;
+ document.querySelector('#resources .resources-note').hidden=true;
+ stack.hidden=false;
+ document.body.classList.add('resource-page-open');
+ if(!resourceHistoryOpen){
+  history.pushState({boardLockinResource:true},'',location.pathname+location.search+'#resource-'+key);
+  resourceHistoryOpen=true;
+ }else{
+  history.replaceState({boardLockinResource:true},'',location.pathname+location.search+'#resource-'+key);
+ }
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function closeResourceDetail(){
+ if(resourceHistoryOpen){
+  history.back();
+ }else{
+  showResourceCollection();
+ }
+}
+window.addEventListener('popstate',()=>{
+ if(resourceHistoryOpen){
+  resourceHistoryOpen=false;
+  showResourceCollection();
+ }
+});
 document.querySelectorAll('#resources [data-resource-open]').forEach(card=>{
  card.addEventListener('click',()=>openResourceDetail(card.dataset.resourceOpen));
  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openResourceDetail(card.dataset.resourceOpen)}});
