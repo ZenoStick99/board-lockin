@@ -528,6 +528,10 @@ body.resource-page-open #resources .resource-detail-content{min-height:55vh}
 
 .pyq-priority-switch{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.pyq-priority-switch button{border:1px solid #dce5ef;background:#fff;color:#40536b;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:750;cursor:pointer}.pyq-priority-switch button.active{background:#243f62;color:#fff;border-color:#243f62}.pyq-priority-label{background:#e4f5ec!important;color:#18734f!important}.pyq-extra .pyq-priority-label{background:#f0f3f7!important;color:#64748b!important}.pyq-topic-label{font-size:10px;color:#6a7890;border-top:1px solid #edf0f4;padding-top:7px}.pyq-question-card.pyq-must-do{border-left:3px solid #27946f}.pyq-question-card.pyq-extra{border-left:3px solid #cbd5e1}
 .pyq-back-selection{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:8px 12px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:#40536b;font-size:11px;font-weight:750;cursor:pointer}.pyq-back-selection:hover{background:#f2f6fb;border-color:#aebfd2}.pyq-item-grid[hidden],.pyq-mode-switch[hidden],.pyq-priority-switch[hidden]{display:none!important}.pyq-question-preview{border-style:solid;background:#f8fafc;padding:16px}.pyq-results-head{padding-bottom:10px;border-bottom:1px solid #e5ebf2}.pyq-question-card{box-shadow:0 2px 8px #1e293b08}
+/* Keep the most relevant PYQ back action prominent without stacking it over other controls. */
+.pyq-back-selection{position:sticky!important;top:10px!important;z-index:40!important;display:inline-flex!important;align-items:center;min-height:42px;padding:11px 16px!important;margin:0 0 14px!important;background:#e5f1ff!important;border:1px solid #7eaddf!important;color:#174f88!important;box-shadow:0 6px 18px #173d6426!important;font-size:12px!important;font-weight:900!important}
+.pyq-back-selection:hover{background:#d7eaff!important;border-color:#548fca!important}
+#pyqBackSubjects[hidden]{display:none!important}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -952,7 +956,7 @@ function renderPYQItems(mode){
   const heading=mode==='year'?'CBSE '+selected+' · Physics PYQs':selected;
   const kicker=mode==='year'?'YEAR-WISE QUESTION SET':'CHAPTER-WISE QUESTION SET';
   preview.innerHTML='<button type="button" class="pyq-back-selection" data-pyq-back>← Back to '+(mode==='year'?'years':'chapters')+'</button><div class="pyq-results-head"><div><span>'+kicker+'</span><h4>'+escapeHtml(heading)+'</h4></div><span>'+questions.length+' shown · '+mustCount+' must-do / '+allCount+' total</span></div><div class="pyq-bank-note">Must Do questions are shown first, ordered by year (newest first) and marks. Use All Questions for additional practice.</div>'+questions.map((item,index)=>'<article class="pyq-question-card '+(item.priority==='Must Do'?'pyq-must-do':'pyq-extra')+'"><div class="pyq-question-meta"><b>Q'+(index+1)+'</b><span class="pyq-priority-label">'+item.priority.toUpperCase()+'</span><span>'+(item.years||[item.year]).map(y=>y==='Unspecified'?'Year not specified':'CBSE '+y).join(' / ')+'</span><span>'+(item.marks===null?'Marks not specified':item.marks+' marks')+'</span></div><p>'+escapeHtml(item.question)+'</p>'+(item.priorityTopic&&item.priorityTopic!=='Other / less frequent pattern'&&item.priorityTopic!=='Incomplete source question'?'<div class="pyq-topic-label">Recurring theme: '+escapeHtml(item.priorityTopic)+'</div>':'')+'</article>').join('');
-  grid.hidden=true;modeSwitch.hidden=true;prioritySwitch.hidden=true;preview.hidden=false;
+  grid.hidden=true;modeSwitch.hidden=true;prioritySwitch.hidden=true;preview.hidden=false;document.getElementById('pyqBackSubjects').hidden=true;
  }));
  // Dynamic back buttons are handled by the delegated listener below.
 }
@@ -1031,6 +1035,7 @@ function showPYQSelection(mode){
  const preview=document.getElementById('pyqQuestionPreview');
  if(!preview)return;
  preview.hidden=true;
+ document.getElementById('pyqBackSubjects').hidden=false;
  document.getElementById('pyqItemGrid').hidden=false;
  document.querySelector('.pyq-mode-switch').hidden=false;
  document.querySelector('.pyq-priority-switch').hidden=false;
