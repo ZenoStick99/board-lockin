@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#f3f6fa;--card:#fff;--ink:#17243a;--muted:#68768a;--line:#e4eaf1;--navy:#142640;--teal:#168b91;--pale:#e8f5f4;--gold:#f5ead0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,Segoe UI,Arial}header{background:var(--navy);color:white;padding:28px max(20px,calc((100% - 1100px)/2)) 22px}header small{color:#b9c8d8;letter-spacing:.12em;text-transform:uppercase}h1{font-size:30px;margin:5px 0}header p{margin:0;color:#d4deea}.wrap{max-width:1100px;margin:auto;padding:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button,.filter button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--ink);cursor:pointer}.tabs button.active,.filter button.active{background:var(--navy);color:white;border-color:var(--navy)}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 6px 22px #1426400a;margin-bottom:13px}.muted{color:var(--muted)}.metric{font-size:28px;font-weight:750;margin:3px 0}.bar{height:9px;background:#e8edf3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0}.day{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.date{font-weight:700}.task{display:flex;gap:9px;align-items:flex-start;margin:5px 0}.task input{accent-color:var(--teal);margin-top:4px}.tag{display:inline-block;background:var(--pale);color:#176a6e;padding:2px 8px;border-radius:20px;font-size:11px;margin-left:5px}.subject{margin:8px 0 16px}.subject h3{margin:0 0 7px}.subject label{display:block;padding:5px 0}.subject input{accent-color:var(--teal)}input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;width:100%}textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filter input{max-width:260px}.hint{background:var(--gold);padding:12px;border-radius:12px}.paper{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);padding:20px}@media(max-width:600px){.day{grid-template-columns:1fr;gap:3px}.paper{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 </style></head><body>
-<header><small>CBSE • Class XII Science • 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 48-day revision planner</p></header>
+<header><small>CBSE • Class XII PCM + English • 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 48-day revision planner</p></header>
 <main class="wrap"><nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Three revision cycles</h2><p><b>Revision 1 · 25–31 Dec</b> — complete first-pass revision and rebuild recall.</p><p><b>Revision 2 · January</b> — strengthen concepts, solve questions and attempt timed papers.</p><p><b>Revision 3 · 1–10 Feb</b> — final recall, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically in this browser on this device. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card"><h2>Daily check-ins</h2><p class="muted">Tick a slot when its work is genuinely complete. Saturdays are weekly tests; Sundays are recovery / light revision.</p><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
@@ -13,62 +13,61 @@
 <footer>BOARD LOCK-IN · Your progress stays in this browser</footer></main>
 <script>
 const schedule=[
-["25 Dec · Fri","Chemistry · Rev 1: Amines","Biology · Rev 1: Ecosystem"],
+["25 Dec · Fri","Chemistry · Rev 1: Amines","Math · Rev 1: NCERT examples + probability practice"],
 ["26 Dec · Sat","Weekly timed test","Analyse paper + error log"],
 ["27 Dec · Sun","Recovery","Light revision / pending corrections"],
-["28 Dec · Mon","Biology · Rev 1: Biotechnology and its Applications","Math · Rev 1: Probability"],
+["28 Dec · Mon","Math · Rev 1: Calculus mixed questions","Math · Rev 1: Probability"],
 ["29 Dec · Tue","English · Rev 1: Keeping Quiet","Physics · Rev 1: Nuclei"],
-["30 Dec · Wed","Chemistry · Rev 1: Biomolecules","Biology · Rev 1: Biodiversity and Conservation"],
+["30 Dec · Wed","Chemistry · Rev 1: Biomolecules","Math · Rev 1: Relations, functions + inverse trigonometry"],
 ["31 Dec · Thu","Math · Rev 1: Three Dimensional Geometry","English · Rev 1: Vistas — The Third Level"],
 ["1 Jan · Fri","Physics · Rev 2: Dual Nature of Radiation and Matter","Chemistry · Rev 2: d- and f-Block Elements"],
 ["2 Jan · Sat","Weekly timed test","Analyse paper + error log"],
 ["3 Jan · Sun","Recovery","Light revision / pending corrections"],
-["4 Jan · Mon","Chemistry · Rev 2: Electrochemistry","Biology · Rev 2: Human Reproduction"],
+["4 Jan · Mon","Chemistry · Rev 2: Electrochemistry","Math · Rev 2: Probability PYQs"],
 ["5 Jan · Tue","Math · Rev 2: Linear Programming","English · Rev 2: Vistas — The Tiger King"],
 ["6 Jan · Wed","Physics · Rev 2: Nuclei","Chemistry · Rev 2: Haloalkanes and Haloarenes"],
-["7 Jan · Thu","Biology · Rev 2: Biodiversity and Conservation","Math · Rev 2: Matrices"],
+["7 Jan · Thu","Math · Rev 2: 3D geometry PYQs","Math · Rev 2: Matrices"],
 ["8 Jan · Fri","English · Rev 2: Aunt Jennifer’s Tigers","Physics · Rev 2: Electrostatic Potential and Capacitance"],
 ["9 Jan · Sat","Weekly timed test","Analyse paper + error log"],
 ["10 Jan · Sun","Recovery","Light revision / pending corrections"],
 ["11 Jan · Mon","Physics · Rev 2: Semiconductor Electronics","Chemistry · Rev 2: Alcohols, Phenols and Ethers"],
-["12 Jan · Tue","Biology · Rev 2: Human Reproduction","Math · Rev 2: Continuity and Differentiability"],
+["12 Jan · Tue","Math · Rev 2: Continuity and differentiability practice","Math · Rev 2: Continuity and Differentiability"],
 ["13 Jan · Wed","English · Rev 2: Vistas — The Tiger King","Physics · Rev 2: Moving Charges and Magnetism"],
-["14 Jan · Thu","Chemistry · Rev 2: Coordination Compounds","Biology · Rev 2: Molecular Basis of Inheritance"],
+["14 Jan · Thu","Chemistry · Rev 2: Coordination Compounds","Math · Rev 2: Applications of derivatives practice"],
 ["15 Jan · Fri","Math · Rev 2: Matrices","English · Rev 2: Vistas — Memories of Childhood"],
 ["16 Jan · Sat","Weekly timed test","Analyse paper + error log"],
 ["17 Jan · Sun","Recovery","Light revision / pending corrections"],
 ["18 Jan · Mon","English · Rev 2: Vistas — The Enemy","Physics · Rev 2: Electromagnetic Induction"],
-["19 Jan · Tue","Chemistry · Rev 2: Alcohols, Phenols and Ethers","Biology · Rev 2: Human Health and Disease"],
+["19 Jan · Tue","Chemistry · Rev 2: Alcohols, Phenols and Ethers","Math · Rev 2: Integrals practice set"],
 ["20 Jan · Wed","Math · Rev 2: Determinants","English · Rev 2: Reading + Creative Writing"],
 ["21 Jan · Thu","Physics · Rev 2: Moving Charges and Magnetism","Chemistry · Rev 2: Solutions"],
-["22 Jan · Fri","Biology · Rev 2: Molecular Basis of Inheritance","Math · Rev 2: Application of Integrals"],
+["22 Jan · Fri","Math · Rev 2: Vector algebra practice","Math · Rev 2: Application of Integrals"],
 ["23 Jan · Sat","Weekly timed test","Analyse paper + error log"],
 ["24 Jan · Sun","Recovery","Light revision / pending corrections"],
 ["25 Jan · Mon","Math · Rev 2: Application of Derivatives","English · Rev 2: Lost Spring"],
 ["26 Jan · Tue","Physics · Rev 2: Magnetism and Matter","Chemistry · Rev 2: Electrochemistry"],
 ["27 Jan · Wed","Biology · Rev 2: Human Health and Disease","Math · Rev 2: Vector Algebra"],
 ["28 Jan · Thu","English · Rev 2: Reading + Creative Writing","Physics · Rev 2: Ray Optics and Optical Instruments"],
-["29 Jan · Fri","Chemistry · Rev 2: Biomolecules","Biology · Rev 2: Biotechnology and its Applications"],
+["29 Jan · Fri","Chemistry · Rev 2: Biomolecules","Math · Rev 2: Differential equations practice"],
 ["30 Jan · Sat","Weekly timed test","Analyse paper + error log"],
 ["31 Jan · Sun","Recovery","Light revision / pending corrections"],
-["1 Feb · Mon","Biology · Rev 3: Microbes in Human Welfare","Math · Rev 3: Three Dimensional Geometry"],
+["1 Feb · Mon","Math · Rev 3: Full syllabus mixed practice","Math · Rev 3: Three Dimensional Geometry"],
 ["2 Feb · Tue","English · Rev 3: Lost Spring","Physics · Rev 3: Dual Nature of Radiation and Matter"],
-["3 Feb · Wed","Chemistry · Rev 3: Electrochemistry","Biology · Rev 3: Ecosystem"],
+["3 Feb · Wed","Chemistry · Rev 3: Electrochemistry","Math · Rev 3: Probability + LPP revision"],
 ["4 Feb · Thu","Math · Rev 3: Differential Equations","English · Rev 3: Indigo"],
 ["5 Feb · Fri","Physics · Rev 3: Ray Optics and Optical Instruments","Chemistry · Rev 3: Haloalkanes and Haloarenes"],
 ["6 Feb · Sat","Weekly timed test","Analyse paper + error log"],
 ["7 Feb · Sun","Recovery","Light revision / pending corrections"],
-["8 Feb · Mon","Chemistry · Rev 3: d- and f-Block Elements","Biology · Rev 3: Sexual Reproduction in Flowering Plants"],
+["8 Feb · Mon","Chemistry · Rev 3: d- and f-Block Elements","Math · Rev 3: Calculus formula recall + PYQs"],
 ["9 Feb · Tue","Math · Rev 3: Three Dimensional Geometry","English · Rev 3: The Interview"],
 ["10 Feb · Wed","Physics · Rev 3: Wave Optics","Chemistry · Rev 3: Alcohols, Phenols and Ethers"]
 ];
 const subjects={
 "Physics":["Electrostatics","Current Electricity","Magnetic Effects of Current and Magnetism","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics","Derivations, formulae and graphs","Numericals, diagrams and PYQs"],
 "Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules","Named reactions, mechanisms and numericals","NCERT questions + practical viva"],
-"Biology":["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation","Diagrams and case-based questions"],
 "Math":["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"],
 "English":["Flamingo prose","Flamingo poetry","Vistas","Reading comprehension","Notice / invitation","Formal letter","Article / report writing"],
-"Practical / Viva":["Physics practical file + viva","Chemistry practical file + viva","Biology practical file + viva","Diagrams, experiments and key definitions"]
+"Practical / Viva":["Physics practical file + viva","Chemistry practical file + viva","Diagrams, experiments and key definitions"]
 };
 const key='boardLockinV2';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};function save(){localStorage.setItem(key,JSON.stringify(state));update()}
 function checked(k){return !!state[k]}function tick(k,v){state[k]=v;save()}
