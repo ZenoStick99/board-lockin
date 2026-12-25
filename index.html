@@ -297,7 +297,6 @@ function buildSchedule(){
  const dates=[];
  const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'})+' · '+dt.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'})};
  const chapterTasks=[];
- const priority={incomplete:0,unset:1,partial:2,complete:3};
  selected.forEach(subject=>{
   chapterSubjects[subject].forEach((name,index)=>{
    const status=state['chapter|'+subject+'|'+index]||'unset';
@@ -467,7 +466,6 @@ async function finishOnboarding(){
  const {error}=await cloud.from('account_progress').upsert({owner_id:cloudUser.id,state:state,updated_at:new Date().toISOString()},{onConflict:'owner_id'});
  if(error)setAuthStatus('Planner opened, but cloud save needs attention: '+error.message);
  document.getElementById('plannerLoadingScreen').style.display='none';
- schedule=buildSchedule();
  document.querySelector('header').style.display='flex';
  document.querySelector('main.wrap').style.display='block';
  document.querySelector('.tabs button[data-tab="overview"]').click();
