@@ -240,6 +240,46 @@ main.wrap{min-height:calc(100vh - 110px)}
   button,.chapter-status,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 }
 
+
+/* Stronger mobile header, board countdown and persistent section navigation */
+header{background:radial-gradient(ellipse at 8% 0%,#294563 0,transparent 42%),linear-gradient(115deg,#0d1c30,#172d47 62%,#203b57);border-bottom:1px solid #38516b;box-shadow:0 8px 24px #0b1b2d18}
+.header-copy{min-width:0;max-width:650px}
+.header-copy>small{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #ffffff25;border-radius:7px;background:#ffffff0d;font-size:9px;letter-spacing:.14em}
+.header-copy h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;font-weight:800;margin:10px 0 5px}
+.header-copy p{font-size:12px;color:#c5d2e0}
+.header-tools{display:flex;align-items:center;gap:18px;min-width:0}
+.board-countdown{min-width:238px;padding:11px 13px;border:1px solid #ffffff26;border-radius:13px;background:linear-gradient(145deg,#ffffff15,#ffffff08);box-shadow:inset 0 1px #ffffff12}
+.countdown-label{font-size:9px;font-weight:800;letter-spacing:.12em;color:#a9c7dc}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:6px 0 4px}
+.countdown-units>div{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.countdown-units b{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#fff}
+.countdown-units span{font-size:9px;color:#b9c9d9;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.countdown-date{font-size:10px;color:#cbd8e5;text-align:center}
+.tabs{position:sticky;top:0;z-index:800;padding:9px 0 11px;margin-top:-1px;margin-bottom:18px;background:var(--bg);border-bottom:1px solid #dfe6ee;box-shadow:0 7px 14px #1426400a}
+@media(max-width:760px){
+ header{padding:19px 16px 17px;align-items:stretch;gap:15px}
+ .header-copy h1{font-size:clamp(27px,7vw,34px);margin:9px 0 6px}
+ .header-copy p{font-size:11px;max-width:440px}
+ .header-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+ .board-countdown{width:100%;min-width:0;padding:10px 12px}
+ .countdown-units b{font-size:22px}
+ #accountActions{width:100%;justify-content:space-between}
+ .tabs{top:0;margin-left:-12px;margin-right:-12px;padding:9px 12px 10px;background:rgba(243,246,250,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 18px #14264012}
+}
+@media(max-width:480px){
+ header{padding:17px 14px 15px}
+ .header-copy>small{font-size:8px}
+ .header-copy h1{font-size:29px}
+ .header-copy p{font-size:10px}
+ .board-countdown{border-radius:12px}
+ .countdown-label{font-size:8px}
+ .countdown-units{gap:5px}
+ .countdown-units b{font-size:21px}
+ .countdown-units span{font-size:8px}
+ .countdown-date{font-size:9px}
+ .tabs{margin-bottom:14px}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -317,7 +357,7 @@ main.wrap{min-height:calc(100vh - 110px)}
     <button id="retryLoginBtn" type="button">Try again</button>
   </div>
 </div>
-<header><div><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div id="accountActions"></div></header>
+<header><div class="header-copy"><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div class="header-tools"><div class="board-countdown" aria-live="off"><div class="countdown-label">COUNTDOWN TO YOUR FIRST BOARD EXAM</div><div class="countdown-units"><div><b id="countdownDays">—</b><span>Days</span></div><div><b id="countdownHours">—</b><span>Hours</span></div><div><b id="countdownMinutes">—</b><span>Min</span></div><div><b id="countdownSeconds">—</b><span>Sec</span></div></div><div class="countdown-date">16 February 2027 · 10:30 AM IST</div></div><div id="accountActions"></div></div></header>
 <main class="wrap">
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
@@ -531,6 +571,15 @@ document.querySelectorAll('.stream-option').forEach(b=>b.addEventListener('click
 document.getElementById('saveStreamBtn').addEventListener('click',()=>{if(!pendingStream||!cloudReady)return;state.stream=pendingStream;schedule=buildSchedule();document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+pendingStream+' + English • 2027';save();renderDays();renderSubjects();renderChapterTracker();document.getElementById('streamSetupModal').style.display='none';document.querySelector('.tabs button[data-tab="chapters"]').click()});
 document.getElementById('changeStreamBtn').addEventListener('click',showStreamSetup);
 function renderPapers(){document.getElementById('paperlist').innerHTML=Array.from({length:8},(_,i)=>{let k='paper'+i;return '<div class="card"><b>Paper '+(i+1)+'</b><div class="row"><label class="muted">Subject<input type="text" data-k="'+k+'s" value="'+(state[k+'s']||'')+'" placeholder="Subject"></label><label class="muted">Date<input type="text" data-k="'+k+'d" value="'+(state[k+'d']||'')+'" placeholder="Date"></label></div><label class="muted">Score<input type="text" data-k="'+k+'m" value="'+(state[k+'m']||'')+'" placeholder="e.g. 62/70"></label><label class="muted">Top 3 errors / corrections<textarea data-k="'+k+'e" placeholder="Record the three biggest errors">'+(state[k+'e']||'')+'</textarea></label><label class="task"><input type="checkbox" data-k="'+k+'f" '+(checked(k+'f')?'checked':'')+'> Errors fixed and revisited</label></div>'}).join('');document.querySelectorAll('#paperlist [data-k]').forEach(el=>el.addEventListener('change',e=>{let k=e.target.dataset.k;state[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()}))}
+function updateBoardCountdown(){
+ const target=new Date('2027-02-16T10:30:00+05:30').getTime();
+ let left=Math.max(0,target-Date.now());
+ const day=86400000,hour=3600000,minute=60000;
+ const values={countdownDays:Math.floor(left/day),countdownHours:Math.floor(left%day/hour),countdownMinutes:Math.floor(left%hour/minute),countdownSeconds:Math.floor(left%minute/1000)};
+ Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0')});
+ if(left===0){const label=document.querySelector('.countdown-label');if(label)label.textContent='YOUR BOARD EXAMS HAVE BEGUN';}
+}
+updateBoardCountdown();setInterval(updateBoardCountdown,1000);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
