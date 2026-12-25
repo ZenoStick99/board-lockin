@@ -441,6 +441,23 @@ body.resource-page-open #resources .resource-detail-content{min-height:55vh}
  body.resource-page-open #resources .resource-detail-content{padding:18px 0}
 }
 
+
+.timetable-banner{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px;border:1px solid #eadfc8;background:linear-gradient(120deg,#fffaf0,#fff);border-radius:16px;margin-bottom:18px}
+.timetable-kicker{font-size:9px;font-weight:850;letter-spacing:.15em;color:#9a702b}
+.timetable-banner h3{font-size:20px;margin:5px 0 3px;color:#17243a}
+.timetable-banner p{font-size:12px;color:#68768a;margin:0}
+.timetable-status{font-size:9px;font-weight:800;letter-spacing:.08em;color:#7c5b22;background:#f7ecd5;border:1px solid #ead9b5;padding:7px 9px;border-radius:20px;white-space:nowrap}
+.timetable-table-wrap{overflow-x:auto;border:1px solid #e1e8f0;border-radius:14px;background:#fff}
+.timetable-table{width:100%;border-collapse:collapse;min-width:580px;text-align:left}
+.timetable-table th{background:#f4f7fb;color:#63738a;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:13px 15px}
+.timetable-table td{padding:14px 15px;border-top:1px solid #edf1f5;font-size:12px;color:#26364d}
+.timetable-table td:first-child{white-space:nowrap}.timetable-table td:first-child small{display:block;color:#8290a2;font-size:10px;margin-top:2px}
+.timetable-source{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding:15px;border:1px solid #dce6f0;border-radius:13px;background:#f7f9fc}
+.timetable-source b,.timetable-source span{display:block}.timetable-source b{font-size:12px;color:#26364d}.timetable-source span{font-size:10px;color:#78869a;margin-top:3px}
+.timetable-source a{font-size:11px;font-weight:750;color:#176f83;text-decoration:none;white-space:nowrap}
+.timetable-source a:hover{text-decoration:underline}.timetable-footnote{font-size:10px;color:#7b8797;margin:12px 2px 0}
+@media(max-width:600px){.timetable-banner{padding:15px;flex-direction:column}.timetable-banner h3{font-size:18px}.timetable-status{align-self:flex-start}.timetable-source{align-items:flex-start;flex-direction:column}.timetable-source a{white-space:normal}}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -537,7 +554,19 @@ body.resource-page-open #resources .resource-detail-content{min-height:55vh}
     </div>
     <div class="resources-note">Choose a collection to open its dedicated page. Uploads and external links can be added next.</div>
     <div class="resource-detail-stack" id="resourceDetailStack" hidden>
-      <div class="resource-detail" id="resourceDetail-timetable" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#a9782c;--resource-soft:#fbf2df"><div class="resource-icon">⌑</div><div><h2>Board Examination Timetable</h2><p>Exam dates, subject-wise schedule and important notices.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Your official CBSE Class XII board examination timetable will be displayed here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+      <div class="resource-detail" id="resourceDetail-timetable" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#a9782c;--resource-soft:#fbf2df"><div class="resource-icon">⌑</div><div><h2>Board Examination Timetable</h2><p>Exam dates, subject-wise schedule and important notices.</p></div></div><div class="resource-detail-content">
+        <div class="timetable-banner"><div><span class="timetable-kicker">CBSE · CLASS XII · 2027</span><h3>Board examination schedule</h3><p>All listed papers begin at <b>10:30 AM IST</b>. Check your admit card for centre-specific instructions.</p></div><span class="timetable-status">OFFICIAL DATE SHEET</span></div>
+        <div class="timetable-table-wrap"><table class="timetable-table"><thead><tr><th>Date</th><th>Subject</th><th>Code</th><th>Time</th></tr></thead><tbody>
+        <tr><td><b>16 Feb 2027</b><small>Tuesday</small></td><td>Physics</td><td>042</td><td>10:30 AM – 1:30 PM</td></tr>
+        <tr><td><b>18 Feb 2027</b><small>Thursday</small></td><td>Physical Education</td><td>048</td><td>10:30 AM – 1:30 PM</td></tr>
+        <tr><td><b>27 Feb 2027</b><small>Saturday</small></td><td>Chemistry</td><td>043</td><td>10:30 AM – 1:30 PM</td></tr>
+        <tr><td><b>5 Mar 2027</b><small>Friday</small></td><td>English Core</td><td>301</td><td>10:30 AM – 1:30 PM</td></tr>
+        <tr><td><b>9 Mar 2027</b><small>Tuesday</small></td><td>Mathematics</td><td>041</td><td>10:30 AM – 1:30 PM</td></tr>
+        <tr><td><b>31 Mar 2027</b><small>Wednesday</small></td><td>Information Technology</td><td>802</td><td>10:30 AM – 1:30 PM</td></tr>
+        </tbody></table></div>
+        <div class="timetable-source"><div><b>Source: Central Board of Secondary Education</b><span>Date sheet issued 6 November 2026 · Main examination 2027</span></div><a href="https://www.cbse.gov.in/CBSENew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf" target="_blank" rel="noopener">Open official date sheet PDF ↗</a></div>
+        <p class="timetable-footnote">This is a subject-filtered view of the official CBSE date sheet, based on the subjects currently used in this planner. Confirm your exact subject codes and dates against your LOC/admit card.</p>
+      </div></div>
       <div class="resource-detail" id="resourceDetail-pyq" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#3975bd;--resource-soft:#eaf1ff"><div class="resource-icon">PY</div><div><h2>Previous Year Questions</h2><p>CBSE board questions organised by subject and year.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Previous year question papers and solutions will be organised here by subject and examination year.</p><span>Files and links can be added in the next stage.</span></div></div></div>
       <div class="resource-detail" id="resourceDetail-sample" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Sample Papers</h2><p>Official sample papers, practice sets and marking schemes.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Official CBSE sample papers, practice sets and marking schemes will be collected here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
       <div class="resource-detail" id="resourceDetail-additional" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-icon">＋</div><div><h2>Additional Resources</h2><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Extra revision notes, formula sheets and useful study references will be available here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
@@ -562,10 +591,10 @@ body.resource-page-open #resources .resource-detail-content{min-height:55vh}
 let schedule=[];;
 const subjects={
 "Physics":["Electrostatics","Current Electricity","Magnetic Effects of Current and Magnetism","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics","Derivations, formulae and graphs","Numericals, diagrams and PYQs"],
-"Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules","Named reactions, mechanisms and numericals","NCERT questions + practical viva"],
+"Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules","Named reactions, mechanisms and numericals","NCERT questions + board PYQs"],
 "Math":["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"],
 "English":["Flamingo prose","Flamingo poetry","Vistas","Reading comprehension","Notice / invitation","Formal letter","Article / report writing"],
-"Practical / Viva":["Physics practical file + viva","Chemistry practical file + viva","Diagrams, experiments and key definitions"]
+
 };
 const chapterSubjects={
 "Physics":["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"],
