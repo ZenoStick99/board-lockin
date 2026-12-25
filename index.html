@@ -254,25 +254,6 @@ async function registerAndSync(){
  setAuthStatus('Connected · your progress follows this account on every device.');
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function renderSelectedDevice(){
-  const row=deviceRows.find(r=>r.device_id===document.getElementById('deviceSelect').value);
-  const out=document.getElementById('deviceViewer');
-  if(!row){out.innerHTML='<p class="muted">No device selected.</p>';return}
-  const liveState=state;
-  state=row.state||{};
-  renderDays();renderSubjects();renderPapers();update();
-  const overview=document.querySelector('#overview .grid').innerHTML;
-  const daily=document.getElementById('days').innerHTML;
-  const subjectsHtml=document.getElementById('subjectlist').innerHTML;
-  const papersHtml=document.getElementById('paperlist').innerHTML;
-  state=liveState;
-  renderDays();renderSubjects();renderPapers();update();
-  out.innerHTML='<div class="card"><h3>Overview</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectsHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papersHtml+'</div>';
-  out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
-  document.getElementById('deviceMeta').textContent='Last updated: '+new Date(row.updated_at).toLocaleString()+' · Device ID: '+row.device_id.slice(0,8);
-}
-document.getElementById('deviceSelect').addEventListener('change',renderSelectedDevice);
-
 let adminProgressRows=[];
 function dailyCompletion(s){let done=0;for(let i=0;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/144*100)}
 async function loadAdminDashboard(){
