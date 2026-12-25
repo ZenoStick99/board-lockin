@@ -922,7 +922,7 @@ function renderPYQItems(mode){
   const questions=physicsPYQs.filter(q=>mode==='year'?(q.years||[q.year]).includes(selected):q.chapter===selected);
   const heading=mode==='year'?'CBSE '+selected+' · Physics PYQs':selected;
   const kicker=mode==='year'?'YEAR-WISE QUESTION SET':'CHAPTER-WISE QUESTION SET';
-  preview.innerHTML='<div class="pyq-results-head"><div><span>'+kicker+'</span><h4>'+escapeHtml(heading)+'</h4></div><span>'+questions.length+' questions</span></div><p class="pyq-bank-note">Questions are deduplicated across the uploaded sets and sorted by year. Where the same question appeared in multiple years, those years are grouped on one card.</p>'+questions.map((item,index)=>'<article class="pyq-question-card"><div class="pyq-question-meta"><b>Q'+(index+1)+'</b><span>CBSE '+item.year+'</span><span>'+item.marks+' marks</span><span>'+escapeHtml(item.chapter)+'</span></div><p>'+escapeHtml(item.question)+'</p></article>').join('');
+  preview.innerHTML='<div class="pyq-results-head"><div><span>'+kicker+'</span><h4>'+escapeHtml(heading)+'</h4></div><span>'+questions.length+' questions</span></div><p class="pyq-bank-note">Questions are deduplicated across the uploaded sets and sorted by year. Where the same question appeared in multiple years, those years are grouped on one card.</p>'+questions.map((item,index)=>'<article class="pyq-question-card"><div class="pyq-question-meta"><b>Q'+(index+1)+'</b><span>'+(item.years||[item.year]).map(y=>y==='Unspecified'?'Year not specified':'CBSE '+y).join(' / ')+'</span><span>'+(item.marks===null?'Marks not specified':item.marks+' marks')+'</span><span>'+escapeHtml(item.chapter)+'</span></div><p>'+escapeHtml(item.question)+'</p></article>').join('');
  }));
 }
 function pyqSourceLinks(){
