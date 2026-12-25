@@ -887,4 +887,20 @@ cloud.auth.onAuthStateChange((_event,session)=>{
   },0);
 });
 
+</script>
+<script>
+/* Slightly damp upward wheel movement in the daily panel; leave downward scrolling native. */
+(()=>{
+ const panel=document.getElementById('days');
+ if(!panel)return;
+ panel.addEventListener('wheel',event=>{
+  if(event.deltaY>=0||event.ctrlKey)return;
+  const unit=event.deltaMode===1?16:event.deltaMode===2?panel.clientHeight:1;
+  const upwardDelta=event.deltaY*unit;
+  const atTop=panel.scrollTop<=0;
+  if(atTop)return;
+  event.preventDefault();
+  panel.scrollTop+=upwardDelta*0.72;
+ },{passive:false});
+})();
 </script></body></html>
