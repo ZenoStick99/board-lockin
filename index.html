@@ -45,7 +45,7 @@ header,main.wrap{display:none}
 .login-card .authbar button{padding:12px 15px;border-radius:10px;font-weight:700}
 .login-card #signInBtn{margin-top:4px;background:var(--navy)}
 .login-card #signUpBtn{background:#edf3f7;color:var(--navy);border:1px solid #dce4ed}
-.login-card .authstatus{font-size:12px;line-height:1.5;margin-top:2px}
+.login-card .authstatus{font-size:12px;line-height:1.5;margin-top:2px;min-height:38px;padding:9px 11px;border-radius:9px;background:#f5f8fb;color:#536176;overflow-wrap:anywhere}.username-requirements{display:block;margin:7px 0 0;font-size:10px;line-height:1.45;color:#68768a}.username-requirements strong{color:#34445a}.field-error{display:none;margin-top:6px;color:#b13d3d;font-size:11px;line-height:1.4}.authbar label.invalid input{border-color:#c84b4b!important;background:#fff9f8!important}.authbar label.invalid .field-error{display:block}.auth-busy-button{opacity:.78;cursor:wait!important}
 .login-footnote{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:11px;display:flex;align-items:center;gap:8px}
 .secure-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;display:inline-block}
 .login-bottom{text-align:center;color:#91a4b8;font-size:9px;letter-spacing:.2em;margin-top:24px}
@@ -190,7 +190,7 @@ main.wrap{min-height:calc(100vh - 110px)}
       <p class="login-subtitle">Sign in to continue your preparation and keep every device in sync.</p>
       <section class="authbar" id="authbar" data-mode="signin">
   <div class="auth-fields-heading" id="authFieldsHeading">Sign in to your account</div>
-  <label id="usernameLabel">Username<input id="authUsername" type="text" autocomplete="username" maxlength="20" placeholder="Enter your username"></label>
+  <label id="usernameLabel">Username<input id="authUsername" type="text" autocomplete="username" maxlength="20" placeholder="Enter your username"><span class="username-requirements" id="usernameRequirements" style="display:none"><strong>Username requirements:</strong> 3–20 characters; start with a letter or number; use only letters, numbers, dots, underscores or hyphens. No spaces.</span><span class="field-error" id="usernameFieldError" aria-live="polite"></span></label>
   <label id="passwordLabel">Password<input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></label>
   <button id="signInBtn">Sign in</button>
   <button id="signUpBtn" type="button">Create account</button>
@@ -484,6 +484,9 @@ const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 });
 let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
 function setAuthStatus(message){document.getElementById('authStatus').textContent=message}
+function setAccountLoading(title,description,note){const screen=document.getElementById('plannerLoadingScreen');screen.querySelector('h2').textContent=title;screen.querySelector('p').innerHTML=description;screen.querySelector('.planner-loading-note').textContent=note||'PLEASE WAIT';screen.style.display='grid'}
+function hideAccountLoading(){document.getElementById('plannerLoadingScreen').style.display='none'}
+function setUsernameError(message){const label=document.getElementById('usernameLabel'),error=document.getElementById('usernameFieldError');label.classList.toggle('invalid',!!message);error.textContent=message||''}
 function queueCloudSave(){
  if(!cloudUser)return;
  clearTimeout(cloudSaveTimer);
@@ -548,8 +551,9 @@ function renderAdminSelected(){
 }
 document.getElementById('adminUserSelect').addEventListener('change',renderAdminSelected);
 function usernameEmail(raw){
-  const username=raw.trim().toLowerCase();
-  if(!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(username))throw new Error('Username must be 3–20 characters: letters, numbers, dots, underscores or hyphens.');
+  const username=String(raw||'').toLowerCase();
+  if(username!==username.trim())throw new Error('Remove spaces from the beginning or end of your username.');
+  if(!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(username))throw new Error('Use 3–20 characters. Start with a letter or number; only letters, numbers, dots, underscores and hyphens are allowed. No spaces.');
   return username+'@accounts.boardlockin.invalid';
 }
 document.getElementById('signInBtn').addEventListener('click',async()=>{
@@ -568,6 +572,7 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
 });
 function setAuthMode(mode){
   const signup=mode==='signup';
+  setUsernameError('');document.getElementById('usernameRequirements').style.display=signup?'block':'none';
   const form=document.getElementById('authbar');
   form.dataset.mode=mode;
   document.getElementById('loginTitle').textContent=signup?'Create your account':'Welcome back.';
@@ -598,31 +603,27 @@ document.getElementById('chooseAnotherUsernameBtn').addEventListener('click',()=
   setAuthStatus('Choose a different username, then try again.');
 });
 document.getElementById('signUpSubmitBtn').addEventListener('click',async()=>{
-  let email,password,username;
-  try{username=document.getElementById('authUsername').value.trim().toLowerCase();email=usernameEmail(username);password=document.getElementById('authPassword').value}catch(e){setAuthStatus(e.message);return}
-  if(password.length<8){setAuthStatus('Create a password with at least 8 characters.');return}
-  setAuthStatus('Creating your account…');
-  const {data,error}=await cloud.auth.signUp({email,password,options:{data:{username}}});
-  const duplicate=!!(error&&/already registered|already exists|user exists/i.test(error.message))||!!(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0);
-  if(duplicate){
-    document.getElementById('usernameExistsModal').style.display='grid';
-    setAuthStatus('That username is taken. Choose another one.');
-  }else if(error)setAuthStatus(error.message);
-  else if(data.session)setAuthStatus('Account created. Connecting…');
-  else setAuthStatus('Account created, but email confirmation is still enabled. Turn it off in Supabase Auth settings.');
-});
+  const submit=document.getElementById('signUpSubmitBtn');let email,password,username;setUsernameError('');
+  try{username=document.getElementById('authUsername').value.toLowerCase();email=usernameEmail(username);password=document.getElementById('authPassword').value}catch(e){setUsernameError(e.message);setAuthStatus('Please correct the highlighted username requirement.');return}
+  if(password.length<8){setAuthStatus('Password must contain at least 8 characters.');document.getElementById('authPassword').focus();return}
+  if(submit.disabled)return;submit.disabled=true;submit.classList.add('auth-busy-button');submit.textContent='Creating account…';setAuthStatus('Creating your account securely. This may take a moment…');setAccountLoading('Creating your account','Validating your details and securely creating your login.','CREATING YOUR ACCOUNT');
+  try{const {data,error}=await cloud.auth.signUp({email,password,options:{data:{username}}});const duplicate=!!(error&&/already registered|already exists|user exists/i.test(error.message))||!!(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0);
+    if(duplicate){hideAccountLoading();document.getElementById('usernameExistsModal').style.display='grid';setAuthStatus('That username is taken. Choose another one')}
+    else if(error){hideAccountLoading();setAuthStatus(error.message)}
+    else if(data.session){setAuthStatus('Account created. Preparing your setup…')}
+    else{hideAccountLoading();setAuthStatus('Account created, but email confirmation is still enabled. Turn it off in Supabase Auth settings.')}
+  }catch(e){hideAccountLoading();setAuthStatus('Could not create the account: '+e.message)}finally{submit.disabled=false;submit.classList.remove('auth-busy-button');submit.textContent='Create my account'}
+ });
 cloud.auth.onAuthStateChange((_event,session)=>{
   // Keep Supabase's auth callback synchronous; run data requests after the callback returns.
   setTimeout(async()=>{
   cloudUser=session?.user||null;
   if(cloudUser){
+    document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='none';document.querySelector('main.wrap').style.display='none';document.getElementById('onboardingScreen').style.display='none';setAccountLoading('Preparing your account','Loading your saved progress and checking your study setup.','SECURELY CONNECTING YOUR WORKSPACE');
     document.getElementById('authUsername').disabled=true;
     document.getElementById('authPassword').disabled=true;
     document.getElementById('signInBtn').style.display='none';
     document.getElementById('signUpBtn').style.display='none';
-    document.getElementById('loginScreen').style.display='none';
-    document.querySelector('header').style.display='flex';
-    document.querySelector('main.wrap').style.display='block';
     const accountActions=document.getElementById('accountActions');
     accountActions.innerHTML='';
     const welcome=document.createElement('div');
@@ -642,7 +643,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
-    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt)showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();renderDays();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
+    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
@@ -650,6 +651,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     document.getElementById('signInBtn').style.display='inline-block';
     document.getElementById('signUpBtn').style.display='inline-block';
     const signout=document.getElementById('signOutBtn');if(signout)signout.style.display='none';
+    hideAccountLoading();
     document.getElementById('loginScreen').style.display='grid';
     document.querySelector('header').style.display='none';
     document.querySelector('main.wrap').style.display='none';
