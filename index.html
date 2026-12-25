@@ -261,7 +261,7 @@ main.wrap{min-height:calc(100vh - 110px)}
 
 <nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="chapters">Chapter check-in</button><button data-tab="papers">Paper scoreboard</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Board roadmap completion · from 1 Jan</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Roadmap tasks completed</div><div class="metric" id="done">0 / 123</div></div><div class="card"><div class="muted">Roadmap days completed</div><div class="metric" id="daysdone">0 / 41</div></div><div class="card"><div class="muted">Next roadmap day</div><div class="metric" style="font-size:18px" id="nextday">1 Jan 2027</div></div></div><div class="grid"><div class="card"><div class="muted">Incomplete chapters · cover by 31 Dec</div><div class="metric" id="incompleteChapterCount">0</div><div class="muted">Listed subject-wise in Daily plan</div></div></div><div class="card"><h2>Your preparation phases</h2><p><b>25–31 December · Syllabus completion</b> — work only on chapters marked incomplete. Fully complete and partially complete chapters are not placed in this phase.</p><p><b>1 January onward · Board roadmap</b> — revise fully complete chapters, strengthen partially complete chapters alongside revision, and continue any unfinished syllabus where necessary.</p><p><b>February · Final preparation</b> — timed practice, PYQs, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically to your account and sync across your signed-in devices. Use the Daily Plan to tick each completed slot.</div></section>
-<section id="daily" class="page"><div class="card"><h2>Daily plan</h2><div class="syllabus-note"><div class="note-kicker">BEFORE THE ROADMAP · 25–31 DECEMBER</div><h3>Finish your remaining syllabus</h3><p>Use these seven days to complete the chapters you marked <b>Incomplete</b> during setup. Work through the subjects below. Fully complete and partially complete chapters are not included in this list.</p><div id="syllabusNote" class="syllabus-note-subjects"></div><p class="muted">This is a preparation note, not a separate daily check-in phase. Your main roadmap and progress tracking begin on 1 January.</p></div><div class="grid" style="margin:14px 0"><div class="card" style="margin:0"><div class="muted">Board roadmap progress · 1 Jan–10 Feb</div><div class="metric" id="dailyRoadmapProgress">0 / 123</div><div class="muted">123 available check-ins</div></div></div><p class="muted">Check-ins follow India Standard Time (IST). Past dates stay open, today is open, and future dates unlock at 12:00 AM IST on their scheduled date. Missed slots from past dates are counted as backlog.</p><div class="grid" style="margin:14px 0"><div class="card" style="margin:0"><div class="muted">India date (IST)</div><div class="metric" id="indiaToday" style="font-size:19px">—</div></div><div class="card" style="margin:0"><div class="muted">Backlog slots</div><div class="metric" id="backlogCount">0</div></div><div class="card" style="margin:0"><div class="muted">Upcoming locked days</div><div class="metric" id="lockedDays">0</div></div></div><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="backlog">Backlog</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
+<section id="daily" class="page"><div class="card"><h2>Daily plan</h2><div class="syllabus-note"><div class="note-kicker">BEFORE THE ROADMAP · 25–31 DECEMBER</div><h3>Finish your remaining syllabus</h3><p>Use these seven days to complete the chapters you marked <b>Incomplete</b> during setup. Work through the subjects below. Fully complete and partially complete chapters are not included in this list.</p><div id="syllabusNote" class="syllabus-note-subjects"></div><p class="muted">This is a preparation note, not a separate daily check-in phase. Your main roadmap and progress tracking begin on 1 January.</p></div><div class="grid" style="margin:14px 0"><div class="card" style="margin:0"><div class="muted">Board roadmap progress · 1 Jan–10 Feb</div><div class="metric" id="dailyRoadmapProgress">0 / 123</div><div class="muted">123 available check-ins</div></div></div><p class="muted">Check-ins follow India Standard Time (IST). Past dates stay open, today is open, and future dates unlock at 12:00 AM IST on their scheduled date. Missed slots from past dates are counted as backlog.</p><div class="hint" id="adaptivePlannerHint"><b>Adaptive planner active.</b> Chapter check-ins and daily completion now reshape upcoming tasks automatically. Past task assignments and check-in history stay unchanged.</div><div class="grid" style="margin:14px 0"><div class="card" style="margin:0"><div class="muted">India date (IST)</div><div class="metric" id="indiaToday" style="font-size:19px">—</div></div><div class="card" style="margin:0"><div class="muted">Backlog slots</div><div class="metric" id="backlogCount">0</div></div><div class="card" style="margin:0"><div class="muted">Upcoming locked days</div><div class="metric" id="lockedDays">0</div></div></div><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="backlog">Backlog</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted"><b>Main roadmap begins 1 January.</b> Use this tracker for subject-wise revision and practice. Your remaining syllabus chapters are listed as a note at the top of Daily plan.</p><div id="subjectlist"></div></div></section>
 <section id="chapters" class="page"><div class="card"><div class="chapter-toolbar"><div><h2>Chapter check-in</h2><p class="muted">Choose one status for every chapter. Your choices save to your account and sync across devices. These statuses determine the syllabus chapters listed in Daily plan and the personalised roadmap beginning 1 January.</p></div><button id="changeStreamBtn" type="button">Change stream</button></div><div class="chapter-legend"><span class="c">Fully complete</span><span class="p">Partially complete</span><span class="i">Incomplete</span></div><div class="chapter-summary" id="chapterSummary"></div><div id="chapterList"></div></div></section>
 <section id="papers" class="page"><div class="card"><h2>Paper scoreboard</h2><p class="muted">The main paper-practice roadmap starts on 1 January. Record each timed paper score and the three most important errors.</p><div id="paperlist"></div></div></section>
@@ -294,60 +294,117 @@ const chapterSubjects={
 const key='boardLockinV2';let state={};let cloudReady=false;
 function buildSchedule(){
  const selected=state.stream==='PCB'?['Physics','Chemistry','Biology']:['Physics','Chemistry','Math'];
- const status=(subject,index)=>state['chapter|'+subject+'|'+index]||'unset';
- const pending=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='incomplete');
- const partial=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='partial');
- const complete=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='complete');
  const dates=[];
  const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'})+' · '+dt.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'})};
- const makeTask=(items,phase)=>{
-  if(!items.length)return phase==='setup'?'Syllabus audit · identify any missed concepts':'Chapter revision · NCERT recall and key concepts';
-  const subject=items[0].subject, names=items.map(x=>x.name);
-  const label=phase==='setup'?'Complete syllabus':'Revision + PYQs';
-  return subject+' · '+label+': '+names.join(', ');
- };
- const buckets=selected.map(subject=>({subject,items:pending.filter(x=>x.subject===subject)})).filter(x=>x.items.length);
- const setupTasks=[];
- buckets.forEach(bucket=>{
-  const chunks=Math.min(7,Math.max(1,Math.ceil(bucket.items.length/3)));
-  for(let c=0;c<chunks;c++)setupTasks.push(makeTask(bucket.items.slice(Math.floor(c*bucket.items.length/chunks),Math.floor((c+1)*bucket.items.length/chunks)),'setup'));
+ const chapterTasks=[];
+ const priority={incomplete:0,unset:1,partial:2,complete:3};
+ selected.forEach(subject=>{
+  chapterSubjects[subject].forEach((name,index)=>{
+   const status=state['chapter|'+subject+'|'+index]||'unset';
+   if(status==='incomplete'){
+    chapterTasks.push(subject+' · Finish syllabus + NCERT examples: '+name);
+    chapterTasks.push(subject+' · Board questions + active recall: '+name);
+   }else if(status==='unset'){
+    chapterTasks.push(subject+' · Chapter audit + syllabus completion: '+name);
+    chapterTasks.push(subject+' · NCERT + board questions: '+name);
+   }else if(status==='partial'){
+    chapterTasks.push(subject+' · Strengthen weak areas: '+name);
+    chapterTasks.push(subject+' · PYQs + active recall: '+name);
+   }else{
+    chapterTasks.push(subject+' · Revision + PYQs: '+name);
+   }
+  });
  });
- const setupSlots=Array.from({length:21},(_,i)=>setupTasks[i]||'Syllabus buffer · consolidate the incomplete chapters already assigned');
- const janPool=[...pending,...partial,...complete].sort((a,b)=>selected.indexOf(a.subject)-selected.indexOf(b.subject));
- if(!janPool.length)selected.forEach(subject=>chapterSubjects[subject].forEach((name,index)=>janPool.push({subject,name,index,status:'unset'})));
- const janTasks=[];
- for(let i=0;i<82;i++){
-  const item=janPool[i%janPool.length];
-  const label=item.status==='incomplete'?'Continue syllabus + revision':item.status==='partial'?'Strengthen weak areas + PYQs':'Revision + PYQs';
-  janTasks.push(item.subject+' · '+label+': '+item.name);
- }
- const extras=['English · Reading comprehension + writing practice','English · Literature revision + key themes','Weekly timed subject test + error analysis','Mixed PYQs · formulas, definitions and diagrams','Light recall · revise error log and pending questions'];
- for(let day=0;day<48;day++){
-  let y=2026,m=12,d=25+day;
-  const dt=new Date(Date.UTC(y,m-1,d));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate();
-  const label=dateLabel(y,m,d);
-  if(day<7){
-   dates.push([label,setupSlots[day*3],setupSlots[day*3+1],setupSlots[day*3+2]]);
-  }else{
-   const n=day-7;
-   const extra=n%7===5?'Weekly timed test + paper analysis':n%7===6?'Recovery · light recall and pending corrections':extras[n%extras.length];
-   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length],extra]);
+ const extras=[
+  'English · Reading comprehension + writing practice',
+  'English · Literature revision + key themes',
+  'Weekly timed subject test + error analysis',
+  'Mixed PYQs · formulas, definitions and diagrams',
+  'Light recall · revise error log and pending questions',
+  'Practical / Viva · experiments, diagrams and key definitions'
+ ];
+ if(!chapterTasks.length)chapterTasks.push('PCM/PCB · Chapter revision + exam questions');
+ const backlog=[];
+ for(let i=ROADMAP_START_INDEX;i<48;i++){
+  if(dateStatus(i)!=='past')continue;
+  for(let j=0;j<3;j++){
+   const oldKey='d'+i+'s'+j;
+   if(checked(oldKey))continue;
+   const target=state['carry|'+oldKey];
+   if(target){
+    if(checked(target))continue;
+    const match=target.match(/^d(\\d+)s(\\d+)$/);
+    if(match&&dateStatus(Number(match[1]))==='future'){
+     backlog.push({source:oldKey,target,task:state['plan|'+target]||state['plan|'+oldKey]||'Unfinished task'});
+    }
+    continue;
+   }
+   backlog.push({source:oldKey,target:null,task:state['plan|'+oldKey]||'Unfinished task · review the missed learning objective'});
   }
  }
- return dates;
+ const rows=[];
+ let poolCursor=0,extraCursor=0;
+ for(let day=0;day<48;day++){
+  const dt=new Date(Date.UTC(2026,11,25+day));
+  const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();
+  const row=[dateLabel(y,m,d),'','',''];
+  rows.push(row);
+  if(day<ROADMAP_START_INDEX){
+   row[1]='Syllabus completion · focus on chapters marked incomplete';
+   row[2]='NCERT practice · strengthen chapter fundamentals';
+   row[3]='Recall + questions · prepare for the January roadmap';
+   continue;
+  }
+  const status=dateStatus(day);
+  for(let slot=0;slot<3;slot++){
+   const key='d'+day+'s'+slot,planKey='plan|'+key;
+   if(status!=='future'){
+    if(!state[planKey]){
+     state[planKey]=chapterTasks[poolCursor%chapterTasks.length];
+     poolCursor++;
+    }
+    row[slot+1]=state[planKey];
+    continue;
+   }
+   const reserved=backlog.find(item=>item.target===key);
+   let task;
+   if(reserved){
+    task='CARRY FORWARD · '+reserved.task.replace(/^CARRY FORWARD · /,'');
+   }else{
+    const nextBacklog=backlog.find(item=>!item.target);
+    if(nextBacklog){
+     task='CARRY FORWARD · '+nextBacklog.task.replace(/^CARRY FORWARD · /,'');
+     nextBacklog.target=key;
+     state['carry|'+nextBacklog.source]=key;
+    }else if((day-ROADMAP_START_INDEX)%7===5&&slot===2){
+     task=extras[2];
+    }else if((day-ROADMAP_START_INDEX)%7===6&&slot===2){
+     task=extras[4];
+    }else if(slot===2&&((day-ROADMAP_START_INDEX)%7===2)){
+     task=extras[(extraCursor++%3===0)?0:1];
+    }else{
+     task=chapterTasks[poolCursor%chapterTasks.length];
+     poolCursor++;
+    }
+   }
+   state[planKey]=task;
+   row[slot+1]=task;
+  }
+ }
+ return rows;
 }
-schedule=buildSchedule();
 function setPlannerLocked(locked){
   document.querySelectorAll('#days input,#subjectlist input,#chapterList button,#setupChapterList button,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
   document.getElementById('plannerLockNotice').style.display=locked?'block':'none';
 }
-function save(){if(!cloudReady){setAuthStatus('Sign in to save progress to your account.');return}update();queueCloudSave()}
+function save(){if(!cloudReady){setAuthStatus('Sign in to save progress to your account.');return}schedule=buildSchedule();renderDays();update();queueCloudSave()}
 function checked(k){return !!state[k]}
 const PLAN_START_UTC=Date.UTC(2026,11,25);
 const ROADMAP_START_INDEX=7,ROADMAP_DAY_COUNT=41,ROADMAP_SLOT_COUNT=123,SYLLABUS_SLOT_COUNT=21;
 function indiaDateKey(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p={};parts.forEach(x=>p[x.type]=x.value);return p.year+'-'+p.month+'-'+p.day}
 function planDateKey(i){return new Date(PLAN_START_UTC+i*86400000).toISOString().slice(0,10)}
 function dateStatus(i){const today=indiaDateKey(),date=planDateKey(i);return date<today?'past':date===today?'today':'future'}
+schedule=buildSchedule();
 function backlogSlots(){let count=0;for(let i=ROADMAP_START_INDEX;i<schedule.length;i++)if(dateStatus(i)==='past')for(let j=0;j<3;j++)if(!checked('d'+i+'s'+j))count++;return count}
 function tick(k,v){if(!cloudReady){setAuthStatus('Sign in to check in and save progress.');return}const m=k.match(/^d(\\d+)s(\\d+)$/);if(m&&dateStatus(Number(m[1]))==='future'){renderDays();return}state[k]=v;save()}
 function update(){let roadmapDone=0,roadmapFull=0;for(let i=ROADMAP_START_INDEX;i<48;i++){let n=0;for(let j=0;j<3;j++)if(checked('d'+i+'s'+j)){roadmapDone++;n++}if(n===3)roadmapFull++}let p=Math.round(roadmapDone/ROADMAP_SLOT_COUNT*100);document.getElementById('percent').textContent=p+'%';document.getElementById('overallbar').style.width=p+'%';document.getElementById('done').textContent=roadmapDone+' / '+ROADMAP_SLOT_COUNT;document.getElementById('daysdone').textContent=roadmapFull+' / '+ROADMAP_DAY_COUNT;let next=schedule.findIndex((x,i)=>i>=ROADMAP_START_INDEX&&[0,1,2].some(j=>!checked('d'+i+'s'+j)));document.getElementById('nextday').textContent=next<0?'All roadmap slots checked':schedule[next][0];const b=roadmapDone+' / '+ROADMAP_SLOT_COUNT;const daily=document.getElementById('dailyRoadmapProgress');if(daily)daily.textContent=b;const count=Object.keys(state).filter(k=>k.startsWith('chapter|')&&state[k]==='incomplete').length;const inc=document.getElementById('incompleteChapterCount');if(inc)inc.textContent=count;}
@@ -406,6 +463,7 @@ async function finishOnboarding(){
  update();
  clearTimeout(cloudSaveTimer);
  await new Promise(resolve=>setTimeout(resolve,2500));
+ schedule=buildSchedule();
  const {error}=await cloud.from('account_progress').upsert({owner_id:cloudUser.id,state:state,updated_at:new Date().toISOString()},{onConflict:'owner_id'});
  if(error)setAuthStatus('Planner opened, but cloud save needs attention: '+error.message);
  document.getElementById('plannerLoadingScreen').style.display='none';
@@ -466,7 +524,7 @@ async function registerAndSync(){
  }
  schedule=buildSchedule();
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
- cloudReady=true;setPlannerLocked(false);
+ cloudReady=true;setPlannerLocked(false);queueCloudSave();
  if(cloudChannel)await cloud.removeChannel(cloudChannel);
  cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
   .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
