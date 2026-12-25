@@ -82,6 +82,48 @@ main.wrap{min-height:calc(100vh - 110px)}
   .tabs button{padding:8px 10px;font-size:12px}
   .card{padding:14px}
 }
+
+/* Refined planner columns and section accents */
+:root{--accent-blue:#eaf1ff;--accent-blue-ink:#365b9d;--accent-teal:#e7f6f3;--accent-teal-ink:#18776f;--accent-violet:#f1edff;--accent-violet-ink:#6650a4;--accent-amber:#fff4df;--accent-amber-ink:#95651b}
+#daily>.card,#subjects>.card,#papers>.card,#admin>.card{border-top:3px solid #dce5ef}
+#daily>.card{border-top-color:#6d91c8}
+#subjects>.card{border-top-color:#39a392}
+#papers>.card{border-top-color:#a18bd5}
+#admin>.card{border-top-color:#d5a34d}
+.day{grid-template-columns:142px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #e9eef4}
+.day .date{align-self:start;background:var(--accent-blue);color:var(--accent-blue-ink);border:1px solid #dce7fb;border-radius:11px;padding:10px 11px;line-height:1.4}
+.day .date .muted{color:#6680aa;font-size:11px;font-weight:600;margin-top:3px}
+.day>div:last-child{min-width:0;padding:3px 0}
+.day .task{padding:7px 10px;margin:3px 0;border:1px solid #edf0f5;border-radius:9px;background:#fff;transition:background .15s,border-color .15s}
+.day .task:has(input:checked){background:#edf8f5;border-color:#cce9df}
+.day .task input{flex:0 0 auto}
+.subject{background:#f8fafc;border:1px solid #e7edf3;border-radius:13px;padding:13px 15px;margin:12px 0}
+.subject h3{display:flex;align-items:center;gap:9px;margin:0 0 9px;padding-bottom:9px;border-bottom:1px solid #e5ebf2;font-size:15px}
+.subject h3:before{content:"";width:8px;height:22px;border-radius:5px;background:#6d91c8}
+.subject:nth-child(2) h3:before{background:#39a392}
+.subject:nth-child(3) h3:before{background:#a18bd5}
+.subject:nth-child(4) h3:before{background:#d5a34d}
+.subject label{padding:7px 9px;border-radius:8px;margin:2px 0;background:#fff;border:1px solid #edf0f4}
+.subject label:has(input:checked){background:#edf8f5;border-color:#cce9df}
+.subject input{margin-right:7px}
+#paperlist>.card{position:relative;overflow:hidden;border:1px solid #e5eaf1;border-left:4px solid #6d91c8;padding:16px 17px}
+#paperlist>.card:nth-child(4n+2){border-left-color:#39a392}
+#paperlist>.card:nth-child(4n+3){border-left-color:#a18bd5}
+#paperlist>.card:nth-child(4n+4){border-left-color:#d5a34d}
+#paperlist>.card>b{display:block;font-size:15px;margin-bottom:12px;color:#243b5a}
+#paperlist>.card .row{margin-bottom:8px}
+#paperlist>.card>label{display:block;margin:8px 0}
+#adminStats .card{border-top:3px solid #6d91c8;background:linear-gradient(180deg,#f5f8ff,#fff 72%)}
+#adminStats .card:nth-child(2){border-top-color:#39a392;background:linear-gradient(180deg,#f1faf7,#fff 72%)}
+#adminStats .card:nth-child(3){border-top-color:#d5a34d;background:linear-gradient(180deg,#fff9ed,#fff 72%)}
+#adminUserSelect{border:1px solid #d9e3ef;border-radius:10px;padding:10px 12px;background:#f8fafc;color:var(--ink);font:inherit}
+#adminMeta{display:inline-block;margin:12px 0;padding:7px 11px;border-radius:8px;background:#f1f5f9;color:#596b80;font-size:12px}
+#adminViewer>.card{border-left:3px solid #8ba4c9}
+#adminViewer>.card:nth-child(2){border-left-color:#39a392}
+#adminViewer>.card:nth-child(3){border-left-color:#a18bd5}
+#adminViewer>.card:nth-child(4){border-left-color:#d5a34d}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:7px}.day .date{display:flex;justify-content:space-between;align-items:center;gap:10px}.day .date .muted{margin:0}.subject{padding:11px}.day .task{padding:8px}}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
