@@ -250,13 +250,13 @@ main.wrap{min-height:calc(100vh - 110px)}
     <button id="retryLoginBtn" type="button">Try again</button>
   </div>
 </div>
-<header><div><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 48-day revision planner</p></div><div id="accountActions"></div></header>
+<header><div><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div id="accountActions"></div></header>
 <main class="wrap">
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
 
 <nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="chapters">Chapter check-in</button><button data-tab="papers">Paper scoreboard</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav>
-<section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Three revision cycles</h2><p><b>Revision 1 · 25–31 Dec</b> — complete first-pass revision and rebuild recall.</p><p><b>Revision 2 · January</b> — strengthen concepts, solve questions and attempt timed papers.</p><p><b>Revision 3 · 1–10 Feb</b> — final recall, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically to your account and sync across your signed-in devices. Use the Daily Plan to tick each completed slot.</div></section>
+<section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Your personalised preparation phases</h2><p><b>Syllabus completion · 25–31 Dec</b> — finish only chapters marked incomplete in your check-in.</p><p><b>Board preparation · 1 Jan onward</b> — revise completed chapters; carry partially complete chapters alongside revision; continue any unfinished syllabus.</p><p><b>Final phase · February</b> — timed practice, PYQs, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically to your account and sync across your signed-in devices. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card"><h2>Daily check-ins</h2><p class="muted">Check-ins follow India Standard Time (IST). Past dates stay open, today is open, and future dates unlock at 12:00 AM IST on their scheduled date. Missed slots from past dates are counted as backlog.</p><div class="grid" style="margin:14px 0"><div class="card" style="margin:0"><div class="muted">India date (IST)</div><div class="metric" id="indiaToday" style="font-size:19px">—</div></div><div class="card" style="margin:0"><div class="muted">Backlog slots</div><div class="metric" id="backlogCount">0</div></div><div class="card" style="margin:0"><div class="muted">Upcoming locked days</div><div class="metric" id="lockedDays">0</div></div></div><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="backlog">Backlog</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted">Tick topics as you complete revision and practice. This tracker is separate from daily slots.</p><div id="subjectlist"></div></div></section>
 <section id="chapters" class="page"><div class="card"><div class="chapter-toolbar"><div><h2>Chapter check-in</h2><p class="muted">Choose one status for every chapter. Your choices save to your account and sync across devices.</p></div><button id="changeStreamBtn" type="button">Change stream</button></div><div class="chapter-legend"><span class="c">Fully complete</span><span class="p">Partially complete</span><span class="i">Incomplete</span></div><div class="chapter-summary" id="chapterSummary"></div><div id="chapterList"></div></div></section>
@@ -272,56 +272,7 @@ main.wrap{min-height:calc(100vh - 110px)}
 <footer>BOARD LOCK-IN · Your progress syncs securely across your signed-in devices</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const schedule=[
-["25 Dec · Fri","Chemistry · Rev 1: Amines","Math · Rev 1: NCERT examples + probability practice"],
-["26 Dec · Sat","Weekly timed test","Analyse paper + error log"],
-["27 Dec · Sun","Recovery","Light revision / pending corrections"],
-["28 Dec · Mon","Math · Rev 1: Calculus mixed questions","Math · Rev 1: Probability"],
-["29 Dec · Tue","English · Rev 1: Keeping Quiet","Physics · Rev 1: Nuclei"],
-["30 Dec · Wed","Chemistry · Rev 1: Biomolecules","Math · Rev 1: Relations, functions + inverse trigonometry"],
-["31 Dec · Thu","Math · Rev 1: Three Dimensional Geometry","English · Rev 1: Vistas — The Third Level"],
-["1 Jan · Fri","Physics · Rev 2: Dual Nature of Radiation and Matter","Chemistry · Rev 2: d- and f-Block Elements"],
-["2 Jan · Sat","Weekly timed test","Analyse paper + error log"],
-["3 Jan · Sun","Recovery","Light revision / pending corrections"],
-["4 Jan · Mon","Chemistry · Rev 2: Electrochemistry","Math · Rev 2: Probability PYQs"],
-["5 Jan · Tue","Math · Rev 2: Linear Programming","English · Rev 2: Vistas — The Tiger King"],
-["6 Jan · Wed","Physics · Rev 2: Nuclei","Chemistry · Rev 2: Haloalkanes and Haloarenes"],
-["7 Jan · Thu","Math · Rev 2: 3D geometry PYQs","Math · Rev 2: Matrices"],
-["8 Jan · Fri","English · Rev 2: Aunt Jennifer’s Tigers","Physics · Rev 2: Electrostatic Potential and Capacitance"],
-["9 Jan · Sat","Weekly timed test","Analyse paper + error log"],
-["10 Jan · Sun","Recovery","Light revision / pending corrections"],
-["11 Jan · Mon","Physics · Rev 2: Semiconductor Electronics","Chemistry · Rev 2: Alcohols, Phenols and Ethers"],
-["12 Jan · Tue","Math · Rev 2: Continuity and differentiability practice","Math · Rev 2: Continuity and Differentiability"],
-["13 Jan · Wed","English · Rev 2: Vistas — The Tiger King","Physics · Rev 2: Moving Charges and Magnetism"],
-["14 Jan · Thu","Chemistry · Rev 2: Coordination Compounds","Math · Rev 2: Applications of derivatives practice"],
-["15 Jan · Fri","Math · Rev 2: Matrices","English · Rev 2: Vistas — Memories of Childhood"],
-["16 Jan · Sat","Weekly timed test","Analyse paper + error log"],
-["17 Jan · Sun","Recovery","Light revision / pending corrections"],
-["18 Jan · Mon","English · Rev 2: Vistas — The Enemy","Physics · Rev 2: Electromagnetic Induction"],
-["19 Jan · Tue","Chemistry · Rev 2: Alcohols, Phenols and Ethers","Math · Rev 2: Integrals practice set"],
-["20 Jan · Wed","Math · Rev 2: Determinants","English · Rev 2: Reading + Creative Writing"],
-["21 Jan · Thu","Physics · Rev 2: Moving Charges and Magnetism","Chemistry · Rev 2: Solutions"],
-["22 Jan · Fri","Math · Rev 2: Vector algebra practice","Math · Rev 2: Application of Integrals"],
-["23 Jan · Sat","Weekly timed test","Analyse paper + error log"],
-["24 Jan · Sun","Recovery","Light revision / pending corrections"],
-["25 Jan · Mon","Math · Rev 2: Application of Derivatives","English · Rev 2: Lost Spring"],
-["26 Jan · Tue","Physics · Rev 2: Magnetism and Matter","Chemistry · Rev 2: Electrochemistry"],
-["27 Jan · Wed","Math · Rev 2: Probability mixed questions","Math · Rev 2: Vector Algebra"],
-["28 Jan · Thu","English · Rev 2: Reading + Creative Writing","Physics · Rev 2: Ray Optics and Optical Instruments"],
-["29 Jan · Fri","Chemistry · Rev 2: Biomolecules","Math · Rev 2: Differential equations practice"],
-["30 Jan · Sat","Weekly timed test","Analyse paper + error log"],
-["31 Jan · Sun","Recovery","Light revision / pending corrections"],
-["1 Feb · Mon","Math · Rev 3: Full syllabus mixed practice","Math · Rev 3: Three Dimensional Geometry"],
-["2 Feb · Tue","English · Rev 3: Lost Spring","Physics · Rev 3: Dual Nature of Radiation and Matter"],
-["3 Feb · Wed","Chemistry · Rev 3: Electrochemistry","Math · Rev 3: Probability + LPP revision"],
-["4 Feb · Thu","Math · Rev 3: Differential Equations","English · Rev 3: Indigo"],
-["5 Feb · Fri","Physics · Rev 3: Ray Optics and Optical Instruments","Chemistry · Rev 3: Haloalkanes and Haloarenes"],
-["6 Feb · Sat","Weekly timed test","Analyse paper + error log"],
-["7 Feb · Sun","Recovery","Light revision / pending corrections"],
-["8 Feb · Mon","Chemistry · Rev 3: d- and f-Block Elements","Math · Rev 3: Calculus formula recall + PYQs"],
-["9 Feb · Tue","Math · Rev 3: Three Dimensional Geometry","English · Rev 3: The Interview"],
-["10 Feb · Wed","Physics · Rev 3: Wave Optics","Chemistry · Rev 3: Alcohols, Phenols and Ethers"]
-];
+let schedule=[];;
 const subjects={
 "Physics":["Electrostatics","Current Electricity","Magnetic Effects of Current and Magnetism","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics","Derivations, formulae and graphs","Numericals, diagrams and PYQs"],
 "Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules","Named reactions, mechanisms and numericals","NCERT questions + practical viva"],
@@ -335,7 +286,53 @@ const chapterSubjects={
 "Math":["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"],
 "Biology":["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]
 };
+
 const key='boardLockinV2';let state={};let cloudReady=false;
+function buildSchedule(){
+ const selected=state.stream==='PCB'?['Physics','Chemistry','Biology']:['Physics','Chemistry','Math'];
+ const status=(subject,index)=>state['chapter|'+subject+'|'+index]||'unset';
+ const pending=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='incomplete');
+ const partial=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='partial');
+ const complete=selected.flatMap(subject=>chapterSubjects[subject].map((name,index)=>({subject,name,index,status:status(subject,index)}))).filter(x=>x.status==='complete');
+ const dates=[];
+ const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',weekday:'short'}).replace(',',' ·')};
+ const makeTask=(items,phase)=>{
+  if(!items.length)return phase==='setup'?'Syllabus audit · identify any missed concepts':'Chapter revision · NCERT recall and key concepts';
+  const subject=items[0].subject, names=items.map(x=>x.name);
+  const label=phase==='setup'?'Complete syllabus':'Revision + PYQs';
+  return subject+' · '+label+': '+names.join(', ');
+ };
+ const buckets=selected.map(subject=>({subject,items:pending.filter(x=>x.subject===subject)})).filter(x=>x.items.length);
+ const setupTasks=[];
+ buckets.forEach(bucket=>{
+  const chunks=Math.min(7,Math.max(1,Math.ceil(bucket.items.length/3)));
+  for(let c=0;c<chunks;c++)setupTasks.push(makeTask(bucket.items.slice(Math.floor(c*bucket.items.length/chunks),Math.floor((c+1)*bucket.items.length/chunks)),'setup'));
+ });
+ const setupSlots=Array.from({length:14},(_,i)=>setupTasks[i]||'Incomplete-chapter catch-up · finish concepts and NCERT examples');
+ const janPool=[...pending,...partial,...complete].sort((a,b)=>selected.indexOf(a.subject)-selected.indexOf(b.subject));
+ if(!janPool.length)selected.forEach(subject=>chapterSubjects[subject].forEach((name,index)=>janPool.push({subject,name,index,status:'unset'})));
+ const janTasks=[];
+ for(let i=0;i<82;i++){
+  const item=janPool[i%janPool.length];
+  const label=item.status==='incomplete'?'Continue syllabus + revision':item.status==='partial'?'Strengthen weak areas + PYQs':'Revision + PYQs';
+  janTasks.push(item.subject+' · '+label+': '+item.name);
+ }
+ const extras=['English · Reading comprehension + writing practice','English · Literature revision + key themes','Weekly timed subject test + error analysis','Mixed PYQs · formulas, definitions and diagrams','Light recall · revise error log and pending questions'];
+ for(let day=0;day<48;day++){
+  let y=2026,m=12,d=25+day;
+  const dt=new Date(Date.UTC(y,m-1,d));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate();
+  const label=dateLabel(y,m,d);
+  if(day<7){
+   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples','Syllabus completion · questions + recall']);
+  }else{
+   const n=day-7;
+   const extra=n%7===5?'Weekly timed test + paper analysis':n%7===6?'Recovery · light recall and pending corrections':extras[n%extras.length];
+   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length],extra]);
+  }
+ }
+ return dates;
+}
+schedule=buildSchedule();
 function setPlannerLocked(locked){
   document.querySelectorAll('#days input,#subjectlist input,#chapterList button,#setupChapterList button,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
   document.getElementById('plannerLockNotice').style.display=locked?'block':'none';
