@@ -997,6 +997,18 @@ function showPYQSubjects(){
  document.querySelector('.pyq-mode-switch').hidden=false;
  document.querySelector('.pyq-priority-switch').hidden=false;
 }
+function showResourceDetailView(key){
+ const stack=document.getElementById('resourceDetailStack');
+ if(!stack)return;
+ document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=el.id!=='resourceDetail-'+key);
+ document.querySelector('#resources .resources-intro').hidden=true;
+ document.querySelector('#resources .resource-grid').hidden=true;
+ document.querySelector('#resources .resources-note').hidden=true;
+ stack.hidden=false;
+ document.body.classList.add('resource-page-open');
+ if(key==='pyq')showPYQSubjects();
+ window.scrollTo({top:0,behavior:'instant'});
+}
 function showPYQSelection(mode){
  const preview=document.getElementById('pyqQuestionPreview');
  if(!preview)return;
@@ -1019,7 +1031,7 @@ window.addEventListener('popstate',event=>{
   return;
  }
  if(view.boardLockinResource){
-  if(view.resourceKey==='pyq')showPYQSubjects();
+  if(view.resourceKey)showResourceDetailView(view.resourceKey);
   resourcePopHandled=true;
   return;
  }
