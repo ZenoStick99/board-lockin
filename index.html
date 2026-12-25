@@ -2,15 +2,38 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Board Lock-in | Class XII</title>
 <style>
 :root{--bg:#f3f6fa;--card:#fff;--ink:#17243a;--muted:#68768a;--line:#e4eaf1;--navy:#142640;--teal:#168b91;--pale:#e8f5f4;--gold:#f5ead0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,Segoe UI,Arial}header{background:var(--navy);color:white;padding:28px max(20px,calc((100% - 1100px)/2)) 22px}header small{color:#b9c8d8;letter-spacing:.12em;text-transform:uppercase}h1{font-size:30px;margin:5px 0}header p{margin:0;color:#d4deea}.wrap{max-width:1100px;margin:auto;padding:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button,.filter button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--ink);cursor:pointer}.tabs button.active,.filter button.active{background:var(--navy);color:white;border-color:var(--navy)}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 6px 22px #1426400a;margin-bottom:13px}.muted{color:var(--muted)}.metric{font-size:28px;font-weight:750;margin:3px 0}.bar{height:9px;background:#e8edf3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0}.day{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.date{font-weight:700}.task{display:flex;gap:9px;align-items:flex-start;margin:5px 0}.task input{accent-color:var(--teal);margin-top:4px}.tag{display:inline-block;background:var(--pale);color:#176a6e;padding:2px 8px;border-radius:20px;font-size:11px;margin-left:5px}.subject{margin:8px 0 16px}.subject h3{margin:0 0 7px}.subject label{display:block;padding:5px 0}.subject input{accent-color:var(--teal)}input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;width:100%}textarea{min-height:60px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filter input{max-width:260px}.hint{background:var(--gold);padding:12px;border-radius:12px}.paper{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);padding:20px}@media(max-width:600px){.day{grid-template-columns:1fr;gap:3px}.paper{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+.authbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.authbar label{font-size:12px;color:var(--muted);flex:1;min-width:180px}
+.authbar input{display:block;margin-top:4px}
+.authbar button,.cloudbtn{border:0;background:var(--navy);color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer}
+.authstatus{font-size:12px;color:var(--muted);width:100%}
+.device-select{max-width:420px;margin:8px 0 16px}
+.readonly-view input,.readonly-view textarea{pointer-events:none;background:#f4f6f8}
+.readonly-view input[type=checkbox]{pointer-events:none}
+@media(max-width:600px){.authbar{align-items:stretch}.authbar label{min-width:100%}}
 </style></head><body>
 <header><small>CBSE • Class XII PCM + English • 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 48-day revision planner</p></header>
-<main class="wrap"><nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="guide">Plan guide</button></nav>
+<main class="wrap">
+<section class="authbar" id="authbar">
+  <label>Email<input id="authEmail" type="email" placeholder="Your email"></label>
+  <label>Password<input id="authPassword" type="password" placeholder="Create / enter password"></label>
+  <button id="signInBtn">Sign in</button><button id="signUpBtn">Create account</button>
+  <div class="authstatus" id="authStatus">Sign in on every device with the same account to sync and inspect progress.</div>
+</section>
+<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="subjects">Subject tracker</button><button data-tab="papers">Paper scoreboard</button><button data-tab="devices">Devices</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="grid"><div class="card"><div class="muted">Overall completion</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Tasks completed</div><div class="metric" id="done">0 / 144</div></div><div class="card"><div class="muted">Fully completed days</div><div class="metric" id="daysdone">0 / 48</div></div><div class="card"><div class="muted">Next study day</div><div class="metric" style="font-size:18px" id="nextday">25 Dec 2026</div></div></div><div class="card"><h2>Three revision cycles</h2><p><b>Revision 1 · 25–31 Dec</b> — complete first-pass revision and rebuild recall.</p><p><b>Revision 2 · January</b> — strengthen concepts, solve questions and attempt timed papers.</p><p><b>Revision 3 · 1–10 Feb</b> — final recall, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically in this browser on this device. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card"><h2>Daily check-ins</h2><p class="muted">Tick a slot when its work is genuinely complete. Saturdays are weekly tests; Sundays are recovery / light revision.</p><div class="filter"><input id="search" type="text" placeholder="Search date or topic…"><button class="active" data-filter="all">All days</button><button data-filter="todo">Incomplete</button><button data-filter="done">Completed</button></div><div id="days"></div></div></section>
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted">Tick topics as you complete revision and practice. This tracker is separate from daily slots.</p><div id="subjectlist"></div></div></section>
 <section id="papers" class="page"><div class="card"><h2>Paper scoreboard</h2><p class="muted">Record your score and the three most important errors from each timed paper.</p><div id="paperlist"></div></div></section>
+<section id="devices" class="page">
+<div class="card"><h2>Device progress viewer</h2><p class="muted">Choose a device to inspect its complete saved planner. This view is read-only.</p>
+<select id="deviceSelect" class="device-select"><option value="">Sign in to load devices</option></select>
+<div id="deviceMeta" class="muted"></div><div id="deviceViewer" class="readonly-view"><p class="muted">Your registered devices will appear here after sign-in.</p></div></div>
+</section>
 <section id="guide" class="page"><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
-<footer>BOARD LOCK-IN · Your progress stays in this browser</footer></main>
+<footer>BOARD LOCK-IN · Your progress syncs securely across your signed-in devices</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const schedule=[
 ["25 Dec · Fri","Chemistry · Rev 1: Amines","Math · Rev 1: NCERT examples + probability practice"],
@@ -46,7 +69,7 @@ const schedule=[
 ["24 Jan · Sun","Recovery","Light revision / pending corrections"],
 ["25 Jan · Mon","Math · Rev 2: Application of Derivatives","English · Rev 2: Lost Spring"],
 ["26 Jan · Tue","Physics · Rev 2: Magnetism and Matter","Chemistry · Rev 2: Electrochemistry"],
-["27 Jan · Wed","Biology · Rev 2: Human Health and Disease","Math · Rev 2: Vector Algebra"],
+["27 Jan · Wed","Math · Rev 2: Probability mixed questions","Math · Rev 2: Vector Algebra"],
 ["28 Jan · Thu","English · Rev 2: Reading + Creative Writing","Physics · Rev 2: Ray Optics and Optical Instruments"],
 ["29 Jan · Fri","Chemistry · Rev 2: Biomolecules","Math · Rev 2: Differential equations practice"],
 ["30 Jan · Sat","Weekly timed test","Analyse paper + error log"],
@@ -69,7 +92,7 @@ const subjects={
 "English":["Flamingo prose","Flamingo poetry","Vistas","Reading comprehension","Notice / invitation","Formal letter","Article / report writing"],
 "Practical / Viva":["Physics practical file + viva","Chemistry practical file + viva","Diagrams, experiments and key definitions"]
 };
-const key='boardLockinV2';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};function save(){localStorage.setItem(key,JSON.stringify(state));update()}
+const key='boardLockinV2';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};function save(){localStorage.setItem(key,JSON.stringify(state));update();queueCloudSave()}
 function checked(k){return !!state[k]}function tick(k,v){state[k]=v;save()}
 function update(){let total=144,done=0,full=0;for(let i=0;i<48;i++){let n=0;for(let j=0;j<3;j++)if(checked('d'+i+'s'+j)){done++;n++}if(n===3)full++}let p=Math.round(done/total*100);document.getElementById('percent').textContent=p+'%';document.getElementById('overallbar').style.width=p+'%';document.getElementById('done').textContent=done+' / 144';document.getElementById('daysdone').textContent=full+' / 48';let next=schedule.findIndex((x,i)=>[0,1,2].some(j=>!checked('d'+i+'s'+j)));document.getElementById('nextday').textContent=next<0?'All slots checked':schedule[next][0]}
 function renderDays(){let f=document.querySelector('.filter button.active')?.dataset.filter||'all',q=document.getElementById('search').value.toLowerCase();document.getElementById('days').innerHTML=schedule.map((d,i)=>{let tasks=[...d.slice(1),'Recall / questions / error correction'];let n=tasks.filter((_,j)=>checked('d'+i+'s'+j)).length;let match=(d.join(' ')+' '+(i+1)).toLowerCase().includes(q);if(!match||(f==='todo'&&n===3)||(f==='done'&&n!==3))return '';return '<div class="day"><div class="date">'+d[0]+'<div class="muted">'+n+'/3 complete</div></div><div>'+tasks.map((t,j)=>'<label class="task"><input type="checkbox" data-k="d'+i+'s'+j+'" '+(checked('d'+i+'s'+j)?'checked':'')+'><span>'+t+'</span></label>').join('')+'</div></div>'}).join('')||'<p class="muted">No matching days.</p>';document.querySelectorAll('#days input').forEach(el=>el.addEventListener('change',e=>{tick(e.target.dataset.k,e.target.checked);renderDays()}))}
@@ -78,4 +101,117 @@ function renderPapers(){document.getElementById('paperlist').innerHTML=Array.fro
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();
+
+/* Cloud sync: one independently tracked record per browser/device. */
+const SUPABASE_URL = "https://avfcmxmhdmxuaazvfjjf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wmbOpiLYEI4s6qFHr13RKA_U-kRbTp_";
+const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const deviceIdKey = "boardLockinDeviceId";
+const deviceNameKey = "boardLockinDeviceName";
+let deviceId = localStorage.getItem(deviceIdKey);
+if(!deviceId){deviceId=crypto.randomUUID();localStorage.setItem(deviceIdKey,deviceId)}
+let deviceName = localStorage.getItem(deviceNameKey) || ((/Android|iPhone|iPad/i.test(navigator.userAgent)) ? "Phone" : "Computer");
+localStorage.setItem(deviceNameKey,deviceName);
+let cloudUser = null, cloudChannel = null, cloudSaveTimer = null, deviceRows = [];
+
+function setAuthStatus(message){document.getElementById('authStatus').textContent=message}
+function queueCloudSave(){
+  if(!cloudUser)return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(async()=>{
+    const payload={owner_id:cloudUser.id,device_id:deviceId,device_name:deviceName,state:state,updated_at:new Date().toISOString()};
+    const {error}=await cloud.from('device_progress').upsert(payload,{onConflict:'owner_id,device_id'});
+    if(error)setAuthStatus('Cloud save issue: '+error.message);
+    else setAuthStatus('Synced · '+deviceName+' · '+new Date().toLocaleTimeString());
+  },650);
+}
+async function registerAndSync(){
+  if(!cloudUser)return;
+  setAuthStatus('Connecting this device…');
+  const {data:existing,error:readError}=await cloud.from('device_progress').select('*').eq('owner_id',cloudUser.id).eq('device_id',deviceId).maybeSingle();
+  if(readError){setAuthStatus('Could not load device: '+readError.message);return}
+  if(existing){
+    state=existing.state||{};
+    localStorage.setItem(key,JSON.stringify(state));
+    renderDays();renderSubjects();renderPapers();update();
+  }else{
+    const {error}=await cloud.from('device_progress').insert({owner_id:cloudUser.id,device_id:deviceId,device_name:deviceName,state:state});
+    if(error){setAuthStatus('Could not register device: '+error.message);return}
+  }
+  await loadDeviceRows();
+  if(cloudChannel)await cloud.removeChannel(cloudChannel);
+  cloudChannel=cloud.channel('device-progress-'+cloudUser.id)
+    .on('postgres_changes',{event:'*',schema:'public',table:'device_progress',filter:'owner_id=eq.'+cloudUser.id},async()=>{await loadDeviceRows()})
+    .subscribe();
+  setAuthStatus('Connected · '+deviceName+' · changes sync automatically');
+}
+async function loadDeviceRows(){
+  if(!cloudUser)return;
+  const {data,error}=await cloud.from('device_progress').select('device_id,device_name,updated_at,state').eq('owner_id',cloudUser.id).order('updated_at',{ascending:false});
+  if(error){setAuthStatus('Could not load devices: '+error.message);return}
+  deviceRows=data||[];
+  const sel=document.getElementById('deviceSelect');
+  const prior=sel.value;
+  sel.innerHTML=deviceRows.map(r=>'<option value="'+r.device_id+'">'+escapeHtml(r.device_name)+(r.device_id===deviceId?' (this device)':'')+'</option>').join('')||'<option value="">No devices yet</option>';
+  if(deviceRows.some(r=>r.device_id===prior))sel.value=prior;
+  else if(deviceRows.length)sel.value=deviceRows[0].device_id;
+  if(sel.value)renderSelectedDevice();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function renderSelectedDevice(){
+  const row=deviceRows.find(r=>r.device_id===document.getElementById('deviceSelect').value);
+  const out=document.getElementById('deviceViewer');
+  if(!row){out.innerHTML='<p class="muted">No device selected.</p>';return}
+  const liveState=state;
+  state=row.state||{};
+  renderDays();renderSubjects();renderPapers();update();
+  const overview=document.querySelector('#overview .grid').innerHTML;
+  const daily=document.getElementById('days').innerHTML;
+  const subjectsHtml=document.getElementById('subjectlist').innerHTML;
+  const papersHtml=document.getElementById('paperlist').innerHTML;
+  state=liveState;
+  renderDays();renderSubjects();renderPapers();update();
+  out.innerHTML='<div class="card"><h3>Overview</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectsHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papersHtml+'</div>';
+  out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
+  document.getElementById('deviceMeta').textContent='Last updated: '+new Date(row.updated_at).toLocaleString()+' · Device ID: '+row.device_id.slice(0,8);
+}
+document.getElementById('deviceSelect').addEventListener('change',renderSelectedDevice);
+document.getElementById('signInBtn').addEventListener('click',async()=>{
+  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+  if(!email||!password){setAuthStatus('Enter your email and password first.');return}
+  setAuthStatus('Signing in…');
+  const {error}=await cloud.auth.signInWithPassword({email,password});
+  if(error)setAuthStatus(error.message);
+});
+document.getElementById('signUpBtn').addEventListener('click',async()=>{
+  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+  if(!email||password.length<8){setAuthStatus('Enter an email and a password of at least 8 characters.');return}
+  setAuthStatus('Creating account…');
+  const {data,error}=await cloud.auth.signUp({email,password});
+  if(error)setAuthStatus(error.message);
+  else if(data.session)setAuthStatus('Account created. Connecting…');
+  else setAuthStatus('Check your email to confirm your account, then sign in here.');
+});
+cloud.auth.onAuthStateChange(async(_event,session)=>{
+  cloudUser=session?.user||null;
+  if(cloudUser){
+    document.getElementById('authEmail').disabled=true;
+    document.getElementById('authPassword').disabled=true;
+    document.getElementById('signInBtn').style.display='none';
+    document.getElementById('signUpBtn').style.display='none';
+    let signout=document.getElementById('signOutBtn');
+    if(!signout){signout=document.createElement('button');signout.id='signOutBtn';signout.textContent='Sign out';document.getElementById('authbar').appendChild(signout);signout.addEventListener('click',()=>cloud.auth.signOut())}
+    signout.style.display='inline-block';
+    await registerAndSync();
+  }else{
+    document.getElementById('authEmail').disabled=false;
+    document.getElementById('authPassword').disabled=false;
+    document.getElementById('signInBtn').style.display='inline-block';
+    document.getElementById('signUpBtn').style.display='inline-block';
+    const signout=document.getElementById('signOutBtn');if(signout)signout.style.display='none';
+    setAuthStatus('Signed out · local progress remains saved on this device.');
+    if(cloudChannel){cloud.removeChannel(cloudChannel);cloudChannel=null}
+  }
+});
+
 </script></body></html>
