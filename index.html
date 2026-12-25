@@ -764,6 +764,7 @@ function updateBoardCountdown(){
 updateBoardCountdown();setInterval(updateBoardCountdown,1000);updateIndiaClock();setInterval(updateIndiaClock,1000);
 
 let resourceHistoryOpen=false;
+let resourcePopHandled=false;
 function showResourceCollection(){
  const stack=document.getElementById('resourceDetailStack');
  if(!stack)return;
@@ -802,7 +803,31 @@ function closeResourceDetail(){
 window.addEventListener('popstate',()=>{
  if(resourceHistoryOpen){
   resourceHistoryOpen=false;
+  resourcePopHandled=true;
   showResourceCollection();
+ }
+});
+function showOverviewPage(){
+ document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.tab==='overview'));
+ document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id==='overview'));
+ document.body.classList.remove('resource-page-open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function ensureNavigationGuard(){
+ if(!history.state||!history.state.boardLockinNavGuard){
+  history.pushState({boardLockinNavGuard:true},'',location.href);
+ }
+}
+ensureNavigationGuard();
+window.addEventListener('popstate',event=>{
+ if(resourcePopHandled){
+  resourcePopHandled=false;
+  return;
+ }
+ const activePage=document.querySelector('.page.active');
+ if(activePage&&activePage.id!=='overview'){
+  showOverviewPage();
+  history.pushState({boardLockinNavGuard:true},'',location.href);
  }
 });
 document.querySelectorAll('#resources [data-resource-open]').forEach(card=>{
