@@ -323,11 +323,11 @@ function buildSchedule(){
   const dt=new Date(Date.UTC(y,m-1,d));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate();
   const label=dateLabel(y,m,d);
   if(day<7){
-   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples']);
+   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples','Syllabus completion · NCERT questions + recall for incomplete chapters']);
   }else{
    const n=day-7;
    const extra=n%7===5?'Weekly timed test + paper analysis':n%7===6?'Recovery · light recall and pending corrections':extras[n%extras.length];
-   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length]]);
+   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length],extra]);
   }
  }
  return dates;
@@ -346,7 +346,7 @@ function dateStatus(i){const today=indiaDateKey(),date=planDateKey(i);return dat
 function backlogSlots(){let count=0;for(let i=0;i<schedule.length;i++)if(dateStatus(i)==='past')for(let j=0;j<3;j++)if(!checked('d'+i+'s'+j))count++;return count}
 function tick(k,v){if(!cloudReady){setAuthStatus('Sign in to check in and save progress.');return}const m=k.match(/^d(\\d+)s(\\d+)$/);if(m&&dateStatus(Number(m[1]))==='future'){renderDays();return}state[k]=v;save()}
 function update(){let total=144,done=0,full=0;for(let i=0;i<48;i++){let n=0;for(let j=0;j<3;j++)if(checked('d'+i+'s'+j)){done++;n++}if(n===3)full++}let p=Math.round(done/total*100);document.getElementById('percent').textContent=p+'%';document.getElementById('overallbar').style.width=p+'%';document.getElementById('done').textContent=done+' / 144';document.getElementById('daysdone').textContent=full+' / 48';let next=schedule.findIndex((x,i)=>[0,1,2].some(j=>!checked('d'+i+'s'+j)));document.getElementById('nextday').textContent=next<0?'All slots checked':schedule[next][0]}
-function renderDays(){const f=document.querySelector('.filter button.active')?.dataset.filter||'all',q=document.getElementById('search').value.toLowerCase(),today=indiaDateKey();let backlog=0,locked=0;for(let i=0;i<schedule.length;i++){if(dateStatus(i)==='future')locked++;if(dateStatus(i)==='past')for(let j=0;j<3;j++)if(!checked('d'+i+'s'+j))backlog++}document.getElementById('indiaToday').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}).format(new Date());document.getElementById('backlogCount').textContent=backlog;document.getElementById('lockedDays').textContent=locked;document.getElementById('days').innerHTML=schedule.map((d,i)=>{const tasks=[...d.slice(1),'Recall / questions / error correction'],status=dateStatus(i),n=tasks.filter((_,j)=>checked('d'+i+'s'+j)).length,pending=3-n,match=(d.join(' ')+' '+(i+1)).toLowerCase().includes(q);if(!match||(f==='todo'&&n===3)||(f==='done'&&n!==3)||(f==='backlog'&&(status!=='past'||n===3)))return '';const label=status==='future'?'UPCOMING DAY TASK · unlocks '+planDateKey(i):status==='today'?'TODAY\'S TASK':pending&&status==='past'?'BACKLOG · '+pending+' pending':'PAST DATE · OPEN';const tasksHtml=tasks.map((t,j)=>'<label class="task"><input type="checkbox" data-k="d'+i+'s'+j+'" '+(checked('d'+i+'s'+j)?'checked':'')+(status==='future'?' disabled':'')+'><span>'+t+'</span></label>').join('');return '<div class="day '+(status==='future'?'day-locked':'')+'"><div class="date">'+d[0]+'<div class="muted">'+n+'/3 complete</div><div class="day-status '+(status==='future'?'locked':status==='today'?'today':pending?'backlog':'past')+'">'+label+'</div></div><div>'+tasksHtml+'</div></div>'}).join('')||'<p class="muted">No matching days.</p>';document.querySelectorAll('#days input').forEach(el=>el.addEventListener('change',e=>{tick(e.target.dataset.k,e.target.checked);renderDays()}))}
+function renderDays(){const f=document.querySelector('.filter button.active')?.dataset.filter||'all',q=document.getElementById('search').value.toLowerCase(),today=indiaDateKey();let backlog=0,locked=0;for(let i=0;i<schedule.length;i++){if(dateStatus(i)==='future')locked++;if(dateStatus(i)==='past')for(let j=0;j<3;j++)if(!checked('d'+i+'s'+j))backlog++}document.getElementById('indiaToday').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'}).format(new Date());document.getElementById('backlogCount').textContent=backlog;document.getElementById('lockedDays').textContent=locked;document.getElementById('days').innerHTML=schedule.map((d,i)=>{const tasks=d.slice(1),status=dateStatus(i),n=tasks.filter((_,j)=>checked('d'+i+'s'+j)).length,pending=3-n,match=(d.join(' ')+' '+(i+1)).toLowerCase().includes(q);if(!match||(f==='todo'&&n===3)||(f==='done'&&n!==3)||(f==='backlog'&&(status!=='past'||n===3)))return '';const label=status==='future'?'UPCOMING DAY TASK · unlocks '+planDateKey(i):status==='today'?'TODAY\'S TASK':pending&&status==='past'?'BACKLOG · '+pending+' pending':'PAST DATE · OPEN';const tasksHtml=tasks.map((t,j)=>'<label class="task"><input type="checkbox" data-k="d'+i+'s'+j+'" '+(checked('d'+i+'s'+j)?'checked':'')+(status==='future'?' disabled':'')+'><span>'+t+'</span></label>').join('');return '<div class="day '+(status==='future'?'day-locked':'')+'"><div class="date">'+d[0]+'<div class="muted">'+n+'/3 complete</div><div class="day-status '+(status==='future'?'locked':status==='today'?'today':pending?'backlog':'past')+'">'+label+'</div></div><div>'+tasksHtml+'</div></div>'}).join('')||'<p class="muted">No matching days.</p>';document.querySelectorAll('#days input').forEach(el=>el.addEventListener('change',e=>{tick(e.target.dataset.k,e.target.checked);renderDays()}))}
 function renderSubjects(){const active=state.stream==='PCB'?['Physics','Chemistry','Biology','English','Practical / Viva']:['Physics','Chemistry','Math','English','Practical / Viva'];document.getElementById('subjectlist').innerHTML=active.map(s=>[s,subjects[s]||chapterSubjects[s]]).map(([s,items])=>'<div class="subject"><h3>'+s+'</h3>'+items.map((t,i)=>{let k='sub'+s+i;return '<label><input type="checkbox" data-k="'+k+'" '+(checked(k)?'checked':'')+'> '+t+'</label>'}).join('')+'</div>').join('');document.querySelectorAll('#subjectlist input').forEach(el=>el.addEventListener('change',e=>tick(e.target.dataset.k,e.target.checked)))}
 function renderChapterTracker(listId='chapterList',summaryId='chapterSummary'){
  const stream=state.stream,list=document.getElementById(listId),summary=document.getElementById(summaryId);
@@ -403,6 +403,7 @@ async function finishOnboarding(){
  const {error}=await cloud.from('account_progress').upsert({owner_id:cloudUser.id,state:state,updated_at:new Date().toISOString()},{onConflict:'owner_id'});
  if(error)setAuthStatus('Planner opened, but cloud save needs attention: '+error.message);
  document.getElementById('plannerLoadingScreen').style.display='none';
+ schedule=buildSchedule();
  document.querySelector('header').style.display='flex';
  document.querySelector('main.wrap').style.display='block';
  document.querySelector('.tabs button[data-tab="overview"]').click();
@@ -457,12 +458,13 @@ async function registerAndSync(){
   const {error}=await cloud.from('account_progress').insert({owner_id:cloudUser.id,state:state});
   if(error){setAuthStatus('Could not create account progress: '+error.message);return}
  }
+ schedule=buildSchedule();
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  cloudReady=true;setPlannerLocked(false);
  if(cloudChannel)await cloud.removeChannel(cloudChannel);
  cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
   .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
-   if(payload.new&&payload.new.state){state=payload.new.state;renderDays();renderSubjects();renderChapterTracker();renderPapers();update();if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}}
+   if(payload.new&&payload.new.state){state=payload.new.state;schedule=buildSchedule();renderDays();renderSubjects();renderChapterTracker();renderPapers();update();if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}}
   }).subscribe();
  setAuthStatus('Connected · your progress follows this account on every device.');
 }
