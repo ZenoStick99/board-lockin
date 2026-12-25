@@ -925,6 +925,7 @@ function renderPYQItems(mode){
  }).join('');
  grid.querySelectorAll('[data-pyq-item]').forEach(button=>button.addEventListener('click',()=>{
   const selected=items[Number(button.dataset.pyqItem)];
+  history.pushState({boardLockinPyqQuestion:true,resourceKey:'pyq',subject:pyqCurrentSubject,pyqMode:mode,selected},'',location.pathname+location.search+'#resource-pyq-question');
   let questions=physicsPYQs.filter(q=>mode==='year'?(q.years||[q.year]).includes(selected):q.chapter===selected);
   questions.sort((x,y)=>(x.priority==='Must Do'?0:1)-(y.priority==='Must Do'?0:1)||(Number(y.year)||0)-(Number(x.year)||0)||(Number(y.marks)||0)-(Number(x.marks)||0));
   const allCount=questions.length;
@@ -943,6 +944,7 @@ function pyqSourceLinks(){
 
 function selectPYQSubject(subject){
  pyqCurrentSubject=subject;
+ history.pushState({boardLockinPyqSubject:true,resourceKey:'pyq',subject,pyqMode:'chapter'},'',location.pathname+location.search+'#resource-pyq-subject');
  document.getElementById('pyqSelectedSubject').textContent=subject;
  document.getElementById('pyqSubjectEyebrow').textContent='PREVIOUS YEAR QUESTIONS';
  document.querySelector('.pyq-subject-intro').hidden=true;
@@ -971,10 +973,10 @@ function openResourceDetail(key){
  if(openedDetail){openedDetail.classList.remove('resource-detail-enter');void openedDetail.offsetWidth;openedDetail.classList.add('resource-detail-enter');}
  document.body.classList.add('resource-page-open');
  if(!resourceHistoryOpen){
-  history.pushState({boardLockinResource:true},'',location.pathname+location.search+'#resource-'+key);
+  history.pushState({boardLockinResource:true,resourceKey:key},'',location.pathname+location.search+'#resource-'+key);
   resourceHistoryOpen=true;
  }else{
-  history.replaceState({boardLockinResource:true},'',location.pathname+location.search+'#resource-'+key);
+  history.pushState({boardLockinResource:true,resourceKey:key},'',location.pathname+location.search+'#resource-'+key);
  }
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -985,11 +987,46 @@ function closeResourceDetail(){
   showResourceCollection();
  }
 }
-window.addEventListener('popstate',()=>{
+function showPYQSubjects(){
+ const workspace=document.getElementById('pyqWorkspace');
+ if(workspace)workspace.hidden=true;
+ document.querySelector('.pyq-subject-intro').hidden=false;
+ document.querySelector('.pyq-subject-grid').hidden=false;
+ document.getElementById('pyqQuestionPreview').hidden=true;
+ document.getElementById('pyqItemGrid').hidden=false;
+ document.querySelector('.pyq-mode-switch').hidden=false;
+ document.querySelector('.pyq-priority-switch').hidden=false;
+}
+function showPYQSelection(mode){
+ const preview=document.getElementById('pyqQuestionPreview');
+ if(!preview)return;
+ preview.hidden=true;
+ document.getElementById('pyqItemGrid').hidden=false;
+ document.querySelector('.pyq-mode-switch').hidden=false;
+ document.querySelector('.pyq-priority-switch').hidden=false;
+ if(mode)renderPYQItems(mode);
+}
+window.addEventListener('popstate',event=>{
+ const view=event.state||{};
+ if(view.boardLockinPyqQuestion){
+  showPYQSelection(view.pyqMode||'chapter');
+  resourcePopHandled=true;
+  return;
+ }
+ if(view.boardLockinPyqSubject){
+  showPYQSelection(view.pyqMode||'chapter');
+  resourcePopHandled=true;
+  return;
+ }
+ if(view.boardLockinResource){
+  if(view.resourceKey==='pyq')showPYQSubjects();
+  resourcePopHandled=true;
+  return;
+ }
  if(resourceHistoryOpen){
   resourceHistoryOpen=false;
-  resourcePopHandled=true;
   showResourceCollection();
+  resourcePopHandled=true;
  }
 });
 function showOverviewPage(){
@@ -1022,16 +1059,11 @@ document.getElementById('pyqQuestionPreview')?.addEventListener('click',event=>{
  if(!back)return;
  event.preventDefault();
  event.stopPropagation();
- const preview=document.getElementById('pyqQuestionPreview');
- const grid=document.getElementById('pyqItemGrid');
- preview.hidden=true;
- grid.hidden=false;
- document.querySelector('.pyq-mode-switch').hidden=false;
- document.querySelector('.pyq-priority-switch').hidden=false;
- window.scrollTo({top:document.getElementById('pyqWorkspace').getBoundingClientRect().top+window.scrollY-18,behavior:'smooth'});
+ history.back();
 });
 document.querySelectorAll('[data-pyq-mode]').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('[data-pyq-mode]').forEach(item=>item.classList.toggle('active',item===button));
+ if(history.state?.boardLockinPyqSubject)history.replaceState({...history.state,pyqMode:button.dataset.pyqMode},'',location.pathname+location.search+'#resource-pyq-subject');
  renderPYQItems(button.dataset.pyqMode);
 }));
 document.querySelectorAll('[data-pyq-priority]').forEach(button=>button.addEventListener('click',()=>{
@@ -1042,14 +1074,7 @@ document.querySelectorAll('[data-pyq-priority]').forEach(button=>button.addEvent
 }));
 document.getElementById('pyqBackSubjects')?.addEventListener('click',event=>{
  event.preventDefault();
- document.getElementById('pyqWorkspace').hidden=true;
- document.querySelector('.pyq-subject-intro').hidden=false;
- document.querySelector('.pyq-subject-grid').hidden=false;
- document.getElementById('pyqQuestionPreview').hidden=true;
- document.getElementById('pyqItemGrid').hidden=false;
- document.querySelector('.pyq-mode-switch').hidden=false;
- document.querySelector('.pyq-priority-switch').hidden=false;
- window.scrollTo({top:document.getElementById('resourceDetail-pyq').getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});
+ history.back();
 });
 document.querySelectorAll('#resources [data-resource-open]').forEach(card=>{
  card.addEventListener('click',()=>openResourceDetail(card.dataset.resourceOpen));
