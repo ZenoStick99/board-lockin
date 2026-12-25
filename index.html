@@ -559,7 +559,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
-    if(cloudReady){if(!isChapterSetupComplete())showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+state.stream+' + English • 2027';renderSubjects();renderChapterTracker();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
+    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt)showOnboarding();else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';}}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
