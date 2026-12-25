@@ -929,7 +929,7 @@ function renderPYQItems(mode){
    ?'Year-wise questions have not been added for this subject yet.'
    :'These are the correct '+pyqCurrentSubject+' chapters. Its own PYQ questions are being added; Physics questions are not reused here.';
   if(mode==='year'){
-   grid.innerHTML='<div class="pyq-bank-pending"><b>'+escapeHtml(pyqCurrentSubject)+' year-wise bank is not available yet.</b><span>Only the Physics question set has been uploaded so far.</span></div>';
+   grid.innerHTML='<div class="pyq-bank-pending"><b>'+escapeHtml(pyqCurrentSubject)+' year-wise bank is not available yet.</b><span>Chemistry now has its own prioritised subjective question set; year tags are shown only where verified.</span></div>';
   }else{
    grid.innerHTML=chapters.map(chapter=>'<div class="pyq-item pyq-item-pending" aria-disabled="true"><span>'+escapeHtml(chapter)+'</span><small>Questions being added</small></div>').join('');
   }
@@ -939,7 +939,8 @@ function renderPYQItems(mode){
  modeSwitch.hidden=false;prioritySwitch.hidden=false;
  const hint=document.querySelector('.pyq-workspace-heading p');
  if(hint)hint.textContent='Choose how you want to practise '+pyqCurrentSubject+' PYQs.';
- const chapters=[...pyqChapterLists.Physics.filter(chapter=>activeBank.some(q=>q.chapter===chapter)),...new Set(activeBank.map(q=>q.chapter).filter(chapter=>!pyqChapterLists.Physics.includes(chapter)))];
+ const subjectChapters=pyqChapterLists[pyqCurrentSubject]||[];
+ const chapters=[...subjectChapters.filter(chapter=>activeBank.some(q=>q.chapter===chapter)),...new Set(activeBank.map(q=>q.chapter).filter(chapter=>!subjectChapters.includes(chapter)))];
  const years=[...new Set(activeBank.flatMap(item=>item.years||[item.year]))].sort((a,b)=>(Number(b)||0)-(Number(a)||0));
  const items=mode==='year'?years:chapters;
  grid.innerHTML=items.map((name,index)=>{
