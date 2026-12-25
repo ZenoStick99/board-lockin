@@ -91,7 +91,7 @@ main.wrap{min-height:calc(100vh - 110px)}
     </div>
     <div class="login-card">
       <div class="eyebrow">YOUR STUDY COMMAND CENTRE</div>
-      <h1>Welcome back.</h1>
+      <h1 id="loginTitle">Welcome back.</h1>
       <p class="login-subtitle">Sign in to continue your preparation and keep every device in sync.</p>
       <section class="authbar" id="authbar" data-mode="signin">
   <div class="auth-fields-heading" id="authFieldsHeading">Sign in to your account</div>
@@ -315,6 +315,7 @@ function setAuthMode(mode){
   const signup=mode==='signup';
   const form=document.getElementById('authbar');
   form.dataset.mode=mode;
+  document.getElementById('loginTitle').textContent=signup?'Create your account':'Welcome back.';
   document.getElementById('authFieldsHeading').textContent=signup?'Create your account':'Sign in to your account';
   document.getElementById('usernameLabel').childNodes[0].textContent=signup?'Choose a username':'Username';
   document.getElementById('passwordLabel').childNodes[0].textContent=signup?'Create a password':'Password';
