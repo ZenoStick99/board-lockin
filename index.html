@@ -308,7 +308,7 @@ function buildSchedule(){
   const chunks=Math.min(7,Math.max(1,Math.ceil(bucket.items.length/3)));
   for(let c=0;c<chunks;c++)setupTasks.push(makeTask(bucket.items.slice(Math.floor(c*bucket.items.length/chunks),Math.floor((c+1)*bucket.items.length/chunks)),'setup'));
  });
- const setupSlots=Array.from({length:14},(_,i)=>setupTasks[i]||'Incomplete-chapter catch-up · finish concepts and NCERT examples');
+ const setupSlots=Array.from({length:14},(_,i)=>setupTasks[i]||'Syllabus buffer · consolidate the incomplete chapters already assigned');
  const janPool=[...pending,...partial,...complete].sort((a,b)=>selected.indexOf(a.subject)-selected.indexOf(b.subject));
  if(!janPool.length)selected.forEach(subject=>chapterSubjects[subject].forEach((name,index)=>janPool.push({subject,name,index,status:'unset'})));
  const janTasks=[];
@@ -323,11 +323,11 @@ function buildSchedule(){
   const dt=new Date(Date.UTC(y,m-1,d));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate();
   const label=dateLabel(y,m,d);
   if(day<7){
-   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples','Syllabus completion · questions + recall']);
+   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples']);
   }else{
    const n=day-7;
    const extra=n%7===5?'Weekly timed test + paper analysis':n%7===6?'Recovery · light recall and pending corrections':extras[n%extras.length];
-   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length],extra]);
+   dates.push([label,janTasks[(n*2)%janTasks.length],janTasks[(n*2+1)%janTasks.length]]);
   }
  }
  return dates;
