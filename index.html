@@ -981,12 +981,17 @@ function renderPYQItems(mode){
  grid.innerHTML=items.map((name,index)=>'<button type="button" class="pyq-item" data-pyq-item="'+index+'">'+escapeHtml(name)+'</button>').join('');
  grid.querySelectorAll('[data-pyq-item]').forEach(button=>button.addEventListener('click',()=>{
   const selected=items[Number(button.dataset.pyqItem)];
-  const bank=physicsPYQBank[pyqCurrentSubject]||[];
-  const questions=bank.filter(item=>mode==='year'?String(item.year)===selected:(item.chapter?item.chapter===selected:true));
-  const filtered=mode==='year'?questions:questions;
+  const allQuestions=Object.values(physicsPYQBank).flat();
+  const bank=mode==='year'?allQuestions:(physicsPYQBank[selected]||[]);
+  const filtered=mode==='year'?bank.filter(item=>String(item.year)===selected):bank;
   preview.hidden=false;
+  if(pyqCurrentSubject!=='Physics'){
+   preview.hidden=false;
+   preview.innerHTML='<h4>'+escapeHtml(selected)+'</h4><p>The Physics PYQ bank is being populated first. This subject will be added in a separate verified batch.</p>';
+   return;
+  }
   if(!filtered.length){
-   preview.innerHTML='<h4>'+escapeHtml(selected)+'</h4><p>No curated Physics question is indexed for this selection yet. Use the linked complete archive below to view the full set.</p>';
+   preview.innerHTML='<h4>'+escapeHtml(selected)+'</h4><p>No curated question is indexed for this selection yet. Use the linked complete archive below to view the full set.</p>';
    return;
   }
   preview.innerHTML='<div class="pyq-results-head"><div><span>CURATED BOARD QUESTIONS</span><h4>'+escapeHtml(selected)+'</h4></div><span>'+filtered.length+' questions</span></div>'+filtered.map(item=>'<article class="pyq-question-card"><div class="pyq-question-meta"><b>'+item.year+' · Q'+item.q+'</b><span>'+item.marks+' marks</span><span>'+escapeHtml(item.section)+'</span></div><p>'+escapeHtml(item.text)+'</p><div class="pyq-question-foot"><span>'+escapeHtml(item.level)+'</span><span>Question prompt lightly paraphrased</span></div></article>').join('')+
