@@ -310,7 +310,7 @@ function buildSchedule(){
   const chunks=Math.min(7,Math.max(1,Math.ceil(bucket.items.length/3)));
   for(let c=0;c<chunks;c++)setupTasks.push(makeTask(bucket.items.slice(Math.floor(c*bucket.items.length/chunks),Math.floor((c+1)*bucket.items.length/chunks)),'setup'));
  });
- const setupSlots=Array.from({length:14},(_,i)=>setupTasks[i]||'Syllabus buffer · consolidate the incomplete chapters already assigned');
+ const setupSlots=Array.from({length:21},(_,i)=>setupTasks[i]||'Syllabus buffer · consolidate the incomplete chapters already assigned');
  const janPool=[...pending,...partial,...complete].sort((a,b)=>selected.indexOf(a.subject)-selected.indexOf(b.subject));
  if(!janPool.length)selected.forEach(subject=>chapterSubjects[subject].forEach((name,index)=>janPool.push({subject,name,index,status:'unset'})));
  const janTasks=[];
@@ -325,7 +325,7 @@ function buildSchedule(){
   const dt=new Date(Date.UTC(y,m-1,d));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate();
   const label=dateLabel(y,m,d);
   if(day<7){
-   dates.push([label,setupSlots[day*2],setupSlots[day*2+1]||'Incomplete-chapter catch-up · finish concepts and NCERT examples','Syllabus completion · NCERT questions + recall for incomplete chapters']);
+   dates.push([label,setupSlots[day*3],setupSlots[day*3+1],setupSlots[day*3+2]]);
   }else{
    const n=day-7;
    const extra=n%7===5?'Weekly timed test + paper analysis':n%7===6?'Recovery · light recall and pending corrections':extras[n%extras.length];
@@ -474,7 +474,7 @@ async function registerAndSync(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 let adminProgressRows=[];
-function dailyCompletion(s){let done=0;for(let i=0;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/144*100)}
+function dailyCompletion(s){let done=0;for(let i=ROADMAP_START_INDEX;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/ROADMAP_SLOT_COUNT*100)}
 async function loadAdminDashboard(){
  const {data,error}=await cloud.rpc('admin_list_all_progress');
  if(error){document.getElementById('adminTab').style.display='none';return}
@@ -497,11 +497,12 @@ function renderAdminSelected(){
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  const overview=document.querySelector('#overview .grid').innerHTML;
  const daily=document.getElementById('days').innerHTML;
+ renderSyllabusPhase();const syllabusPhase=document.getElementById('syllabus').innerHTML;
  const subjectHtml=document.getElementById('subjectlist').innerHTML;
  renderChapterTracker();const chapterSummaryHtml=document.getElementById('chapterSummary').innerHTML;const chapterHtml=document.getElementById('chapterList').innerHTML;
  const papers=document.getElementById('paperlist').innerHTML;
- state=liveState;schedule=liveSchedule;renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
- out.innerHTML='<div class="card"><h3>'+escapeHtml(row.username)+' · '+dailyCompletion(row.state)+'% daily completion</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Subject tracker</h3>'+subjectHtml+'</div><div class="card"><h3>Chapter check-in · '+escapeHtml(row.state.stream||'Not selected')+'</h3><div class="chapter-summary">'+chapterSummaryHtml+'</div>'+chapterHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papers+'</div>';
+ state=liveState;schedule=liveSchedule;renderDays();renderSyllabusPhase();renderSubjects();renderChapterTracker();renderPapers();update();
+ out.innerHTML='<div class="card"><h3>'+escapeHtml(row.username)+' · '+dailyCompletion(row.state)+'% roadmap completion</h3><div class="grid">'+overview+'</div></div><div class="card"><h3>Daily check-ins</h3>'+daily+'</div><div class="card"><h3>Syllabus phase · 25–31 Dec</h3>'+syllabusPhase+'</div><div class="card"><h3>Subject tracker</h3>'+subjectHtml+'</div><div class="card"><h3>Chapter check-in · '+escapeHtml(row.state.stream||'Not selected')+'</h3><div class="chapter-summary">'+chapterSummaryHtml+'</div>'+chapterHtml+'</div><div class="card"><h3>Paper scoreboard & error log</h3>'+papers+'</div>';
  out.querySelectorAll('input,textarea,select,button').forEach(el=>{el.disabled=true});
  document.getElementById('adminMeta').textContent=row.updated_at?'Last updated: '+new Date(row.updated_at).toLocaleString():'No saved progress yet';
 }
