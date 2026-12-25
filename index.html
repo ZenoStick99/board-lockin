@@ -87,6 +87,15 @@ header,main.wrap{display:none}
     <button id="chooseAnotherUsernameBtn" type="button">Choose a different username</button>
   </div>
 </div>
+<div id="invalidLoginModal" class="notice-overlay" role="dialog" aria-modal="true" aria-labelledby="invalidLoginTitle" style="display:none">
+  <div class="notice-card">
+    <div class="notice-icon" style="background:#fff0ef;color:#c34b4b">!</div>
+    <div class="notice-kicker" style="color:#c34b4b">SIGN-IN FAILED</div>
+    <h2 id="invalidLoginTitle">Invalid login credentials</h2>
+    <p>The username or password you entered is incorrect. Please check your details and try again.</p>
+    <button id="retryLoginBtn" type="button">Try again</button>
+  </div>
+</div>
 <header><div><small>CBSE • Class XII PCM + English • 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 48-day revision planner</p></div><div id="accountActions"></div></header>
 <main class="wrap">
 
@@ -264,7 +273,13 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
   if(!password){setAuthStatus('Enter your password.');return}
   setAuthStatus('Signing in…');
   const {error}=await cloud.auth.signInWithPassword({email,password});
-  if(error)setAuthStatus(error.message);
+  if(error){
+    const invalid=/invalid login credentials|invalid credentials|user not found/i.test(error.message);
+    if(invalid){
+      document.getElementById('invalidLoginModal').style.display='grid';
+      setAuthStatus('Username or password is incorrect.');
+    }else setAuthStatus(error.message);
+  }
 });
 function setAuthMode(mode){
   const signup=mode==='signup';
@@ -284,6 +299,12 @@ function setAuthMode(mode){
 }
 document.getElementById('signUpBtn').addEventListener('click',()=>setAuthMode('signup'));
 document.getElementById('backToSignInBtn').addEventListener('click',()=>setAuthMode('signin'));
+document.getElementById('retryLoginBtn').addEventListener('click',()=>{
+  document.getElementById('invalidLoginModal').style.display='none';
+  const field=document.getElementById('authPassword');
+  field.value='';field.focus();
+  setAuthStatus('Check your username and password, then try again.');
+});
 document.getElementById('chooseAnotherUsernameBtn').addEventListener('click',()=>{
   document.getElementById('usernameExistsModal').style.display='none';
   const field=document.getElementById('authUsername');
