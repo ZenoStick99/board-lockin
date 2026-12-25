@@ -124,6 +124,26 @@ main.wrap{min-height:calc(100vh - 110px)}
 #adminViewer>.card:nth-child(4){border-left-color:#d5a34d}
 @media(max-width:600px){.day{grid-template-columns:1fr;gap:7px}.day .date{display:flex;justify-content:space-between;align-items:center;gap:10px}.day .date .muted{margin:0}.subject{padding:11px}.day .task{padding:8px}}
 
+
+/* Top navigation tabs: each planner section gets its own visual identity */
+.tabs{gap:9px;margin-bottom:20px}
+.tabs button{position:relative;border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:700;letter-spacing:.01em;transition:transform .15s,box-shadow .15s,background .15s}
+.tabs button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #14264012}
+.tabs button:nth-child(1){background:#eaf1ff;color:#365b9d;border-color:#d9e5fb}
+.tabs button:nth-child(2){background:#e7f6f3;color:#18776f;border-color:#ccebe4}
+.tabs button:nth-child(3){background:#f1edff;color:#6650a4;border-color:#e2dafb}
+.tabs button:nth-child(4){background:#fff4df;color:#95651b;border-color:#f4e4c1}
+.tabs button:nth-child(5){background:#fcecf0;color:#a34e69;border-color:#f4d9e1}
+.tabs button:nth-child(6){background:#edf1f5;color:#526176;border-color:#dfe6ed}
+.tabs button.active{box-shadow:0 3px 10px #14264016;transform:translateY(-1px)}
+.tabs button:nth-child(1).active{background:#365b9d;color:#fff;border-color:#365b9d}
+.tabs button:nth-child(2).active{background:#18776f;color:#fff;border-color:#18776f}
+.tabs button:nth-child(3).active{background:#6650a4;color:#fff;border-color:#6650a4}
+.tabs button:nth-child(4).active{background:#95651b;color:#fff;border-color:#95651b}
+.tabs button:nth-child(5).active{background:#a34e69;color:#fff;border-color:#a34e69}
+.tabs button:nth-child(6).active{background:#526176;color:#fff;border-color:#526176}
+@media(max-width:480px){.tabs{gap:7px}.tabs button{padding:8px 11px;font-size:11px}}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
