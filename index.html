@@ -296,101 +296,85 @@ function buildSchedule(){
  const selected=state.stream==='PCB'?['Physics','Chemistry','Biology']:['Physics','Chemistry','Math'];
  const dates=[];
  const dateLabel=(y,m,d)=>{const dt=new Date(Date.UTC(y,m-1,d));return dt.toLocaleDateString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'})+' · '+dt.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'})};
- const chapterTasks=[];
- selected.forEach(subject=>{
-  chapterSubjects[subject].forEach((name,index)=>{
-   const status=state['chapter|'+subject+'|'+index]||'unset';
-   if(status==='incomplete'){
-    chapterTasks.push(subject+' · Finish syllabus + NCERT examples: '+name);
-    chapterTasks.push(subject+' · Board questions + active recall: '+name);
-   }else if(status==='unset'){
-    chapterTasks.push(subject+' · Chapter audit + syllabus completion: '+name);
-    chapterTasks.push(subject+' · NCERT + board questions: '+name);
-   }else if(status==='partial'){
-    chapterTasks.push(subject+' · Strengthen weak areas: '+name);
-    chapterTasks.push(subject+' · PYQs + active recall: '+name);
-   }else{
-    chapterTasks.push(subject+' · Revision + PYQs: '+name);
-   }
-  });
- });
- const extras=[
-  'English · Reading comprehension + writing practice',
-  'English · Literature revision + key themes',
-  'Weekly timed subject test + error analysis',
-  'Mixed PYQs · formulas, definitions and diagrams',
-  'Light recall · revise error log and pending questions',
-  'Practical / Viva · experiments, diagrams and key definitions'
- ];
- if(!chapterTasks.length)chapterTasks.push('PCM/PCB · Chapter revision + exam questions');
+ const english=subjects.English||[];
+ const phaseFor=day=>day<=37?'Rev 2':'Rev 3';
+ const statusRank={incomplete:0,partial:1,unset:2,complete:3};
+ const makeQueue=(subject,phase)=>{
+  const names=subject==='English'?english:chapterSubjects[subject]||[];
+  return names.map((name,index)=>({name,index,status:subject==='English'?'complete':(state['chapter|'+subject+'|'+index]||'unset')}))
+   .sort((a,b)=>{
+    const rank=(statusRank[a.status]??2)-(statusRank[b.status]??2);
+    if(rank)return rank;
+    return a.index-b.index;
+   });
+ };
+ const queues={},cursors={};
+ [...selected,'English'].forEach(subject=>{queues[subject]=makeQueue(subject,'Rev 2');cursors[subject]=0});
+ const nextChapter=(subject,phase)=>{
+  if(!queues[subject]||!queues[subject].length)return subject+': '+phase+' — mixed chapter recall';
+  const item=queues[subject][cursors[subject]++%queues[subject].length];
+  const action=item.status==='incomplete'?'Syllabus completion + NCERT':item.status==='partial'?'Weak-area revision + PYQs':'Chapter revision';
+  return subject+': '+phase+' — '+item.name+(item.status==='incomplete'?' · finish pending concepts':item.status==='partial'?' · focus on weak areas':'');
+ };
  const backlog=[];
  for(let i=ROADMAP_START_INDEX;i<48;i++){
   if(dateStatus(i)!=='past')continue;
   for(let j=0;j<3;j++){
    const oldKey='d'+i+'s'+j;
    if(checked(oldKey))continue;
-   const target=state['carry|'+oldKey];
-   if(target){
-    if(checked(target))continue;
-    const match=target.match(/^d(\\d+)s(\\d+)$/);
-    if(match&&dateStatus(Number(match[1]))==='future'){
-     backlog.push({source:oldKey,target,task:state['plan|'+target]||state['plan|'+oldKey]||'Unfinished task'});
-    }
-    continue;
-   }
-   backlog.push({source:oldKey,target:null,task:state['plan|'+oldKey]||'Unfinished task · review the missed learning objective'});
+   const oldTask=state['plan|'+oldKey];
+   if(oldTask)backlog.push(oldTask);
   }
  }
- const rows=[];
- let poolCursor=0,extraCursor=0;
+ let backlogCursor=0;
  for(let day=0;day<48;day++){
   const dt=new Date(Date.UTC(2026,11,25+day));
-  const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();
-  const row=[dateLabel(y,m,d),'','',''];
-  rows.push(row);
+  const row=[dateLabel(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()),'','',''];
+  dates.push(row);
   if(day<ROADMAP_START_INDEX){
-   row[1]='Syllabus completion · focus on chapters marked incomplete';
-   row[2]='NCERT practice · strengthen chapter fundamentals';
-   row[3]='Recall + questions · prepare for the January roadmap';
+   row[1]='Syllabus completion · focus only on chapters marked incomplete';
+   row[2]='NCERT examples + core concepts from pending chapters';
+   row[3]='Closed-book recall + board-style questions';
    continue;
   }
-  const status=dateStatus(day);
+  const dateState=dateStatus(day),phase=phaseFor(day),weekday=dt.getUTCDay();
+  const keys=[0,1,2].map(slot=>'d'+day+'s'+slot);
+  let generated;
+  if(weekday===6){
+   generated=['WEEKLY TEST','Timed test on this week’s chapters ('+selected.join(' / ')+')','Check mistakes + update the error log'];
+  }else if(weekday===0){
+   const carry=backlog.slice(backlogCursor,backlogCursor+2);
+   backlogCursor+=carry.length;
+   generated=['RECOVERY + LIGHT REVISION','45–60 min: formulas / definitions / flashcards',carry.length?'Plan next week + clear backlog: '+carry.join(' · '):'Plan next week + clear any pending backlog'];
+  }else{
+   const third=selected[2];
+   const pairs={
+    1:['Chemistry',third],
+    2:[third,'English'],
+    3:['English','Physics'],
+    4:['Chemistry',third],
+    5:[third,'English'],
+    6:['Physics','Chemistry']
+   };
+   const pair=pairs[weekday]||['Physics','Chemistry'];
+   generated=[nextChapter(pair[0],phase),nextChapter(pair[1],phase),'20–30 PYQs / NCERT questions + 15-min closed-book recall'];
+   if(day>=38){
+    // Final-polish cycle revisits the highest-priority chapters more frequently.
+    generated=generated.map((task,index)=>index<2?task.replace('Rev 2','Rev 3'):task);
+   }
+  }
   for(let slot=0;slot<3;slot++){
-   const key='d'+day+'s'+slot,planKey='plan|'+key;
-   if(status!=='future'){
-    if(!state[planKey]){
-     state[planKey]=chapterTasks[poolCursor%chapterTasks.length];
-     poolCursor++;
-    }
+   const planKey='plan|'+keys[slot];
+   if(dateState==='past'||dateState==='today'){
+    if(!state[planKey])state[planKey]=generated[slot];
     row[slot+1]=state[planKey];
-    continue;
-   }
-   const reserved=backlog.find(item=>item.target===key);
-   let task;
-   if(reserved){
-    task='CARRY FORWARD · '+reserved.task.replace(/^CARRY FORWARD · /,'');
    }else{
-    const nextBacklog=backlog.find(item=>!item.target);
-    if(nextBacklog){
-     task='CARRY FORWARD · '+nextBacklog.task.replace(/^CARRY FORWARD · /,'');
-     nextBacklog.target=key;
-     state['carry|'+nextBacklog.source]=key;
-    }else if((day-ROADMAP_START_INDEX)%7===5&&slot===2){
-     task=extras[2];
-    }else if((day-ROADMAP_START_INDEX)%7===6&&slot===2){
-     task=extras[4];
-    }else if(slot===2&&((day-ROADMAP_START_INDEX)%7===2)){
-     task=extras[(extraCursor++%3===0)?0:1];
-    }else{
-     task=chapterTasks[poolCursor%chapterTasks.length];
-     poolCursor++;
-    }
+    state[planKey]=generated[slot];
+    row[slot+1]=generated[slot];
    }
-   state[planKey]=task;
-   row[slot+1]=task;
   }
  }
- return rows;
+ return dates;
 }
 function setPlannerLocked(locked){
   document.querySelectorAll('#days input,#subjectlist input,#chapterList button,#setupChapterList button,#paperlist input,#paperlist textarea').forEach(el=>{el.disabled=locked});
