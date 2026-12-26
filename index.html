@@ -1888,11 +1888,11 @@ async function loadAdminDashboard(){
  if(error){document.getElementById('adminTab').style.display='none';return}
  adminProgressRows=data||[];
  document.getElementById('adminTab').style.display='inline-block';
- const users=adminProgressRows,withProgress=users.filter(u=>u.state);
+ const users=adminProgressRows,cbseUsers=users.filter(u=>String(u.username||'').toLowerCase()!=='madamji'),withProgress=cbseUsers.filter(u=>u.state);
  document.getElementById('adminStats').innerHTML=
   '<div class="card"><div class="muted">Registered students</div><div class="metric">'+users.length+'</div></div>'+
-  '<div class="card"><div class="muted">Students with saved progress</div><div class="metric">'+withProgress.length+'</div></div>'+
-  '<div class="card"><div class="muted">Average daily completion</div><div class="metric">'+(withProgress.length?Math.round(withProgress.reduce((a,u)=>a+dailyCompletion(u.state),0)/withProgress.length):0)+'%</div></div>';
+  '<div class="card"><div class="muted">Students with saved CBSE progress</div><div class="metric">'+withProgress.length+'</div></div>'+
+  '<div class="card"><div class="muted">Average CBSE roadmap completion</div><div class="metric">'+(withProgress.length?Math.round(withProgress.reduce((a,u)=>a+dailyCompletion(u.state),0)/withProgress.length):0)+'%</div></div>';
  const sel=document.getElementById('adminUserSelect');
  sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
  renderAdminSelected();
@@ -1916,6 +1916,11 @@ function renderAdminSelected(){
  const row=adminProgressRows.find(r=>r.user_id===document.getElementById('adminUserSelect').value);
  const out=document.getElementById('adminViewer');
  if(!row||!row.state){out.innerHTML='<p class="muted">This student has no saved progress yet.</p>';return}
+ if(String(row.username||'').toLowerCase()==='madamji'){
+  out.innerHTML=window.renderMadamJiAdminProgress?window.renderMadamJiAdminProgress(row.state.madamjiProfile):'<p class="muted">MadamJi’s Class 10 progress viewer is loading.</p>';
+  document.getElementById('adminMeta').textContent=row.updated_at?'Last updated: '+new Date(row.updated_at).toLocaleString():'No saved progress yet';
+  return;
+ }
  const liveState=state,liveSchedule=schedule;state=row.state||{};schedule=buildSchedule();
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  const overview=document.querySelector('#overview .grid').innerHTML;
@@ -2630,6 +2635,18 @@ function getProfile(){if(!state.madamjiProfile){state.madamjiProfile={version:1,
 function save(){profile.lastUpdated=new Date().toISOString();queueCloudSave()}
 function status(key,index){return profile.chapters[key+'|'+index]||'unset'}
 function progress(){var total=0,complete=0,partial=0,incomplete=0;subjects.forEach(function(s){s.chapters.forEach(function(_,i){total++;var v=status(s.key,i);if(v==='complete')complete++;else if(v==='partial')partial++;else if(v==='incomplete')incomplete++})});return {total:total,complete:complete,partial:partial,incomplete:incomplete,done:complete+partial*.5,pct:total?Math.round((complete+partial*.5)/total*100):0}}
+window.renderMadamJiAdminProgress=function(saved){
+ if(!saved)return '<div class="card"><h3>MadamJi · ASSEB Class X</h3><p class="muted">No Class 10 chapter progress has been saved yet.</p></div>';
+ var chapters=saved.chapters||{},full=0,partial=0,incomplete=0,total=0,done=0,html='';
+ subjects.forEach(function(sub){
+  var sf=0,sp=0,si=0,su=0;
+  sub.chapters.forEach(function(_,i){total++;var v=chapters[sub.key+'|'+i]||'unset';if(v==='complete'){sf++;full++}else if(v==='partial'){sp++;partial++}else if(v==='incomplete'){si++;incomplete++}else su++});
+  var value=sf+sp*.5,pct=sub.chapters.length?Math.round(value/sub.chapters.length*100):0;done+=value;
+  html+='<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">'+escapeHtml(sub.name)+'</h3><strong>'+pct+'%</strong></div><div style="height:8px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0"><div style="height:100%;width:'+pct+'%;background:var(--teal);border-radius:20px"></div></div><p class="muted" style="margin:0">'+sf+' full · '+sp+' partial · '+si+' incomplete · '+su+' not checked</p></div>';
+ });
+ var pct=total?Math.round(done/total*100):0,practicalsSaved=saved.practicals||{},practicalDone=Object.keys(practicalsSaved).filter(function(k){return practicalsSaved[k]===true}).length;
+ return '<div class="card"><h3>MadamJi · ASSEB Division-I · Class X</h3><p class="muted">Assamese medium · HSLC 2027 · Computer Science (E)</p><div class="grid"><div class="card"><div class="muted">Syllabus completed</div><div class="metric">'+pct+'%</div></div><div class="card"><div class="muted">Fully completed</div><div class="metric">'+full+'</div></div><div class="card"><div class="muted">Partially completed</div><div class="metric">'+partial+'</div></div><div class="card"><div class="muted">Remaining / unchecked</div><div class="metric">'+(total-full-partial)+'</div></div></div><p class="muted">Progress uses full chapters + half credit for partial chapters ('+done+'/'+total+' chapter equivalents).</p></div><div class="card"><h3>Class 10 subject progress</h3><div class="grid">'+html+'</div></div><div class="card"><h3>Computer Science practicals</h3><p class="muted">'+practicalDone+'/'+practicals.length+' areas prepared</p></div>';
+};
 function scheduleFor(day){var d=new Date(Date.UTC(2026,11,27+day)),order=['Math','Science','Social','Assamese','English','Computer'],a=order[day%6],b=order[(day+2)%6];function task(k,mode){var s=subjects.filter(function(x){return x.key===k})[0],pool=s.chapters.map(function(n,i){return {name:n,index:i}});if(!mode)pool=pool.filter(function(x){return status(k,x.index)!=='complete'});var pick=pool[(Math.floor(day/6)+day)%Math.max(1,pool.length)];return s.name+': '+(pick?pick.name:'chapter revision')+(mode?' — active recall + written practice':' — finish concepts + textbook questions')}if(d.getTime()<Date.UTC(2027,0,1)){if(d.getUTCDay()===0)return ['Syllabus wrap-up: check remaining chapters','Complete one pending topic or weak concept','Short self-test + correct mistakes'];return [task(a,false),task(b,false),'Finish notes + textbook exercises; update chapter status']}if(d.getUTCDay()===0)return ['Weekly revision recap: revisit completed topics','Clear one weak area using active recall','Short self-test + correct mistakes'];if(d.getUTCDay()===6)return ['Timed subject test: '+subjects.filter(function(s){return s.key===a})[0].name,'Analyse mistakes and update your error log','Computer Science: coding / practical revision'];return [task(a,true),task(b,true),'Recall + practice: 10 questions or one timed written answer']}
 function allDays(){var arr=[],d=new Date(Date.UTC(2027,0,1)),end=new Date(Date.UTC(2027,2,16)),i=0;for(;d<=end;d.setUTCDate(d.getUTCDate()+1),i++)arr.push({i:i,date:new Date(d),key:dateKey(d),tasks:scheduleFor(i+5)});return arr}
 function root(){var el=document.getElementById('madamjiDashboard');if(!el){el=document.createElement('main');el.id='madamjiDashboard';document.querySelector('header').after(el)}return el}
