@@ -875,18 +875,23 @@ body.madamji-account #accountActions button{
 @media(max-width:650px){#madamjiDashboard .mj-detail-exam-list{grid-template-columns:1fr}#madamjiDashboard .mj-resource-detail-top{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){#madamjiDashboard .mj-resource-detail-page{animation:none}}
 
-/* Make horizontally scrollable navigation discoverable on touch screens */
-.nav-swipe-hint,.mj-nav-swipe-hint{display:none}
+/* Subtle edge cue: the clipped navigation continues horizontally */
 @media(max-width:700px){
- .nav-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-9px 2px 12px;color:#728096;font-size:10px;font-weight:700;letter-spacing:.025em}
- .nav-swipe-icon{font-size:15px;color:#168b91}
- .nav-swipe-arrow{display:inline-block;color:#168b91;animation:navSwipeNudge 1.5s ease-in-out infinite}
- #madamjiDashboard .mj-nav-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:-11px 4px 12px;color:#8b7188;font-size:10px;font-weight:750;letter-spacing:.025em}
- #madamjiDashboard .mj-nav-swipe-hint>span:first-child{font-size:15px;color:#9a6688}
- #madamjiDashboard .mj-nav-swipe-arrow{display:inline-block;color:#9a6688;animation:navSwipeNudge 1.5s ease-in-out infinite}
+ .tabs::after{
+  content:"›";position:sticky;right:0;z-index:3;flex:0 0 25px;align-self:stretch;
+  display:flex;align-items:center;justify-content:center;margin-left:-25px;
+  color:#168b91;font-size:25px;font-weight:500;line-height:1;
+  background:linear-gradient(90deg,rgba(243,246,250,0),rgba(243,246,250,.96) 42%);
+  pointer-events:none;
+ }
+ #madamjiDashboard .mj-tabs::after{
+  content:"›";position:sticky;right:0;z-index:3;flex:0 0 25px;align-self:stretch;
+  display:flex;align-items:center;justify-content:center;margin-left:-25px;
+  color:#9a6688;font-size:25px;font-weight:500;line-height:1;
+  background:linear-gradient(90deg,rgba(238,229,240,0),rgba(238,229,240,.97) 42%);
+  pointer-events:none;
+ }
 }
-@keyframes navSwipeNudge{0%,100%{transform:translateX(0);opacity:.65}50%{transform:translateX(4px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.nav-swipe-arrow,#madamjiDashboard .mj-nav-swipe-arrow{animation:none}}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -969,7 +974,7 @@ body.madamji-account #accountActions button{
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
 
-<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="resources">Resources</button><button data-tab="feedback">Feedback</button><button data-tab="subjects">Subject tracker</button><button data-tab="chapters">Chapter check-in</button><button data-tab="papers">Paper scoreboard</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav><div class="nav-swipe-hint" aria-hidden="true"><span class="nav-swipe-icon">↔</span> Swipe to see all tabs <span class="nav-swipe-arrow">→</span></div>
+<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily plan</button><button data-tab="resources">Resources</button><button data-tab="feedback">Feedback</button><button data-tab="subjects">Subject tracker</button><button data-tab="chapters">Chapter check-in</button><button data-tab="papers">Paper scoreboard</button><button data-tab="admin" id="adminTab" style="display:none">Admin</button><button data-tab="guide">Plan guide</button></nav>
 <section id="overview" class="page active"><div class="card syllabus-progress-card"><div class="syllabus-progress-head"><div><div class="muted">SYLLABUS COMPLETION</div><div class="syllabus-progress-title">Your syllabus progress</div></div><div class="syllabus-progress-value" id="syllabusPercent">0%</div></div><div class="bar syllabus-progress-bar"><i id="syllabusProgressBar"></i></div><div class="syllabus-progress-meta"><span id="syllabusProgressCount">0 / 37 chapter-equivalents completed</span><span id="syllabusPartialCount">0 partially complete</span></div></div><div class="grid"><div class="card"><div class="muted">Board roadmap completion · from 1 Jan</div><div class="metric" id="percent">0%</div><div class="bar"><i id="overallbar"></i></div></div><div class="card"><div class="muted">Roadmap tasks completed</div><div class="metric" id="done">0 / 123</div></div><div class="card"><div class="muted">Roadmap days completed</div><div class="metric" id="daysdone">0 / 41</div></div><div class="card"><div class="muted">Incomplete chapters · cover by 31 Dec</div><div class="metric" id="incompleteChapterCount">0</div><div class="muted">Listed subject-wise in Daily plan</div></div></div><div class="card"><h2>Your preparation phases</h2><p><b>25–31 December · Syllabus completion</b> — work only on chapters marked incomplete. Fully complete and partially complete chapters are not placed in this phase.</p><p><b>1 January onward · Board roadmap</b> — revise fully complete chapters, strengthen partially complete chapters alongside revision, and continue any unfinished syllabus where necessary.</p><p><b>February · Final preparation</b> — timed practice, PYQs, error correction and exam readiness.</p></div><div class="hint">Your check-ins save automatically to your account and sync across your signed-in devices. Use the Daily Plan to tick each completed slot.</div></section>
 <section id="daily" class="page"><div class="card daily-shell">
 <div class="daily-heading"><h2>Daily plan</h2><span>25 Dec 2026 – 10 Feb 2027</span></div>
@@ -2663,7 +2668,7 @@ window.renderMadamJiAdminProgress=function(saved){
 function scheduleFor(day){var d=new Date(Date.UTC(2026,11,27+day)),order=['Math','Science','Social','Assamese','English','Computer'],a=order[day%6],b=order[(day+2)%6];function task(k,mode){var s=subjects.filter(function(x){return x.key===k})[0],pool=s.chapters.map(function(n,i){return {name:n,index:i}});if(!mode)pool=pool.filter(function(x){return status(k,x.index)!=='complete'});var pick=pool[(Math.floor(day/6)+day)%Math.max(1,pool.length)];return s.name+': '+(pick?pick.name:'chapter revision')+(mode?' — active recall + written practice':' — finish concepts + textbook questions')}if(d.getTime()<Date.UTC(2027,0,1)){if(d.getUTCDay()===0)return ['Syllabus wrap-up: check remaining chapters','Complete one pending topic or weak concept','Short self-test + correct mistakes'];return [task(a,false),task(b,false),'Finish notes + textbook exercises; update chapter status']}if(d.getUTCDay()===0)return ['Weekly revision recap: revisit completed topics','Clear one weak area using active recall','Short self-test + correct mistakes'];if(d.getUTCDay()===6)return ['Timed subject test: '+subjects.filter(function(s){return s.key===a})[0].name,'Analyse mistakes and update your error log','Computer Science: coding / practical revision'];return [task(a,true),task(b,true),'Recall + practice: 10 questions or one timed written answer']}
 function allDays(){var arr=[],d=new Date(Date.UTC(2027,0,1)),end=new Date(Date.UTC(2027,2,16)),i=0;for(;d<=end;d.setUTCDate(d.getUTCDate()+1),i++)arr.push({i:i,date:new Date(d),key:dateKey(d),tasks:scheduleFor(i+5)});return arr}
 function root(){var el=document.getElementById('madamjiDashboard');if(!el){el=document.createElement('main');el.id='madamjiDashboard';document.querySelector('header').after(el)}return el}
-function tabHeader(){var tabs=[['overview','⌂','Overview'],['daily','◷','Daily plan'],['resources','▧','Resources'],['feedback','✉','Feedback'],['chapters','▤','Chapter tracker'],['practical','⌘','CS practicals']];return '<section class="mj-hero"><div class="mj-kicker">ASSEB DIVISION-I · HSLC 2027</div><h2>A little progress every day 🌸</h2></section><nav class="mj-tabs">'+tabs.map(function(t){return '<button type="button" data-mj-tab="'+t[0]+'" class="'+(activeTab===t[0]?'active':'')+'"><span class="mj-tab-icon" aria-hidden="true">'+t[1]+'</span><span>'+t[2]+'</span></button>'}).join('')+'</nav><div class="mj-nav-swipe-hint" aria-hidden="true"><span>↔</span> Swipe to see all tabs <span class="mj-nav-swipe-arrow">→</span></div>'}
+function tabHeader(){var tabs=[['overview','⌂','Overview'],['daily','◷','Daily plan'],['resources','▧','Resources'],['feedback','✉','Feedback'],['chapters','▤','Chapter tracker'],['practical','⌘','CS practicals']];return '<section class="mj-hero"><div class="mj-kicker">ASSEB DIVISION-I · HSLC 2027</div><h2>A little progress every day 🌸</h2></section><nav class="mj-tabs">'+tabs.map(function(t){return '<button type="button" data-mj-tab="'+t[0]+'" class="'+(activeTab===t[0]?'active':'')+'"><span class="mj-tab-icon" aria-hidden="true">'+t[1]+'</span><span>'+t[2]+'</span></button>'}).join('')+'</nav>'}
 var madamjiCountdownTimer=null;
 function updateMadamJiCountdown(){
  var target=new Date('2027-02-26T00:00:00+05:30').getTime(),left=Math.max(0,target-Date.now());
