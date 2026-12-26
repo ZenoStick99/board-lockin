@@ -2008,6 +2008,24 @@ body.madamji-account .tabs button.active{background:#603b58;color:#fff;border-co
 .mj-note{padding:13px 15px;background:#f8f1f6;border:1px solid #eadde9;border-radius:10px;color:#76576f;font-size:12px;line-height:1.5}
 .mj-practical-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f0e8f0;font-size:13px}
 @media(max-width:620px){#madamjiDashboard{padding:12px 12px 34px}.mj-day{grid-template-columns:1fr;gap:7px}.mj-day-date{display:flex;justify-content:space-between;align-items:center}.mj-day-date small{margin:0}.mj-chapter-row{grid-template-columns:1fr;gap:7px}.mj-statuses{justify-content:flex-start}.mj-subject-progress{grid-template-columns:110px minmax(0,1fr) 35px;gap:7px}}
+
+/* Match the dashboard's main content panels to the lavender-wine theme */
+#madamjiDashboard .mj-card{
+ background:linear-gradient(145deg,#fffdfd 0%,#f8f2f9 100%);
+ border-color:#e5d6e7;
+ box-shadow:0 5px 18px #603b5810;
+}
+#madamjiDashboard .mj-card h3,
+#madamjiDashboard .mj-chapter-head h3{color:#603b58}
+#madamjiDashboard .mj-hero{
+ background:linear-gradient(120deg,#fffdfd 0%,#f5edf7 58%,#f8edf2 100%);
+ border-color:#e3d3e5;
+}
+#madamjiDashboard .mj-day-date{background:#f1e8f4;border-color:#e3d3e9;color:#603b58}
+#madamjiDashboard .mj-task{background:#fbf7fc;border-color:#eadfeb}
+#madamjiDashboard .mj-tabs button{background:#fdfafd;border-color:#e5d8e7}
+#madamjiDashboard .mj-tabs button.active{background:linear-gradient(115deg,#56334f,#744765);border-color:#603b58;color:#fff}
+#madamjiDashboard .mj-chip{background:#f1e3ed;color:#87506e}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
