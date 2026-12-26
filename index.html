@@ -532,6 +532,48 @@ body.resource-page-open #resources .resource-detail-content{min-height:55vh}
 .pyq-back-selection{position:sticky!important;top:10px!important;z-index:40!important;display:inline-flex!important;align-items:center;min-height:42px;padding:11px 16px!important;margin:0 0 14px!important;background:#e5f1ff!important;border:1px solid #7eaddf!important;color:#174f88!important;box-shadow:0 6px 18px #173d6426!important;font-size:12px!important;font-weight:900!important}
 .pyq-back-selection:hover{background:#d7eaff!important;border-color:#548fca!important}
 #pyqBackSubjects[hidden]{display:none!important}
+
+/* Final polish: consistent controls, keyboard focus, and responsive finishing. */
+:root{--focus-ring:#168b91;--control-shadow:0 2px 7px #1426400a}
+button,input,textarea,select{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--focus-ring) 35%,transparent);outline-offset:3px}
+button:disabled{opacity:.52;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+input,textarea,select{color:var(--ink);background:#fff}
+input::placeholder,textarea::placeholder{color:#9aa6b5}
+.card{box-shadow:var(--control-shadow)}
+.page h2{letter-spacing:-.025em}
+.page h3{letter-spacing:-.012em}
+.tabs button{min-height:40px}
+.tabs button:focus-visible{z-index:2}
+.task,.subject label,.pyq-question-card,.resource-card,.chapter-subject{transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.task:hover,.subject label:hover{border-color:#d3dfe9}
+.pyq-question-card:hover{border-color:#cbd9e8;box-shadow:0 5px 16px #1e293b0c}
+.pyq-item:focus-visible,.pyq-subject-card:focus-visible,.resource-back:focus-visible,.pyq-back-subject:focus-visible{outline:3px solid #168b9145;outline-offset:3px}
+.pyq-subject-card{cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.pyq-subject-card:hover{transform:translateY(-2px);border-color:#a9c3e0;box-shadow:0 8px 20px #1426400d}
+.pyq-question-card>p{font-size:13px;line-height:1.72}
+.pyq-question-meta span{white-space:nowrap}
+.resource-detail-top{gap:10px}
+.resource-back,.pyq-back-subject,.pyq-back-selection{min-height:40px}
+.timetable-table-wrap:focus-within{outline:2px solid #168b9130;outline-offset:2px}
+footer{font-size:11px;letter-spacing:.015em}
+@media(max-width:600px){
+  body{font-size:13px}
+  .wrap{padding:12px}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .tabs button{width:100%;min-width:0;white-space:normal;line-height:1.25;padding:9px 7px}
+  .syllabus-progress-meta{gap:6px;flex-wrap:wrap}
+  .pyq-results-head{align-items:flex-start}
+  .pyq-results-head>span{white-space:nowrap}
+  .pyq-question-card{padding:12px}
+  .pyq-question-card>p{font-size:12px}
+  .resource-detail-label{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
