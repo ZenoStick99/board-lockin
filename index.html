@@ -1873,7 +1873,7 @@ async function registerAndSync(){
     const remoteStamp=Date.parse(payload.new.updated_at||'')||0;
     // Ignore our own Realtime echo and protect local edits waiting to sync.
     if(cloudDirty||remoteStamp<=lastLocalWriteAt)return;
-    state=payload.new.state;const liveName=(cloudUser?.user_metadata?.username||cloudUser?.email?.split('@')[0]||'').toLowerCase();if(liveName==='madamji'&&window.renderMadamJiDashboard){window.renderMadamJiDashboard();return;}schedule=buildSchedule();renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
+    state=payload.new.state;const liveName=(cloudUser?.user_metadata?.username||cloudUser?.email?.split('@')[0]||'').toLowerCase();if(liveName==='madamji'){if(window.madamJiNeedsChapterSetup&&window.madamJiNeedsChapterSetup()){if(window.mountMadamJiChapterSetup)window.mountMadamJiChapterSetup()}else if(window.renderMadamJiDashboard){window.renderMadamJiDashboard()}return;}schedule=buildSchedule();renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
     if(document.getElementById('onboardingScreen').style.display==='grid'){renderChapterTracker('setupChapterList','setupChapterSummary');updateSetupProgress()}
    }
   }).subscribe();
