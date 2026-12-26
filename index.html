@@ -2389,6 +2389,79 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
  }
  body.madamji-account header .board-countdown{width:100%;max-width:none}
 }
+
+/* Mobile-only header repair: normal title flow, account row, then countdown */
+@media(max-width:760px){
+ body.madamji-account header{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  gap:12px!important;
+  padding:16px 16px 18px!important;
+  min-height:0!important;
+ }
+ body.madamji-account header .header-copy{
+  order:1!important;display:block!important;
+  width:100%!important;min-width:0!important;
+  padding:0!important;margin:0!important;
+ }
+ body.madamji-account header .header-copy h1{
+  font-size:clamp(25px,7vw,32px)!important;
+  line-height:1.12!important;
+  overflow-wrap:anywhere;
+  margin:7px 0 6px!important;
+ }
+ body.madamji-account header .header-copy p{
+  max-width:100%!important;line-height:1.45!important;
+  overflow-wrap:anywhere;
+ }
+ body.madamji-account header .header-tools{
+  order:2!important;display:flex!important;
+  flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:10px!important;
+  width:100%!important;min-width:0!important;
+  margin:0!important;
+ }
+ body.madamji-account header #accountActions{
+  position:static!important;inset:auto!important;
+  order:1!important;display:flex!important;
+  flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;
+  margin:0!important;
+ }
+ body.madamji-account header #accountActions .account-welcome{
+  min-width:0!important;align-items:flex-end!important;
+ }
+ body.madamji-account header #accountActions .account-username{
+  max-width:min(42vw,170px)!important;overflow-wrap:anywhere;
+ }
+ body.madamji-account header .board-countdown{
+  order:2!important;display:block!important;
+  width:100%!important;max-width:none!important;
+  min-width:0!important;flex:none!important;
+  margin:0!important;padding:11px 12px!important;
+ }
+ body.madamji-account header .countdown-units{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:5px!important;
+ }
+ body.madamji-account header .countdown-units>div{min-width:0!important}
+ body.madamji-account header .countdown-units b{
+  font-size:clamp(18px,5.5vw,23px)!important;
+ }
+ body.madamji-account header .countdown-units span{font-size:10px!important}
+ body.madamji-account header .countdown-label,
+ body.madamji-account header .countdown-date{
+  white-space:normal!important;overflow-wrap:anywhere;
+ }
+}
+@media(max-width:380px){
+ body.madamji-account header{padding:14px 12px 16px!important}
+ body.madamji-account header #accountActions{gap:6px!important}
+ body.madamji-account header #accountActions .account-username{max-width:34vw!important}
+ body.madamji-account header #accountActions button{font-size:10px!important;padding:6px 8px!important}
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
