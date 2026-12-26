@@ -1840,35 +1840,44 @@ function setAccountLoading(title,description,note){const screen=document.getElem
 function hideAccountLoading(){document.getElementById('plannerLoadingScreen').style.display='none'}
 function setUsernameError(message){const label=document.getElementById('usernameLabel'),error=document.getElementById('usernameFieldError');label.classList.toggle('invalid',!!message);error.textContent=message||''}
 function queueCloudSave(){
- if(!cloudUser)return;
+ const ownerId=cloudUser?.id;
+ if(!ownerId)return;
  cloudDirty=true;const version=++localEditVersion;
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>{
+  if(cloudUser?.id!==ownerId)return;
   const snapshot=JSON.parse(JSON.stringify(state)),stamp=new Date().toISOString();
   lastLocalWriteAt=Math.max(lastLocalWriteAt,Date.parse(stamp));
   cloudWriteChain=cloudWriteChain.then(async()=>{
-   const {error}=await cloud.from('account_progress').upsert({owner_id:cloudUser.id,state:snapshot,updated_at:stamp},{onConflict:'owner_id'});
-   if(error){setAuthStatus('Cloud save issue: '+error.message);return}
-   if(version===localEditVersion){cloudDirty=false;setAuthStatus('Synced to your account · '+new Date().toLocaleTimeString())}
-  }).catch(error=>setAuthStatus('Cloud save issue: '+error.message));
+   const {error}=await cloud.from('account_progress').upsert({owner_id:ownerId,state:snapshot,updated_at:stamp},{onConflict:'owner_id'});
+   if(error){if(cloudUser?.id===ownerId)setAuthStatus('Cloud save issue: '+error.message);return}
+   if(cloudUser?.id===ownerId&&version===localEditVersion){cloudDirty=false;setAuthStatus('Synced to your account · '+new Date().toLocaleTimeString())}
+  }).catch(error=>{if(cloudUser?.id===ownerId)setAuthStatus('Cloud save issue: '+error.message)});
  },350);
 }
 async function registerAndSync(){
- if(!cloudUser)return;
- cloudReady=false;setPlannerLocked(true);setAuthStatus('Loading your account progress…');
- const {data:existing,error:readError}=await cloud.from('account_progress').select('*').eq('owner_id',cloudUser.id).maybeSingle();
+ const user=cloudUser;
+ if(!user)return;
+ cloudReady=false;cloudDirty=false;clearTimeout(cloudSaveTimer);localEditVersion++;lastLocalWriteAt=0;
+ state={};schedule=[];setPlannerLocked(true);setAuthStatus('Loading your account progress…');
+ const {data:existing,error:readError}=await cloud.from('account_progress').select('*').eq('owner_id',user.id).maybeSingle();
+ if(cloudUser?.id!==user.id)return;
  if(readError){setAuthStatus('Could not load account progress: '+readError.message);return}
- if(existing){state=existing.state||{}}
+ if(existing){state=existing.state&&typeof existing.state==='object'?existing.state:{}}
  else{
-  const {error}=await cloud.from('account_progress').insert({owner_id:cloudUser.id,state:state});
+  state={};
+  const {error}=await cloud.from('account_progress').insert({owner_id:user.id,state:{}});
+  if(cloudUser?.id!==user.id)return;
   if(error){setAuthStatus('Could not create account progress: '+error.message);return}
  }
  schedule=buildSchedule();
  renderDays();renderSubjects();renderChapterTracker();renderPapers();update();
  cloudReady=true;setPlannerLocked(false);queueCloudSave();
  if(cloudChannel)await cloud.removeChannel(cloudChannel);
- cloudChannel=cloud.channel('account-progress-'+cloudUser.id)
-  .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+cloudUser.id},async(payload)=>{
+ if(cloudUser?.id!==user.id)return;
+ cloudChannel=cloud.channel('account-progress-'+user.id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'account_progress',filter:'owner_id=eq.'+user.id},async(payload)=>{
+   if(cloudUser?.id!==user.id)return;
    if(payload.new&&payload.new.state){
     const remoteStamp=Date.parse(payload.new.updated_at||'')||0;
     // Ignore our own Realtime echo and protect local edits waiting to sync.
@@ -2056,6 +2065,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     if(cloudReady){if(username==='madamji'){document.getElementById('onboardingScreen').style.display='none';hideAccountLoading();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='none';if(window.madamJiNeedsChapterSetup&&window.madamJiNeedsChapterSetup()){window.mountMadamJiChapterSetup();return;}window.mountMadamJiDashboard();return;}const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
   }else{
     cloudReady=false;setPlannerLocked(true);
+    clearTimeout(cloudSaveTimer);cloudDirty=false;localEditVersion++;lastLocalWriteAt=0;state={};schedule=[];
     document.getElementById('authUsername').disabled=false;
     document.getElementById('authPassword').disabled=false;
     document.getElementById('signInBtn').style.display='inline-block';
