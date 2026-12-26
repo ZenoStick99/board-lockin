@@ -722,6 +722,96 @@ body.sample-reader-open{overflow:hidden;overscroll-behavior:none}
  .sample-paper-group-head h3{font-size:13px}
 }
 
+
+/* MadamJi private account theme */
+body.madamji-account{
+ --bg:#fff7fb;--card:#fff;--ink:#573b4d;--muted:#9a7c90;--line:#f2dce8;
+ --navy:#a85f86;--teal:#d77da8;--pale:#fde8f2;--gold:#fff0f6;
+ background:
+  radial-gradient(ellipse at 8% 7%,#ffe5f1 0,transparent 28%),
+  radial-gradient(ellipse at 94% 16%,#f4e9ff 0,transparent 25%),
+  linear-gradient(180deg,#fff8fc,#fff4f9 58%,#fff9fc);
+ color:var(--ink);
+}
+body.madamji-account header{
+ background:linear-gradient(118deg,#a75c83,#bd78a0 58%,#9b78ad);
+ box-shadow:0 8px 28px #a85f861f;
+}
+body.madamji-account header small{color:#ffeaf4}
+body.madamji-account header p{color:#fff0f7}
+body.madamji-account .card{
+ border-color:#f1dce7;box-shadow:0 7px 24px #b76b9410;
+ border-radius:18px;
+}
+body.madamji-account .tabs button{
+ background:#fff0f6;color:#995879;border-color:#f2d6e4;
+ box-shadow:0 2px 8px #a85f8608;
+}
+body.madamji-account .tabs button.active{
+ background:#ad638b;color:#fff;border-color:#ad638b;
+ box-shadow:0 5px 14px #ad638b30;
+}
+body.madamji-account .tabs button:nth-child(n){background:#fff0f6;color:#995879;border-color:#f2d6e4}
+body.madamji-account .tabs button.active:nth-child(n){background:#ad638b;color:#fff;border-color:#ad638b}
+body.madamji-account .bar{background:#f8e4ee}
+body.madamji-account .bar i{background:linear-gradient(90deg,#e7a0c0,#bb78aa)}
+body.madamji-account .hint{background:#fff0f6;border:1px solid #f3d9e6;color:#87516f;border-radius:14px}
+body.madamji-account .subject,
+body.madamji-account .chapter-subject{
+ background:#fffafd;border-color:#efd8e5;box-shadow:0 3px 12px #b76b940a;
+}
+body.madamji-account .subject h3:before{background:#d88eaf}
+body.madamji-account .subject label,
+body.madamji-account .chapter-status{
+ border-color:#f1dce7;
+}
+body.madamji-account .subject input{accent-color:#c978a0}
+body.madamji-account .chapter-status.active{
+ background:#f8dfeb;border-color:#d58aaf;color:#874765;
+}
+body.madamji-account .daily-stat{
+ background:#fffafd;border-color:#f1dce7;
+}
+body.madamji-account .daily-stat b{color:#a85f86}
+body.madamji-account .resource-card,
+body.madamji-account .resource-detail{
+ border-color:#f0dce7;box-shadow:0 7px 24px #b76b9410;
+}
+body.madamji-account .resource-card{background:#fffafd}
+body.madamji-account .resource-card .resource-icon{
+ background:#fde8f2;color:#a85f86;
+}
+body.madamji-account .onboarding-screen{
+ background:
+  radial-gradient(ellipse at 12% 8%,#ffe2ef 0,transparent 38%),
+  radial-gradient(ellipse at 90% 16%,#f0e5ff 0,transparent 32%),
+  linear-gradient(145deg,#fff7fb,#fcecf5 58%,#fff8fc);
+}
+body.madamji-account .onboarding-brand{color:#925575}
+body.madamji-account .onboarding-brand .brand-mark{
+ border-color:#edc9dc;background:#fff8fc;color:#a85f86;
+}
+body.madamji-account .onboarding-brand .brand-caption{color:#a77d96}
+body.madamji-account .onboarding-card{
+ border-color:#f0d7e4;box-shadow:0 22px 65px #a85f861c;
+}
+body.madamji-account .onboarding-card .eyebrow{color:#b66b91}
+body.madamji-account .setup-progress{background:#fde8f2;color:#a85f86}
+body.madamji-account .setup-stream-option.selected,
+body.madamji-account .setup-stream-option[aria-pressed="true"]{
+ border-color:#d58aaf;background:#fff0f6;color:#925575;
+}
+body.madamji-account button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+body.madamji-account button:active{transform:scale(.985)}
+body.madamji-account .account-welcome-label{color:#ffe6f1}
+body.madamji-account #accountActions button{
+ border-color:#ffffff66;background:#ffffff18;color:#fff;
+}
+@media(prefers-reduced-motion:reduce){
+ body.madamji-account button{transition:none}
+ body.madamji-account button:active{transform:none}
+}
+
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -1631,6 +1721,21 @@ const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
 });
 let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
+function applyAccountAppearance(username){
+ const madamJi=String(username||'').trim().toLowerCase()==='madamji';
+ document.body.classList.toggle('madamji-account',madamJi);
+ if(!madamJi){document.title='Board Lock-in | Class XII';return}
+ document.title='MadamJi | Study Corner';
+ const heading=document.querySelector('header h1');
+ const subtitle=document.querySelector('header p');
+ const label=document.getElementById('streamHeaderLabel');
+ if(heading)heading.textContent="MadamJi's Study Corner";
+ if(subtitle)subtitle.textContent='A little space for big dreams · Your Class 10 study hub';
+ if(label)label.textContent='ASSEB · CLASS X · HSLC 2027';
+ const countdown=document.querySelector('.board-countdown');
+ if(countdown)countdown.style.display='none';
+}
+
 let cloudWriteChain=Promise.resolve(),localEditVersion=0,lastLocalWriteAt=0,cloudDirty=false;
 function setAuthStatus(message){document.getElementById('authStatus').textContent=message}
 function setAccountLoading(title,description,note){const screen=document.getElementById('plannerLoadingScreen');screen.querySelector('h2').textContent=title;screen.querySelector('p').innerHTML=description;screen.querySelector('.planner-loading-note').textContent=note||'PLEASE WAIT';screen.style.display='grid'}
@@ -1778,6 +1883,8 @@ cloud.auth.onAuthStateChange((_event,session)=>{
   // Keep Supabase's auth callback synchronous; run data requests after the callback returns.
   setTimeout(async()=>{
   cloudUser=session?.user||null;
+  const activeUsername=(cloudUser?.user_metadata?.username||cloudUser?.email?.split('@')[0]||'').toLowerCase();
+  applyAccountAppearance(activeUsername);
   if(cloudUser){
     document.getElementById('loginScreen').style.display='none';document.querySelector('header').style.display='none';document.querySelector('main.wrap').style.display='none';document.getElementById('onboardingScreen').style.display='none';setAccountLoading('Preparing your account','Loading your saved progress and checking your study setup.','SECURELY CONNECTING YOUR WORKSPACE');
     document.getElementById('authUsername').disabled=true;
@@ -1803,7 +1910,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(welcome,signout);
     await registerAndSync();
     await loadAdminDashboard();
-    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
+    if(cloudReady){const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent=username==='madamji'?'ASSEB · CLASS X · HSLC 2027':'CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
