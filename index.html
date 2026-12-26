@@ -2255,6 +2255,23 @@ body.madamji-account .tabs button.active{background:#603b58;color:#fff;border-co
  #madamjiDashboard .mj-tabs button[data-mj-tab="daily"]::after,
  #madamjiDashboard .mj-tabs button[data-mj-tab="resources"]::after{display:none}
 }
+
+/* Keep shared header countdown in MadamJi's matching wine/lavender theme */
+body.madamji-account .board-countdown{
+ background:linear-gradient(135deg,#744866 0%,#603b58 58%,#815879 100%);
+ border:1px solid #d9b8ce;
+ box-shadow:0 8px 22px #603b5828;
+}
+body.madamji-account .countdown-label{color:#f5dfec}
+body.madamji-account .countdown-units b{color:#fff}
+body.madamji-account .countdown-units span,
+body.madamji-account .countdown-date{color:#ead5e5}
+#madamjiDashboard .mj-tabs button,
+#madamjiDashboard .mj-resource-card,
+#madamjiDashboard .mj-statuses button{
+ -webkit-tap-highlight-color:transparent;
+ user-select:none;-webkit-user-select:none;
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
