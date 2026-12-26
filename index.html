@@ -1323,9 +1323,16 @@ function updatePYQSubjects(){
   card.hidden=card.dataset.pyqStream==='PCB'&&stream!=='PCB'||card.dataset.pyqStream==='PCM'&&stream!=='PCM';
  });
 }
+function updateSamplePapersForStream(){
+ const stream=state.stream==='PCB'?'PCB':'PCM';
+ document.querySelectorAll('#resourceDetail-sample [data-sample-stream]').forEach(row=>{
+  row.hidden=row.dataset.sampleStream==='PCB'&&stream!=='PCB'||row.dataset.sampleStream==='PCM'&&stream!=='PCM';
+ });
+}
 function openResourceDetail(key){
  if(key==='timetable')updateTimetableForStream();
  if(key==='pyq')updatePYQSubjects();
+ if(key==='sample')updateSamplePapersForStream();
  const stack=document.getElementById('resourceDetailStack');
  if(!stack)return;
  document.querySelectorAll('#resources .resource-detail').forEach(el=>el.hidden=el.id!=='resourceDetail-'+key);
