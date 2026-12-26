@@ -1045,7 +1045,8 @@ body.madamji-account #accountActions button{
 <div class="grid" id="adminStats"></div>
 <label class="muted">Select student<select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
 
-<div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div></div>
+<div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div>
+<div class="card admin-feedback-card"><div class="admin-feedback-head"><div><h2>Student feedback inbox</h2><p class="muted">Private submissions from both study programs · newest first</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div><div id="adminFeedbackStatus" class="muted" role="status" aria-live="polite">Loading feedback…</div><div id="adminFeedbackList"></div></div></div>
 </section>
 <section id="guide" class="page"><div class="card"><h2>How your preparation is organised</h2><p><b>25–31 December · Syllabus wrap-up:</b> use the subject-wise note at the top of Daily plan to finish only chapters marked Incomplete. This is not a separate check-in column.</p><p><b>1 January–10 February · Board roadmap:</b> the daily schedule begins on 1 January. Fully complete chapters are revised, partially complete chapters are strengthened alongside revision, and unfinished syllabus is carried forward where necessary.</p><p>All roadmap completion indicators measure the 1 January onward schedule only.</p></div><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
 <section id="feedback" class="page"><div class="feedback-wrap"><div class="feedback-card"><div class="feedback-kicker">YOUR VOICE MATTERS</div><h2>Help us improve Board Lock-in.</h2><p>Share honest feedback about what is working, what feels confusing, or what should change next.</p><form id="mainFeedbackForm" class="feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Tell us what you think…" required></textarea></label><div class="feedback-form-foot"><span>Please do not include passwords or private information.</span><button type="submit">Send feedback</button></div><p class="feedback-status" id="mainFeedbackStatus" role="status" aria-live="polite"></p></form></div></div></section>
@@ -1895,7 +1896,22 @@ async function loadAdminDashboard(){
  const sel=document.getElementById('adminUserSelect');
  sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
  renderAdminSelected();
+ await loadAdminFeedback();
 }
+async function loadAdminFeedback(){
+ const status=document.getElementById('adminFeedbackStatus'),list=document.getElementById('adminFeedbackList');
+ if(!status||!list)return;
+ status.textContent='Loading feedback…';
+ const {data,error}=await cloud.rpc('admin_list_student_feedback');
+ if(error){status.textContent='Could not load feedback: '+error.message;list.innerHTML='';return}
+ const rows=data||[];
+ status.textContent=rows.length?rows.length+' submission'+(rows.length===1?'':'s')+' received':'No feedback submissions yet.';
+ list.innerHTML=rows.map(function(row){
+  const date=row.created_at?new Date(row.created_at).toLocaleString():'Date unavailable';
+  return '<article class="admin-feedback-item"><div class="admin-feedback-meta"><strong>'+escapeHtml(row.username||'Student')+'</strong><span>'+escapeHtml(row.program||'')+'</span><span>'+escapeHtml(row.category||'Other')+'</span><time>'+escapeHtml(date)+'</time></div><p>'+escapeHtml(row.message||'').replace(/\\n/g,'<br>')+'</p></article>';
+ }).join('');
+}
+document.getElementById('refreshAdminFeedback')?.addEventListener('click',loadAdminFeedback);
 function renderAdminSelected(){
  const row=adminProgressRows.find(r=>r.user_id===document.getElementById('adminUserSelect').value);
  const out=document.getElementById('adminViewer');
@@ -2589,6 +2605,9 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 #madamjiDashboard .mj-feedback-actions button{border:0;border-radius:10px;padding:11px 18px;background:linear-gradient(120deg,#744866,#603b58);color:#fff;font-weight:750;cursor:pointer}
 #madamjiDashboard .mj-feedback-actions button:disabled{opacity:.6;cursor:wait}
 #madamjiDashboard .mj-feedback-actions span{font-size:11px;color:#805d78}
+
+/* Admin-only feedback inbox */
+.admin-feedback-card{margin-top:22px}.admin-feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.admin-feedback-head h2{margin:0 0 5px}.admin-feedback-head p{margin:0 0 12px}.admin-feedback-head button{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}.admin-feedback-item{padding:15px 0;border-top:1px solid var(--line)}.admin-feedback-meta{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap}.admin-feedback-meta strong{color:var(--ink)}.admin-feedback-meta span{font-size:11px;color:var(--muted);background:var(--soft, #f3f5f8);padding:4px 8px;border-radius:20px}.admin-feedback-meta time{margin-left:auto;font-size:11px;color:var(--muted)}.admin-feedback-item p{margin:10px 0 0;line-height:1.6;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}@media(max-width:600px){.admin-feedback-meta time{margin-left:0;width:100%}}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
