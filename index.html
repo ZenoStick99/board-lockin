@@ -602,6 +602,23 @@ footer{font-size:11px;letter-spacing:.015em}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Resource cards should behave like controls, not selectable text on touch. */
+#resources .resource-card-clickable,
+#resources .resource-card-clickable *,
+#resources .pyq-subject-card,
+#resources .pyq-subject-card *,
+#resources [data-pyq-item],
+#resources [data-pyq-mode],
+#resources [data-pyq-priority],
+#resources [data-resource-back],
+#resources #pyqBackSubjects{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#resources .resource-card-clickable{cursor:pointer;touch-action:manipulation}
+#resources button,#resources a{-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
