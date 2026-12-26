@@ -2303,6 +2303,45 @@ body.madamji-account header #accountActions{
  body.madamji-account header .board-countdown{width:100%;min-width:0}
  body.madamji-account header #accountActions{width:100%}
 }
+
+/* MadamJi header: account controls top-right, countdown on its own row below */
+body.madamji-account header{
+ position:relative;
+ display:flex;flex-direction:column;align-items:stretch;
+ gap:14px;
+ padding-top:58px;
+}
+body.madamji-account header .header-copy{
+ order:1;flex:none;width:100%;min-width:0;padding-top:0;
+}
+body.madamji-account header .header-tools{
+ order:2;display:flex;justify-content:flex-end;align-items:flex-start;
+ width:100%;flex:none;min-width:0;
+}
+body.madamji-account header .board-countdown{
+ width:min(100%,360px);min-width:0;max-width:100%;flex:none;
+ margin-left:auto;
+}
+body.madamji-account header #accountActions{
+ position:absolute;top:14px;right:clamp(14px,3vw,36px);
+ display:flex;flex-direction:row;align-items:center;justify-content:flex-end;
+ gap:10px;width:auto;max-width:calc(100% - 28px);min-width:0;
+}
+body.madamji-account header #accountActions .account-welcome{
+ align-items:flex-end;
+}
+body.madamji-account header #accountActions .account-username{max-width:150px}
+@media(max-width:760px){
+ body.madamji-account header{padding:58px 16px 18px;gap:12px}
+ body.madamji-account header #accountActions{top:12px;right:16px;max-width:calc(100% - 32px)}
+ body.madamji-account header .header-tools{display:flex;width:100%}
+ body.madamji-account header .board-countdown{width:100%;max-width:none}
+}
+@media(max-width:380px){
+ body.madamji-account header #accountActions{gap:7px}
+ body.madamji-account header #accountActions .account-username{max-width:95px;font-size:12px}
+ body.madamji-account header #accountActions button{padding:6px 8px;font-size:10px}
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
