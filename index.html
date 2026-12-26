@@ -1927,6 +1927,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     const signout=document.getElementById('signOutBtn');if(signout)signout.style.display='none';
     hideAccountLoading();
     document.getElementById('loginScreen').style.display='grid';
+    const madamJiDashboard=document.getElementById('madamjiDashboard');if(madamJiDashboard)madamJiDashboard.style.display='none';
     document.querySelector('header').style.display='none';
     document.querySelector('main.wrap').style.display='none';
     setAuthStatus('Signed out · sign in to access your cloud-saved planner.');
