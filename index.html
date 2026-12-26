@@ -620,6 +620,16 @@ footer{font-size:11px;letter-spacing:.015em}
 #resources .resource-card-clickable{cursor:pointer;touch-action:manipulation}
 #resources button,#resources a{-webkit-tap-highlight-color:transparent}
 
+/* In-app sample-paper viewer */
+.sample-paper-open,.sample-paper-viewer-head button{border:1px solid #d7e7eb;border-radius:8px;background:#f2f8fa;color:#176d83;padding:8px 12px;font:700 11px inherit;cursor:pointer;white-space:nowrap}
+.sample-paper-open:hover,.sample-paper-viewer-head button:hover{background:#e5f2f4;border-color:#9fc9cf}
+.sample-paper-viewer{margin:18px 0;padding:12px;border:1px solid #dce6ee;border-radius:14px;background:#f8fafc}
+.sample-paper-viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sample-paper-viewer-head span{font-size:9px;letter-spacing:.12em;font-weight:800;color:#168b91}
+.sample-paper-viewer-head h3{margin:3px 0 0;font-size:15px}
+#samplePaperFrame{display:block;width:100%;height:min(76vh,820px);min-height:480px;border:1px solid #dce4ec;border-radius:9px;background:white}
+.sample-paper-viewer-note{font-size:10px;color:#7b8796;margin:8px 2px 0}
+@media(max-width:600px){.sample-paper-viewer{padding:8px;margin:14px -2px}.sample-paper-viewer-head{align-items:flex-start}.sample-paper-viewer-head button{font-size:10px;padding:7px 9px}#samplePaperFrame{height:70vh;min-height:420px}}
 /* Third-party sample-paper library */
 .sample-paper-notice{display:flex;flex-direction:column;gap:4px;padding:13px 15px;margin:2px 0 18px;border:1px solid #cfe5e2;border-radius:12px;background:#f2faf8;color:#315b58}
 .sample-paper-notice b{font-size:12px;color:#176d68}.sample-paper-notice span{font-size:11px;line-height:1.55}
@@ -756,25 +766,29 @@ footer{font-size:11px;letter-spacing:.015em}
 </div></div></div>
       <div class="resource-detail" id="resourceDetail-sample" hidden>
         <div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div>
-        <div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Practice Sample Papers</h2><p>Additional third-party SQPs for full-length board-style practice.</p></div></div>
+        <div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Practice Sample Papers</h2><p>Open independent practice papers inside Board Lock-in.</p></div></div>
         <div class="resource-detail-content">
-          <div class="sample-paper-notice"><b>Independent practice papers · 2026–27 pattern</b><span>These are independently prepared practice papers—not official CBSE SQPs. Attempt the paper first, then use its marking scheme to check your work.</span></div>
-          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Science & Mathematics</h3><span>FREE PRACTICE</span></div><div class="sample-paper-list">
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physics</b><small>042 · 70 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/physics" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Chemistry</b><small>043 · 70 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/chemistry" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
-            <div class="sample-paper-row" data-sample-stream="PCM"><div><b>Mathematics</b><small>041 · PCM · 80 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/maths" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
-            <div class="sample-paper-row" data-sample-stream="PCB"><div><b>Biology</b><small>044 · PCB · 70 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/biology" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
+          <div class="sample-paper-notice"><b>Independent practice papers · 2026–27 pattern</b><span>Choose a subject to load its practice collection in the viewer below. The paper source is embedded here; you do not need to navigate away from Board Lock-in.</span></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Science & Mathematics</h3><span>IN-APP VIEWER</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physics</b><small>042 · 70 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Physics · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/physics">View paper</button></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Chemistry</b><small>043 · 70 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Chemistry · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/chemistry">View paper</button></div>
+            <div class="sample-paper-row" data-sample-stream="PCM"><div><b>Mathematics</b><small>041 · PCM · 80 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Mathematics · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/maths">View paper</button></div>
+            <div class="sample-paper-row" data-sample-stream="PCB"><div><b>Biology</b><small>044 · PCB · 70 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Biology · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/biology">View paper</button></div>
           </div></div>
-          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Languages</h3><span>FREE PRACTICE</span></div><div class="sample-paper-list">
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>English Core</b><small>301 · 80 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/english-core" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Hindi Core</b><small>302 · 80 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/hindi-core" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Languages</h3><span>IN-APP VIEWER</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>English Core</b><small>301 · 80 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="English Core · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/english-core">View paper</button></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Hindi Core</b><small>302 · 80 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Hindi Core · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/hindi-core">View paper</button></div>
           </div></div>
-          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Other subjects</h3><span>FREE PRACTICE</span></div><div class="sample-paper-list">
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physical Education</b><small>048 · 70 marks · 3 hours</small></div><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers/physical-education" target="_blank" rel="noopener">Paper + marking scheme ↗</a></div>
-            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Information Technology</b><small>802 · Six practice sets</small></div><a href="https://mycstutorial.in/class-12-information-technology-802-sample-papers-2026-27/" target="_blank" rel="noopener">Open 6 practice sets ↗</a></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Other subjects</h3><span>IN-APP VIEWER</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physical Education</b><small>048 · 70 marks · 3 hours</small></div><button type="button" class="sample-paper-open" data-sample-title="Physical Education · Practice SQP" data-sample-url="https://worksheets.ambiful.com/cbse/class-12-sample-papers/physical-education">View paper</button></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Information Technology</b><small>802 · Six practice sets</small></div><button type="button" class="sample-paper-open" data-sample-title="Information Technology 802 · Practice Sets" data-sample-url="https://mycstutorial.in/class-12-information-technology-802-sample-papers-2026-27/">View sets</button></div>
           </div></div>
-          <div class="sample-paper-foot"><b>More practice</b><span>Ambiful provides a free paper and marking scheme for the listed subjects; IT has a separate six-set collection.</span><a href="https://worksheets.ambiful.com/cbse/class-12-sample-papers" target="_blank" rel="noopener">Browse all Ambiful subjects ↗</a></div>
-          <p class="sample-paper-source">Sources: Ambiful Worksheets (original 2026–27 pattern papers) and My CS Tutorial (IT 802 practice sets). These are independent study resources and are not affiliated with CBSE. Always check that the topics match your current syllabus.</p>
+          <div class="sample-paper-viewer" id="samplePaperViewer" hidden>
+            <div class="sample-paper-viewer-head"><div><span>BOARD LOCK-IN VIEWER</span><h3 id="samplePaperViewerTitle">Practice paper</h3></div><button type="button" id="samplePaperViewerClose">Close viewer</button></div>
+            <iframe id="samplePaperFrame" title="Embedded sample paper" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe>
+            <p class="sample-paper-viewer-note">The document is displayed within Board Lock-in. If the provider blocks embedding, its page may not render here; a directly embeddable PDF is needed for a fully native viewer.</p>
+          </div>
+          <p class="sample-paper-source">Independent third-party practice resources. These are not official CBSE SQPs. Content remains hosted by its original publisher and is displayed here through an embedded viewer.</p>
         </div>
       </div>
       <div class="resource-detail" id="resourceDetail-additional" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-icon">＋</div><div><h2>Additional Resources</h2><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Extra revision notes, formula sheets and useful study references will be available here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
@@ -1465,6 +1479,19 @@ document.querySelectorAll('#resources [data-resource-open]').forEach(card=>{
  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openResourceDetail(card.dataset.resourceOpen)}});
 });
 document.querySelectorAll('#resources [data-resource-back]').forEach(button=>button.addEventListener('click',closeResourceDetail));
+document.querySelectorAll('#resourceDetail-sample [data-sample-stream]').forEach(row=>row.querySelector('.sample-paper-open')?.addEventListener('click',()=>{
+ const viewer=document.getElementById('samplePaperViewer'),frame=document.getElementById('samplePaperFrame');
+ document.getElementById('samplePaperViewerTitle').textContent=row.querySelector('[data-sample-title]')?.dataset.sampleTitle||'Practice paper';
+ frame.src=row.querySelector('[data-sample-url]')?.dataset.sampleUrl||'about:blank';
+ viewer.hidden=false;
+ viewer.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('samplePaperViewerClose')?.addEventListener('click',()=>{
+ const viewer=document.getElementById('samplePaperViewer');
+ document.getElementById('samplePaperFrame').src='about:blank';
+ viewer.hidden=true;
+});
+
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='daily')setTimeout(focusCurrentRoadmapDay,80)}));
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));renderDays()}));document.getElementById('search').addEventListener('input',renderDays);
 renderDays();renderSubjects();renderPapers();update();setPlannerLocked(true);
