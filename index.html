@@ -675,12 +675,6 @@ body.sample-reader-open{overflow:hidden;overscroll-behavior:none}
  .sample-paper-group-head h3{font-size:13px}
 }
 
-/* Optional, low-volume interface click sound; disabled by default. */
-.ui-sound-toggle{align-self:center;border:1px solid #ffffff38;background:#ffffff10;color:#eaf1f8;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .16s,border-color .16s,transform .16s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.ui-sound-toggle:hover{background:#ffffff20;border-color:#ffffff70}
-.ui-sound-toggle:active{transform:scale(.97)}
-.ui-sound-toggle:focus-visible{outline:3px solid #8bc8d8;outline-offset:3px}
-@media(max-width:760px){.header-tools{width:100%;flex-wrap:wrap;gap:10px}.ui-sound-toggle{order:2}}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -758,7 +752,7 @@ body.sample-reader-open{overflow:hidden;overscroll-behavior:none}
     <button id="retryLoginBtn" type="button">Try again</button>
   </div>
 </div>
-<header><div class="header-copy"><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div class="header-tools"><div class="board-countdown" aria-live="off"><div class="countdown-label">COUNTDOWN TO YOUR FIRST BOARD EXAM</div><div class="countdown-units"><div><b id="countdownDays">—</b><span>Days</span></div><div><b id="countdownHours">—</b><span>Hours</span></div><div><b id="countdownMinutes">—</b><span>Min</span></div><div><b id="countdownSeconds">—</b><span>Sec</span></div></div><div class="countdown-date">16 February 2027 · 10:30 AM IST</div></div><button id="uiSoundToggle" class="ui-sound-toggle" type="button" aria-pressed="false" aria-label="Turn interface sounds on">Sound: Off</button><div id="accountActions"></div></div></header>
+<header><div class="header-copy"><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div class="header-tools"><div class="board-countdown" aria-live="off"><div class="countdown-label">COUNTDOWN TO YOUR FIRST BOARD EXAM</div><div class="countdown-units"><div><b id="countdownDays">—</b><span>Days</span></div><div><b id="countdownHours">—</b><span>Hours</span></div><div><b id="countdownMinutes">—</b><span>Min</span></div><div><b id="countdownSeconds">—</b><span>Sec</span></div></div><div class="countdown-date">16 February 2027 · 10:30 AM IST</div></div><div id="accountActions"></div></div></header>
 <main class="wrap">
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
@@ -1783,45 +1777,4 @@ cloud.auth.onAuthStateChange((_event,session)=>{
  },{passive:false});
 })();
 </script>
-<script>
-/* Optional UI click sound. User-controlled, off by default, and persisted locally. */
-(()=>{
- const toggle=document.getElementById('uiSoundToggle');
- if(!toggle)return;
- const storageKey='boardLockinUiSound';
- let enabled=false,audioContext=null;
- try{enabled=localStorage.getItem(storageKey)==='on'}catch(_){enabled=false}
- const paint=()=>{toggle.textContent=enabled?'Sound: On':'Sound: Off';toggle.setAttribute('aria-pressed',String(enabled));toggle.setAttribute('aria-label',enabled?'Turn interface sounds off':'Turn interface sounds on')};
- const playTap=()=>{
-  if(!enabled)return;
-  try{
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-   if(!AudioCtx)return;
-   if(!audioContext)audioContext=new AudioCtx();
-   if(audioContext.state==='suspended')audioContext.resume();
-   const now=audioContext.currentTime;
-   // A warm, muted tactile tick: filtered noise with a very soft low body.
-   // No bright pitched beep, to suit the calm navy/teal planner interface.
-   const length=Math.max(1,Math.floor(audioContext.sampleRate*0.055));
-   const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
-   const samples=buffer.getChannelData(0);
-   for(let i=0;i<length;i++)samples[i]=(Math.random()*2-1)*(1-i/length);
-   const noise=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),tapGain=audioContext.createGain();
-   noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=0.55;
-   tapGain.gain.setValueAtTime(0.0001,now);tapGain.gain.exponentialRampToValueAtTime(0.045,now+0.004);tapGain.gain.exponentialRampToValueAtTime(0.0001,now+0.052);
-   noise.connect(filter);filter.connect(tapGain);tapGain.connect(audioContext.destination);noise.start(now);noise.stop(now+0.056);
-   const body=audioContext.createOscillator(),bodyGain=audioContext.createGain();
-   body.type='sine';body.frequency.setValueAtTime(175,now);bodyGain.gain.setValueAtTime(0.0001,now);bodyGain.gain.exponentialRampToValueAtTime(0.009,now+0.004);bodyGain.gain.exponentialRampToValueAtTime(0.0001,now+0.045);
-   body.connect(bodyGain);bodyGain.connect(audioContext.destination);body.start(now);body.stop(now+0.05);
-  }catch(_){/* Audio is optional; never interrupt navigation if unavailable. */}
- };
- paint();
- toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem(storageKey,enabled?'on':'off')}catch(_){}paint()});
- document.addEventListener('click',event=>{
-  if(!enabled)return;
-  const control=event.target.closest('button:not(:disabled),[role="button"]');
-  if(!control||control===toggle||control.getAttribute('aria-disabled')==='true')return;
-  playTap();
- },true);
-})();
-</script></body></html>
+</body></html>
