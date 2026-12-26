@@ -2471,16 +2471,16 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
  body.madamji-account header #accountActions button{font-size:10px!important;padding:6px 8px!important}
 }
 
-/* MadamJi daily plan: preview behind a calm review overlay */
-#madamjiDashboard .mj-daily-review-stage{position:relative;isolation:isolate;min-height:490px;border-radius:16px;overflow:hidden;background:#f5eff6}
-#madamjiDashboard .mj-daily-blurred{filter:blur(4px);opacity:.58;pointer-events:none;user-select:none;-webkit-user-select:none;transform:scale(1.008);transform-origin:center top}
-#madamjiDashboard .mj-daily-review-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 22px;background:linear-gradient(135deg,rgba(248,241,249,.72),rgba(255,249,252,.78));}
+/* MadamJi daily plan: compact review preview with a clearer background */
+#madamjiDashboard .mj-daily-review-stage{position:relative;isolation:isolate;height:410px;min-height:410px;border-radius:16px;overflow:hidden;background:#f5eff6}
+#madamjiDashboard .mj-daily-blurred{position:absolute;inset:0;overflow:hidden;filter:blur(2px);opacity:.82;pointer-events:none;user-select:none;-webkit-user-select:none;transform:scale(1.004);transform-origin:center top}
+#madamjiDashboard .mj-daily-review-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;background:linear-gradient(135deg,rgba(248,241,249,.86),rgba(255,249,252,.88));}
 #madamjiDashboard .mj-review-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ead9e9,#f5e4ec);color:#754d70;font-size:23px;box-shadow:0 5px 18px #68435d16;margin-bottom:17px}
 #madamjiDashboard .mj-review-kicker{font-size:10px;font-weight:850;letter-spacing:.16em;color:#986b8e}
 #madamjiDashboard .mj-daily-review-overlay h2{margin:10px 0 8px;color:#603b58;font-size:clamp(21px,3vw,27px);line-height:1.2}
 #madamjiDashboard .mj-daily-review-overlay p{max-width:410px;margin:0;color:#786477;font-size:14px;line-height:1.65}
 #madamjiDashboard .mj-review-foot{margin-top:17px;padding:8px 13px;border:1px solid #dfcddd;border-radius:999px;background:#fff9fcaa;color:#855d7d;font-size:11px;font-weight:700}
-@media(max-width:600px){#madamjiDashboard .mj-daily-review-stage{min-height:420px}#madamjiDashboard .mj-daily-review-overlay{padding:24px 18px}#madamjiDashboard .mj-daily-review-overlay p{font-size:13px}}
+@media(max-width:600px){#madamjiDashboard .mj-daily-review-stage{height:370px;min-height:370px}#madamjiDashboard .mj-daily-review-overlay{padding:22px 18px}#madamjiDashboard .mj-daily-review-overlay p{font-size:13px}}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
