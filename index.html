@@ -2039,7 +2039,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     welcome.className='account-welcome';
     const welcomeLabel=document.createElement('span');
     welcomeLabel.className='account-welcome-label';
-    welcomeLabel.textContent=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase()==='madamji'?'WELCOME 🦋':'WELCOME';
+    welcomeLabel.textContent=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase()==='madamji'?'WELCOME 🌷':'WELCOME';
     const usernameEl=document.createElement('span');
     usernameEl.className='account-username';
     usernameEl.textContent=cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'Student';
