@@ -2537,6 +2537,21 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
  #madamjiDashboard .mj-detail-exam-list .mj-exam-row{grid-template-columns:34px minmax(0,1fr);padding:12px}
  #madamjiDashboard .mj-detail-exam-list .mj-exam-row strong{font-size:12px}
 }
+
+/* MadamJi resource cards: matching square tiles */
+#madamjiDashboard .mj-resource-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ max-width:900px;
+ align-items:stretch;
+}
+#madamjiDashboard .mj-resource-grid .mj-resource-card{
+ width:100%;min-width:0;min-height:0;aspect-ratio:1 / 1;
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+@media(max-width:650px){
+ #madamjiDashboard .mj-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #madamjiDashboard .mj-resource-grid .mj-resource-card{min-height:0;padding:clamp(12px,3vw,17px)}
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
