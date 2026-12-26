@@ -1954,10 +1954,10 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     const welcomeLabel=document.createElement('span');
     welcomeLabel.className='account-welcome-label';
     welcomeLabel.textContent=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase()==='madamji'?'WELCOME 🌷':'WELCOME';
-    const username=document.createElement('span');
-    username.className='account-username';
-    username.textContent=cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'Student';
-    welcome.append(welcomeLabel,username);
+    const usernameEl=document.createElement('span');
+    usernameEl.className='account-username';
+    usernameEl.textContent=cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'Student';
+    welcome.append(welcomeLabel,usernameEl);
     const signout=document.createElement('button');
     signout.id='signOutBtn';
     signout.type='button';
