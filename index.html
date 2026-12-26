@@ -1724,15 +1724,22 @@ let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
 function applyAccountAppearance(username){
  const madamJi=String(username||'').trim().toLowerCase()==='madamji';
  document.body.classList.toggle('madamji-account',madamJi);
- if(!madamJi){document.title='Board Lock-in | Class XII';return}
- document.title='MadamJi | Study Corner';
  const heading=document.querySelector('header h1');
  const subtitle=document.querySelector('header p');
  const label=document.getElementById('streamHeaderLabel');
+ const countdown=document.querySelector('.board-countdown');
+ if(!madamJi){
+  document.title='Board Lock-in | Class XII';
+  if(heading)heading.textContent='Board Lock-in';
+  if(subtitle)subtitle.textContent='25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation';
+  if(label)label.textContent='CBSE • Class XII · 2027';
+  if(countdown)countdown.style.display='';
+  return;
+ }
+ document.title='MadamJi | Study Corner';
  if(heading)heading.textContent="MadamJi's Study Corner";
  if(subtitle)subtitle.textContent='A little space for big dreams · Your Class 10 study hub';
  if(label)label.textContent='ASSEB · CLASS X · HSLC 2027';
- const countdown=document.querySelector('.board-countdown');
  if(countdown)countdown.style.display='none';
 }
 
