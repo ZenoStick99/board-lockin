@@ -1221,12 +1221,16 @@ document.getElementById('saveStreamBtn').addEventListener('click',()=>{if(!pendi
 document.getElementById('changeStreamBtn').addEventListener('click',showStreamSetup);
 function renderPapers(){document.getElementById('paperlist').innerHTML=Array.from({length:8},(_,i)=>{let k='paper'+i;return '<div class="card"><b>Paper '+(i+1)+'</b><div class="row"><label class="muted">Subject<input type="text" data-k="'+k+'s" value="'+(state[k+'s']||'')+'" placeholder="Subject"></label><label class="muted">Date<input type="text" data-k="'+k+'d" value="'+(state[k+'d']||'')+'" placeholder="Date"></label></div><label class="muted">Score<input type="text" data-k="'+k+'m" value="'+(state[k+'m']||'')+'" placeholder="e.g. 62/70"></label><label class="muted">Top 3 errors / corrections<textarea data-k="'+k+'e" placeholder="Record the three biggest errors">'+(state[k+'e']||'')+'</textarea></label><label class="task"><input type="checkbox" data-k="'+k+'f" '+(checked(k+'f')?'checked':'')+'> Errors fixed and revisited</label></div>'}).join('');document.querySelectorAll('#paperlist [data-k]').forEach(el=>el.addEventListener('change',e=>{let k=e.target.dataset.k;state[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()}))}
 function updateBoardCountdown(){
- const target=new Date('2027-02-16T10:30:00+05:30').getTime();
+ const madamJi=document.body.classList.contains('madamji-account');
+ const target=new Date(madamJi?'2027-02-26T09:00:00+05:30':'2027-02-16T10:30:00+05:30').getTime();
  let left=Math.max(0,target-Date.now());
  const day=86400000,hour=3600000,minute=60000;
  const values={countdownDays:Math.floor(left/day),countdownHours:Math.floor(left%day/hour),countdownMinutes:Math.floor(left%hour/minute),countdownSeconds:Math.floor(left%minute/1000)};
  Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0')});
- if(left===0){const label=document.querySelector('.countdown-label');if(label)label.textContent='YOUR BOARD EXAMS HAVE BEGUN';}
+ const label=document.querySelector('.countdown-label');
+ if(label)label.textContent=left===0?'YOUR BOARD EXAMS HAVE BEGUN':(madamJi?'COUNTDOWN TO FIRST HSLC EXAM':'COUNTDOWN TO YOUR FIRST BOARD EXAM');
+ const date=document.querySelector('.board-countdown .countdown-date');
+ if(date)date.textContent=madamJi?'26 February 2027 · 9:00 AM IST':'16 February 2027 · 10:30 AM IST';
 }
 updateBoardCountdown();setInterval(updateBoardCountdown,1000);updateIndiaClock();setInterval(updateIndiaClock,1000);
 
@@ -1776,7 +1780,11 @@ function applyAccountAppearance(username){
  if(heading)heading.textContent="MadamJi's Study Corner";
  if(subtitle)subtitle.textContent='A little space for big dreams · Your Class 10 study hub';
  if(label)label.textContent='ASSEB · CLASS X · HSLC 2027';
- if(countdown)countdown.style.display='none';
+ if(countdown)countdown.style.display='';
+ const countdownLabel=document.querySelector('.board-countdown .countdown-label');
+ const countdownDate=document.querySelector('.board-countdown .countdown-date');
+ if(countdownLabel)countdownLabel.textContent='COUNTDOWN TO FIRST HSLC EXAM';
+ if(countdownDate)countdownDate.textContent='26 February 2027 · 9:00 AM IST';
 }
 
 let cloudWriteChain=Promise.resolve(),localEditVersion=0,lastLocalWriteAt=0,cloudDirty=false;
@@ -2285,7 +2293,7 @@ function overview(){
  var stats=subjects.map(function(sub){var value=0,full=0,partial=0;sub.chapters.forEach(function(_,i){var v=status(sub.key,i);if(v==='complete'){value++;full++}else if(v==='partial'){value+=.5;partial++}});return {subject:sub,value:value,full:full,partial:partial,pct:Math.round(value/sub.chapters.length*100)}});
  var html='<section class="mj-panel active" data-mj-panel="overview">'+
  '<div class="mj-overview-welcome"><div><div class="mj-kicker">YOUR STUDY OVERVIEW</div><h2>Small steps. Strong progress.</h2><p>Here’s where your preparation stands today.</p><span class="mj-overview-today">'+escapeHtml(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long'}).format(new Date()))+' · Class 10 · HSLC 2027</span></div>'+
- '<div class="mj-board-countdown"><div class="mj-countdown-label">FIRST HSLC EXAM BEGINS IN</div><div class="mj-countdown-units"><div><b data-countdown="days">--</b><span>Days</span></div><div><b data-countdown="hours">--</b><span>Hours</span></div><div><b data-countdown="minutes">--</b><span>Minutes</span></div><div><b data-countdown="seconds">--</b><span>Seconds</span></div></div><div class="mj-countdown-date">'+escapeHtml(exams[0][0])+' · '+escapeHtml(exams[0][1])+'</div></div></div>'+
+ '</div>'+
  '<div class="mj-overview-stats">'+
  '<div class="mj-overview-stat mj-stat-main"><span class="mj-stat-label">SYLLABUS COMPLETED</span><strong>'+p.pct+'<small>%</small></strong><div class="mj-bar"><i style="width:'+p.pct+'%"></i></div><span class="mj-stat-foot">'+p.done+'/'+p.total+' chapter equivalents · partial = ½</span></div>'+
  '<div class="mj-overview-stat"><span class="mj-stat-label">FULLY COMPLETED</span><strong>'+p.complete+'<small> chapters</small></strong><span class="mj-stat-foot">'+p.partial+' partially completed</span></div>'+
