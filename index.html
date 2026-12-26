@@ -2178,6 +2178,75 @@ body.madamji-account .tabs button.active{background:#603b58;color:#fff;border-co
 #madamjiDashboard .mj-exam-row strong{font-size:11px;line-height:1.35;color:#5d465c;font-weight:700}
 #madamjiDashboard .mj-timetable-note{margin-top:13px;padding:10px 12px;border-radius:9px;background:#f7f1f7;color:#877887;font-size:10px;line-height:1.5}
 @media(max-width:650px){#madamjiDashboard .mj-resource-grid{gap:10px;margin-bottom:16px}#madamjiDashboard .mj-resource-card{padding:12px;gap:9px}#madamjiDashboard .mj-resource-open{padding:8px}#madamjiDashboard .mj-exam-list{grid-template-columns:1fr;gap:7px}#madamjiDashboard .mj-exam-row{grid-template-columns:27px 94px minmax(0,1fr);padding:10px}#madamjiDashboard .mj-exam-date{font-size:10px}#madamjiDashboard .mj-exam-row strong{font-size:10px}}
+
+/* Main-project interaction parity for MadamJi — lavender/wine palette */
+#madamjiDashboard .mj-tabs{
+ position:sticky;top:0;z-index:850;
+ margin:0 0 18px;
+ background:rgba(244,237,246,.94);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ box-shadow:0 7px 18px #56334f12;
+ border-color:#dfd0e2;
+ scroll-behavior:smooth;
+}
+#madamjiDashboard .mj-tabs button{
+ position:relative;overflow:hidden;isolation:isolate;
+ transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#madamjiDashboard .mj-tabs button:active,
+#madamjiDashboard .mj-statuses button:active,
+#madamjiDashboard .mj-resource-card:active{transform:scale(.965)}
+#madamjiDashboard .mj-tabs button[data-mj-tab="daily"]::after,
+#madamjiDashboard .mj-tabs button[data-mj-tab="resources"]::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;top:-55%;left:-80%;
+ width:42%;height:210%;transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);
+ animation:mjWorkflowShine 5s ease-in-out infinite;
+}
+#madamjiDashboard .mj-tabs button[data-mj-tab="resources"]::after{animation-delay:1.1s}
+@keyframes mjWorkflowShine{
+ 0%,18%{left:-80%;opacity:0}25%{opacity:.85}48%,100%{left:145%;opacity:0}
+}
+#madamjiDashboard .mj-tabs button:focus-visible,
+#madamjiDashboard .mj-statuses button:focus-visible,
+#madamjiDashboard .mj-resource-card:focus-visible{
+ outline:3px solid #b77d9e70;outline-offset:3px
+}
+#madamjiDashboard .mj-day-today{
+ position:relative;margin:8px -8px;padding:13px 8px;
+ border:1px solid #d8bfd3;border-radius:13px;
+ background:linear-gradient(110deg,#fbf3fa 0%,#fffafd 55%,#f7eff8 100%);
+ box-shadow:0 5px 18px #87506e12;
+}
+#madamjiDashboard .mj-day-today .mj-day-date{
+ background:#eadbea;border-color:#d9c4d9;color:#603b58;
+}
+#madamjiDashboard .mj-day-today .mj-day-date small{
+ color:#985c7e;font-weight:850;letter-spacing:.04em;
+}
+#madamjiDashboard .mj-task{
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+#madamjiDashboard .mj-task:has(input:not(:disabled)){cursor:pointer}
+#madamjiDashboard .mj-task:active{transform:scale(.992)}
+#madamjiDashboard .mj-task input:focus-visible,
+#madamjiDashboard .mj-practical-row input:focus-visible{outline:2px solid #a66c91;outline-offset:3px}
+#madamjiDashboard .mj-statuses button,
+#madamjiDashboard .mj-resource-card,
+#madamjiDashboard .mj-exam-row{transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+#madamjiDashboard .mj-exam-row:hover{border-color:#d8bfd3;box-shadow:0 4px 12px #56334f0b}
+#madamjiDashboard .mj-panel.active{animation:mjPanelIn .22s ease both}
+@keyframes mjPanelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ #madamjiDashboard .mj-tabs{top:0;margin-left:-12px;margin-right:-12px;padding:8px 12px;border-radius:0 0 13px 13px}
+ #madamjiDashboard .mj-tabs button{min-height:39px;padding:9px 12px}
+ #madamjiDashboard .mj-day-today{margin-left:0;margin-right:0;padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #madamjiDashboard *,#madamjiDashboard *::before,#madamjiDashboard *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ #madamjiDashboard .mj-tabs button[data-mj-tab="daily"]::after,
+ #madamjiDashboard .mj-tabs button[data-mj-tab="resources"]::after{display:none}
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
@@ -2206,7 +2275,7 @@ function root(){var el=document.getElementById('madamjiDashboard');if(!el){el=do
 function tabHeader(){var tabs=[['overview','⌂','Overview'],['daily','◷','Daily plan'],['resources','▧','Resources'],['chapters','▤','Chapter tracker'],['practical','⌘','CS practicals']];return '<section class="mj-hero"><div class="mj-kicker">ASSEB DIVISION-I · HSLC 2027</div><h2>A little progress every day 🌸</h2><p>Class 10 · Assamese medium · Your personal study space</p><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="mj-chip">6 subjects</span><span class="mj-chip">Computer Science elective</span><span class="mj-chip">Exam season · Feb–Mar 2027</span></div></section><nav class="mj-tabs">'+tabs.map(function(t){return '<button type="button" data-mj-tab="'+t[0]+'" class="'+(activeTab===t[0]?'active':'')+'"><span class="mj-tab-icon" aria-hidden="true">'+t[1]+'</span><span>'+t[2]+'</span></button>'}).join('')+'</nav>'}
 var madamjiCountdownTimer=null;
 function updateMadamJiCountdown(){
- var target=new Date(exams[0][0]+' 00:00:00 GMT+0530').getTime(),left=Math.max(0,target-Date.now());
+ var target=new Date('2027-02-26T00:00:00+05:30').getTime(),left=Math.max(0,target-Date.now());
  var vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];
  ['days','hours','minutes','seconds'].forEach(function(k,i){var node=document.querySelector('#madamjiDashboard [data-countdown="'+k+'"]');if(node)node.textContent=String(vals[i]).padStart(2,'0')});
 }
@@ -2228,10 +2297,10 @@ function overview(){
 }
 function resources(){var html='<section class="mj-panel" data-mj-panel="resources"><div class="mj-resources-intro"><div><span class="mj-kicker">YOUR STUDY LIBRARY</span><h2>Everything in one place.</h2><p>Timetable, question practice and revision material for HSLC 2027.</p></div><span class="mj-chip">04 collections</span></div><div class="mj-resource-grid"><article class="mj-resource-card mj-resource-timetable" data-mj-resource="timetable" tabindex="0" role="button" aria-label="View HSLC 2027 exam timetable"><span class="mj-resource-icon">⌑</span><div><h3>Exam timetable</h3><p>Subject-wise HSLC 2027 examination dates.</p></div><div class="mj-resource-open"><b>View timetable</b><span>See the complete examination schedule.</span></div></article><article class="mj-resource-card" data-mj-resource="pyq" tabindex="0" role="button"><span class="mj-resource-icon">PY</span><div><h3>Previous Year Questions</h3><p>Chapter-wise and year-wise board question practice.</p></div><div class="mj-resource-open"><b>Open collection</b><span>Question bank will be added after progress review.</span></div></article><article class="mj-resource-card" data-mj-resource="sample" tabindex="0" role="button"><span class="mj-resource-icon">SP</span><div><h3>Sample Papers</h3><p>Full-length papers for timed practice and self-assessment.</p></div><div class="mj-resource-open"><b>Open collection</b><span>Practice papers will be added later.</span></div></article><article class="mj-resource-card" data-mj-resource="notes" tabindex="0" role="button"><span class="mj-resource-icon">＋</span><div><h3>Additional Resources</h3><p>Revision notes and useful study references.</p></div><div class="mj-resource-open"><b>Open collection</b><span>Study materials will be added later.</span></div></article></div><section class="mj-card mj-resource-schedule" aria-label="HSLC 2027 examination timetable"><div class="mj-section-heading"><div><span class="mj-kicker">ASSEB DIVISION-I · CLASS 10</span><h3>Examination timetable</h3><p class="mj-timetable-subtitle">HSLC 2027 · Relevant core subjects and selected elective</p></div><span class="mj-chip">Feb – Mar 2027</span></div><div class="mj-exam-list">';exams.forEach(function(ex,i){html+='<div class="mj-exam-row"><span class="mj-exam-index">0'+(i+1)+'</span><time class="mj-exam-date">'+escapeHtml(ex[0])+'</time><strong>'+escapeHtml(ex[1])+'</strong></div>'});html+='</div><div class="mj-timetable-note"><strong>Morning session · 9:00 a.m. – 12:00 noon</strong><br>All six listed papers are shown in the morning session in the revised programme you provided. Other elective papers not selected on this account are omitted.</div></section></section>';return html
 }
-function daily(){var today=todayKey(),days=allDays(),html='<section class="mj-panel" data-mj-panel="daily"><div class="mj-card"><h3>Daily study plan</h3><div class="mj-muted">Revision and board preparation · Check-ins use India Standard Time; future tasks unlock on their date.</div></div><div class="mj-card"><div class="mj-phase-banner mj-revision-phase"><span>FROM 1 JANUARY</span><strong>Revision + board preparation</strong><small>Daily tasks will be refined after reviewing chapter progress.</small></div>';days.forEach(function(d){var st=d.key<today?'past':d.key===today?'today':'future',n=0;d.tasks.forEach(function(_,i){if(profile.daily[d.key+'|'+i])n++});html+='<div class="mj-day '+(st==='future'?'mj-locked':'')+'"><div class="mj-day-date">'+dateLabel(d.date)+'<small>'+n+'/3 complete · '+(st==='today'?'TODAY':st==='future'?'UPCOMING':'PAST / BACKLOG')+'</small></div><div>';d.tasks.forEach(function(t,i){var k=d.key+'|'+i,checked=!!profile.daily[k];html+='<label class="mj-task '+(checked?'done':'')+'"><input type="checkbox" data-mj-day="'+k+'" '+(checked?'checked':'')+' '+(st==='future'?'disabled':'')+'><span>'+escapeHtml(t)+'</span></label>'});html+='</div></div>'});html+='</div></section>';return html}
+function daily(){var today=todayKey(),days=allDays(),html='<section class="mj-panel" data-mj-panel="daily"><div class="mj-card"><h3>Daily study plan</h3><div class="mj-muted">Revision and board preparation · Check-ins use India Standard Time; future tasks unlock on their date.</div></div><div class="mj-card"><div class="mj-phase-banner mj-revision-phase"><span>FROM 1 JANUARY</span><strong>Revision + board preparation</strong><small>Daily tasks will be refined after reviewing chapter progress.</small></div>';days.forEach(function(d){var st=d.key<today?'past':d.key===today?'today':'future',n=0;d.tasks.forEach(function(_,i){if(profile.daily[d.key+'|'+i])n++});html+='<div class="mj-day mj-day-'+st+(st==='future'?' mj-locked':'')+'"'+(st==='today'?' aria-current="date"':'')+'><div class="mj-day-date">'+dateLabel(d.date)+'<small>'+n+'/3 complete · '+(st==='today'?'TODAY':st==='future'?'UPCOMING':'PAST / BACKLOG')+'</small></div><div>';d.tasks.forEach(function(t,i){var k=d.key+'|'+i,checked=!!profile.daily[k];html+='<label class="mj-task '+(checked?'done':'')+'"><input type="checkbox" data-mj-day="'+k+'" '+(checked?'checked':'')+' '+(st==='future'?'disabled':'')+'><span>'+escapeHtml(t)+'</span></label>'});html+='</div></div>'});html+='</div></section>';return html}
 function chapterTracker(){var p=progress(),html='<section class="mj-panel" data-mj-panel="chapters"><div class="mj-card"><h3>Chapter check-in</h3><p class="mj-muted">Full = complete · Partial counts as half · Incomplete remains in your revision queue.</p><div class="mj-metric">'+p.pct+'%</div><div class="mj-bar"><i style="width:'+p.pct+'%"></i></div></div>';subjects.forEach(function(s){html+='<div class="mj-card"><div class="mj-chapter-head"><h3>'+s.name+'</h3><span class="mj-muted">'+s.chapters.filter(function(_,i){return status(s.key,i)==='complete'}).length+'/'+s.chapters.length+' full</span></div>';s.chapters.forEach(function(ch,i){var v=status(s.key,i);html+='<div class="mj-chapter-row"><div class="mj-chapter-name">'+(i+1)+'. '+escapeHtml(ch)+'</div><div class="mj-statuses">';[['complete','Full'],['partial','Partial'],['incomplete','Incomplete']].forEach(function(st){html+='<button type="button" data-mj-subject="'+s.key+'" data-mj-index="'+i+'" data-status="'+st[0]+'" class="'+(v===st[0]?'active':'')+'">'+st[1]+'</button>'});html+='</div></div>'});html+='</div>'});html+='</section>';return html}
 function practical(){var done=practicals.filter(function(_,i){return profile.practicals[i]}).length,html='<section class="mj-panel" data-mj-panel="practical"><div class="mj-grid"><div class="mj-card"><div class="mj-muted">COMPUTER SCIENCE THEORY</div><div class="mj-metric">70 marks</div><div class="mj-muted">Written · pass mark 21</div></div><div class="mj-card"><div class="mj-muted">PRACTICAL EXAM</div><div class="mj-metric">30 marks</div><div class="mj-muted">Practical · pass mark 9</div></div></div><div class="mj-card"><h3>Practical preparation</h3><p class="mj-muted">'+done+'/'+practicals.length+' areas prepared</p>';practicals.forEach(function(t,i){html+='<label class="mj-practical-row"><input type="checkbox" data-mj-practical="'+i+'" '+(profile.practicals[i]?'checked':'')+'><span>'+t+'</span></label>'});html+='</div><div class="mj-card"><h3>Computer Science theory chapters</h3>';subjects.filter(function(s){return s.key==='Computer'})[0].chapters.forEach(function(ch,i){html+='<div class="mj-practical-row"><span class="mj-chip">CH '+(i+1)+'</span><span>'+escapeHtml(ch)+'</span></div>'});html+='<div class="mj-note">ASSEB specifies HTML, C programs, MySQL and viva for practicals. Chapter 9 is not required for HSLC; Chapter 11 may be handled through project work.</div></div></section>';return html}
-function render(){var el=root(),previousTabs=el.querySelector('.mj-tabs'),savedTabScroll=previousTabs?previousTabs.scrollLeft:0;el.style.display='block';document.querySelector('main.wrap').style.display='none';document.querySelector('header').style.display='flex';el.innerHTML=tabHeader()+overview()+daily()+resources()+chapterTracker()+practical()+'<footer style="padding:18px;text-align:center;color:#a58a99;font-size:11px">MadamJi’s Study Corner · Progress syncs with this account</footer>';var refreshedTabs=el.querySelector('.mj-tabs');if(refreshedTabs)refreshedTabs.scrollLeft=savedTabScroll;updateMadamJiCountdown();if(!madamjiCountdownTimer)madamjiCountdownTimer=setInterval(updateMadamJiCountdown,1000);el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.addEventListener('click',function(){activeTab=b.dataset.mjTab;render()})});el.querySelectorAll('[data-mj-subject]').forEach(function(b){b.addEventListener('click',function(){profile.chapters[b.dataset.mjSubject+'|'+b.dataset.mjIndex]=b.dataset.status;save();render()})});el.querySelectorAll('[data-mj-day]').forEach(function(b){b.addEventListener('change',function(){profile.daily[b.dataset.mjDay]=b.checked;save();render()})});el.querySelectorAll('[data-mj-practical]').forEach(function(b){b.addEventListener('change',function(){profile.practicals[b.dataset.mjPractical]=b.checked;save();render()})});el.querySelectorAll('[data-mj-resource]').forEach(function(card){function openResource(){var key=card.dataset.mjResource;if(key==='timetable'){var schedule=document.querySelector('#madamjiDashboard .mj-resource-schedule');if(schedule){schedule.scrollIntoView({behavior:'smooth',block:'start'});schedule.style.transition='box-shadow .2s ease';schedule.style.boxShadow='0 0 0 3px #b77d9e35';setTimeout(function(){schedule.style.boxShadow=''},900)}}else{var note=card.querySelector('.mj-resource-open span');if(note){note.textContent='This collection will be prepared after reviewing chapter progress.';note.style.color='#87506e'}}}card.addEventListener('click',openResource);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openResource()}})});el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.mjTab===activeTab)})}
+function render(){var el=root(),previousTabs=el.querySelector('.mj-tabs'),savedTabScroll=previousTabs?previousTabs.scrollLeft:0,savedPageY=window.scrollY||window.pageYOffset||0;el.style.display='block';document.querySelector('main.wrap').style.display='none';document.querySelector('header').style.display='flex';el.innerHTML=tabHeader()+overview()+daily()+resources()+chapterTracker()+practical()+'<footer style="padding:18px;text-align:center;color:#a58a99;font-size:11px">MadamJi’s Study Corner · Progress syncs with this account</footer>';var refreshedTabs=el.querySelector('.mj-tabs');if(refreshedTabs)refreshedTabs.scrollLeft=savedTabScroll;window.scrollTo(0,savedPageY);updateMadamJiCountdown();if(!madamjiCountdownTimer)madamjiCountdownTimer=setInterval(updateMadamJiCountdown,1000);el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.addEventListener('click',function(){activeTab=b.dataset.mjTab;render()})});el.querySelectorAll('[data-mj-subject]').forEach(function(b){b.addEventListener('click',function(){profile.chapters[b.dataset.mjSubject+'|'+b.dataset.mjIndex]=b.dataset.status;save();render()})});el.querySelectorAll('[data-mj-day]').forEach(function(b){b.addEventListener('change',function(){profile.daily[b.dataset.mjDay]=b.checked;save();render()})});el.querySelectorAll('[data-mj-practical]').forEach(function(b){b.addEventListener('change',function(){profile.practicals[b.dataset.mjPractical]=b.checked;save();render()})});el.querySelectorAll('[data-mj-resource]').forEach(function(card){function openResource(){var key=card.dataset.mjResource;if(key==='timetable'){var schedule=document.querySelector('#madamjiDashboard .mj-resource-schedule');if(schedule){schedule.scrollIntoView({behavior:'smooth',block:'start'});schedule.style.transition='box-shadow .2s ease';schedule.style.boxShadow='0 0 0 3px #b77d9e35';setTimeout(function(){schedule.style.boxShadow=''},900)}}else{var note=card.querySelector('.mj-resource-open span');if(note){note.textContent='This collection will be prepared after reviewing chapter progress.';note.style.color='#87506e'}}}card.addEventListener('click',openResource);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openResource()}})});el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.mjTab===activeTab)})}
 window.mountMadamJiDashboard=function(){profile=getProfile();render()};
 window.renderMadamJiDashboard=function(){if(document.getElementById('madamjiDashboard')&&document.getElementById('madamjiDashboard').style.display!=='none')render()};
 })();
