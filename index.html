@@ -1908,7 +1908,7 @@ async function loadAdminFeedback(){
  status.textContent=rows.length?rows.length+' submission'+(rows.length===1?'':'s')+' received':'No feedback submissions yet.';
  list.innerHTML=rows.map(function(row){
   const date=row.created_at?new Date(row.created_at).toLocaleString():'Date unavailable';
-  return '<article class="admin-feedback-item"><div class="admin-feedback-meta"><strong>'+escapeHtml(row.username||'Student')+'</strong><span>'+escapeHtml(row.program||'')+'</span><span>'+escapeHtml(row.category||'Other')+'</span><time>'+escapeHtml(date)+'</time></div><p>'+escapeHtml(row.message||'').replace(/\\n/g,'<br>')+'</p></article>';
+  return '<article class="admin-feedback-item"><div class="admin-feedback-meta"><strong>'+escapeHtml(row.username||'Student')+'</strong><span>'+escapeHtml(row.program||'')+'</span><span>'+escapeHtml(row.category||'Other')+'</span><time>'+escapeHtml(date)+'</time></div><p>'+escapeHtml(row.message||'').replace(/\n/g,'<br>')+'</p></article>';
  }).join('');
 }
 document.getElementById('refreshAdminFeedback')?.addEventListener('click',loadAdminFeedback);
