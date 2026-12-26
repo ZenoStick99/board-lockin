@@ -619,6 +619,18 @@ footer{font-size:11px;letter-spacing:.015em}
 }
 #resources .resource-card-clickable{cursor:pointer;touch-action:manipulation}
 #resources button,#resources a{-webkit-tap-highlight-color:transparent}
+
+/* Official sample-paper library */
+.sample-paper-notice{display:flex;flex-direction:column;gap:4px;padding:13px 15px;margin:2px 0 18px;border:1px solid #cfe5e2;border-radius:12px;background:#f2faf8;color:#315b58}
+.sample-paper-notice b{font-size:12px;color:#176d68}.sample-paper-notice span{font-size:11px;line-height:1.55}
+.sample-paper-group{margin:0 0 19px}.sample-paper-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}.sample-paper-group-head h3{margin:0;font-size:14px;color:var(--ink)}.sample-paper-group-head>span{font-size:9px;font-weight:800;letter-spacing:.08em;color:#8290a1}
+.sample-paper-list{display:grid;gap:8px}
+.sample-paper-row{display:grid;grid-template-columns:minmax(125px,1fr) auto auto;align-items:center;gap:10px;padding:12px 13px;border:1px solid #e5ebf1;border-radius:11px;background:#fff}
+.sample-paper-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}.sample-paper-row b{font-size:12px;color:#26384d}.sample-paper-row small{font-size:10px;color:#8793a3}
+.sample-paper-row a,.sample-paper-foot a{font-size:10px;font-weight:800;color:#176d83;text-decoration:none;white-space:nowrap;padding:7px 9px;border:1px solid #d7e7eb;border-radius:8px;background:#f7fbfc}
+.sample-paper-row a:hover,.sample-paper-foot a:hover{background:#eaf5f6;border-color:#9fc9cf}
+.sample-paper-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px;border:1px dashed #d6e0e9;border-radius:11px}.sample-paper-foot b{font-size:11px}.sample-paper-foot span{font-size:10px;color:#758397;flex:1 1 180px}.sample-paper-source{margin:12px 0 0;font-size:10px;line-height:1.55;color:#8793a3}
+@media(max-width:600px){.sample-paper-row{grid-template-columns:1fr 1fr;gap:7px}.sample-paper-row>div{grid-column:1/-1}.sample-paper-row a{text-align:center;padding:8px 5px}.sample-paper-group-head h3{font-size:13px}}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -742,7 +754,29 @@ footer{font-size:11px;letter-spacing:.015em}
  <div class="pyq-item-grid" id="pyqItemGrid"></div>
  <div class="pyq-question-preview" id="pyqQuestionPreview" hidden></div>
 </div></div></div>
-      <div class="resource-detail" id="resourceDetail-sample" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Sample Papers</h2><p>Official sample papers, practice sets and marking schemes.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Official CBSE sample papers, practice sets and marking schemes will be collected here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
+      <div class="resource-detail" id="resourceDetail-sample" hidden>
+        <div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div>
+        <div class="resource-detail-heading" style="--resource-accent:#168b91;--resource-soft:#e6f5f3"><div class="resource-icon">SP</div><div><h2>Sample Papers</h2><p>Official CBSE sample question papers and marking schemes for Class XII.</p></div></div>
+        <div class="resource-detail-content">
+          <div class="sample-paper-notice"><b>2026–27 official papers</b><span>Use the question paper first under exam conditions, then check your answers with the matching marking scheme.</span></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Science & Mathematics</h3><span>CBSE · 2026–27</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physics</b><small>042 · Class XII</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Physics-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Chemistry</b><small>043 · Class XII</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Chemistry-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+            <div class="sample-paper-row" data-sample-stream="PCM"><div><b>Mathematics</b><small>041 · PCM</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Maths-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+            <div class="sample-paper-row" data-sample-stream="PCB"><div><b>Biology</b><small>044 · PCB</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/Biology-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+          </div></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Languages</h3><span>CBSE · 2026–27</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>English Core</b><small>301 · Class XII</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/EnglishCore-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/EnglishCore-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Hindi Core</b><small>302 · Class XII</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/HindiCore-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/HindiCore-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+          </div></div>
+          <div class="sample-paper-group"><div class="sample-paper-group-head"><h3>Other subjects</h3><span>CBSE · 2026–27</span></div><div class="sample-paper-list">
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Physical Education</b><small>048 · Class XII</small></div><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PhysicalEducation-SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/SQP/ClassXII_2026_27/PhysicalEducation-MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+            <div class="sample-paper-row" data-sample-stream="ALL"><div><b>Information Technology</b><small>802 · Latest linked paper: 2025–26</small></div><a href="https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/802_INFORMATION_TECHNOLOGY_SQP.pdf" target="_blank" rel="noopener">Question paper ↗</a><a href="https://cbseacademic.nic.in/web_material/Curriculum26/SQP_MS_XII/802_INFORMATION_TECHNOLOGY_MS.pdf" target="_blank" rel="noopener">Marking scheme ↗</a></div>
+          </div></div>
+          <div class="sample-paper-foot"><b>Previous sessions</b><span>For older official papers, use the CBSE sample paper archive.</span><a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">Open CBSE SQP archive ↗</a></div>
+          <p class="sample-paper-source">Source: CBSE Academic website. The IT (802) link currently contains a 2025–26 paper; it is labelled separately and is not presented as a 2026–27 SQP.</p>
+        </div>
+      </div>
       <div class="resource-detail" id="resourceDetail-additional" hidden><div class="resource-detail-top"><button type="button" class="resource-back" data-resource-back>← All resources</button><span class="resource-detail-label">BOARD LOCK-IN · RESOURCES</span></div><div class="resource-detail-heading" style="--resource-accent:#8061ad;--resource-soft:#f0eafd"><div class="resource-icon">＋</div><div><h2>Additional Resources</h2><p>Formula sheets, revision notes and useful study references.</p></div></div><div class="resource-detail-content"><div class="resource-empty-state"><div class="resource-empty-state-icon">＋</div><h3>Collection ready for resources</h3><p>Extra revision notes, formula sheets and useful study references will be available here.</p><span>Files and links can be added in the next stage.</span></div></div></div>
     </div>
   </div>
