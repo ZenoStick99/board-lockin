@@ -2099,7 +2099,7 @@ function overview(){
  days.forEach(function(d){d.tasks.forEach(function(_,i){if(d.key===today){todayTotal++;if(profile.daily[d.key+'|'+i])todayDone++}})});
  var stats=subjects.map(function(sub){var value=0,full=0,partial=0;sub.chapters.forEach(function(_,i){var v=status(sub.key,i);if(v==='complete'){value++;full++}else if(v==='partial'){value+=.5;partial++}});return {subject:sub,value:value,full:full,partial:partial,pct:Math.round(value/sub.chapters.length*100)}});
  var focus=stats.slice().sort(function(a,b){return a.pct-b.pct})[0],next=null,now=new Date(today+'T00:00:00+05:30');
- exams.forEach(function(ex){var dt=new Date(ex[0]+' 2027');if(!isNaN(dt.getTime())&&dt>=now&&!next)next={date:ex[0],name:ex[1],days:Math.ceil((dt-now)/86400000)}});
+ exams.forEach(function(ex){var dt=new Date(ex[0]);if(!isNaN(dt.getTime())&&dt>=now&&!next)next={date:ex[0],name:ex[1],days:Math.ceil((dt-now)/86400000)}});
  var html='<section class="mj-panel active" data-mj-panel="overview">'+
  '<div class="mj-overview-welcome"><div><div class="mj-kicker">YOUR STUDY OVERVIEW</div><h2>Small steps. Strong progress.</h2><p>Here’s where your preparation stands today.</p></div><div class="mj-overview-date"><span class="mj-overview-date-label">TODAY</span><strong>'+escapeHtml(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long'}).format(new Date()))+'</strong><span>Class 10 · HSLC 2027</span></div></div>'+
  '<div class="mj-overview-stats">'+
