@@ -1760,7 +1760,7 @@ const SUPABASE_KEY = "sb_publishable_wmbOpiLYEI4s6qFHr13RKA_U-kRbTp_";
 const cloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
 });
-let cloudUser=null,cloudChannel=null,cloudSaveTimer=null;
+let cloudUser=null,cloudChannel=null,cloudSaveTimer=null,authInitInProgress=false,initializedAuthUserId=null;
 function applyAccountAppearance(username){
  const madamJi=String(username||'').trim().toLowerCase()==='madamji';
  document.body.classList.toggle('madamji-account',madamJi);
@@ -1933,6 +1933,11 @@ document.getElementById('signUpSubmitBtn').addEventListener('click',async()=>{
 cloud.auth.onAuthStateChange((_event,session)=>{
   // Keep Supabase's auth callback synchronous; run data requests after the callback returns.
   setTimeout(async()=>{
+  const incomingUserId=session?.user?.id||null;
+  // INITIAL_SESSION and TOKEN_REFRESHED can fire repeatedly for the same session.
+  // Do not hide the workspace and reload the account on every auth notification.
+  if(incomingUserId&&(incomingUserId===initializedAuthUserId||authInitInProgress))return;
+  if(incomingUserId)authInitInProgress=true;
   cloudUser=session?.user||null;
   const activeUsername=(cloudUser?.user_metadata?.username||cloudUser?.email?.split('@')[0]||'').toLowerCase();
   applyAccountAppearance(activeUsername);
@@ -1977,7 +1982,10 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     document.querySelector('main.wrap').style.display='none';
     setAuthStatus('Signed out · sign in to access your cloud-saved planner.');
     if(cloudChannel){cloud.removeChannel(cloudChannel);cloudChannel=null}
+    initializedAuthUserId=null;
   }
+  if(cloudUser&&cloudReady)initializedAuthUserId=cloudUser.id;
+  authInitInProgress=false;
   },0);
 });
 
