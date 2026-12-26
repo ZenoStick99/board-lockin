@@ -1054,7 +1054,7 @@ const biologyPYQs=[
  biologyPYQs.forEach((q,i)=>{
   const n=topicYears[q.priorityTopic].size;
   q.priorityTopicFrequency=n;
-  q.priority=(n>=2||q.marks>=5)?'Must Do':(q.marks===2?'Must Do':'Extra Practice');
+  q.priority=q.priority||(n>=2||q.marks>=5?'Must Do':(q.marks===2?'Must Do':'Extra Practice'));
   q.priorityScore=100+(q.marks||0)*2+n*3;
   q.no=i+1;
  });
