@@ -2053,7 +2053,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     await registerAndSync();
     const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();
     if(username==='zeno')await loadAdminDashboard();
-    if(cloudReady){if(username==='madamji'){document.getElementById('onboardingScreen').style.display='none';hideAccountLoading();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='none';window.mountMadamJiDashboard();return;}const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
+    if(cloudReady){if(username==='madamji'){document.getElementById('onboardingScreen').style.display='none';hideAccountLoading();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='none';if(window.madamJiNeedsChapterSetup&&window.madamJiNeedsChapterSetup()){window.mountMadamJiChapterSetup();return;}window.mountMadamJiDashboard();return;}const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
   }else{
     cloudReady=false;setPlannerLocked(true);
     document.getElementById('authUsername').disabled=false;
@@ -2628,6 +2628,39 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 #madamjiDashboard .mj-feedback-actions button{border:0;border-radius:10px;padding:11px 18px;background:linear-gradient(120deg,#744866,#603b58);color:#fff;font-weight:750;cursor:pointer}
 #madamjiDashboard .mj-feedback-actions button:disabled{opacity:.6;cursor:wait}
 #madamjiDashboard .mj-feedback-actions span{font-size:11px;color:#805d78}
+/* Mandatory first-login chapter baseline for MadamJi */
+#madamjiDashboard .mj-setup-shell{max-width:980px;margin:26px auto 56px;padding:clamp(18px,3vw,34px);background:linear-gradient(145deg,#fbf7fc,#f1e8f4);border:1px solid #e4d5e8;border-radius:24px;color:#583d57;box-shadow:0 16px 45px #593d5710}
+#madamjiDashboard .mj-setup-top h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:9px 0;color:#603b58}
+#madamjiDashboard .mj-setup-top>p{max-width:690px;color:#806b7d;line-height:1.65;margin:0}
+#madamjiDashboard .mj-setup-progress{margin:22px 0 18px;padding:15px 17px;background:#fffdfd;border:1px solid #eadfea;border-radius:15px}
+#madamjiDashboard .mj-setup-progress>div:first-child{display:flex;justify-content:space-between;gap:12px;color:#694b66;font-size:12px;margin-bottom:10px}
+#madamjiDashboard .mj-setup-progress .mj-bar{height:8px;background:#eee4ef;border-radius:20px;overflow:hidden}
+#madamjiDashboard .mj-setup-progress .mj-bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5b80,#c18aa9);border-radius:20px}
+#madamjiDashboard .mj-setup-subject-nav{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}
+#madamjiDashboard .mj-setup-subject-nav button{flex:0 0 auto;border:1px solid #e5d6e6;border-radius:12px;background:#fffdfd;color:#755d73;padding:9px 12px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
+#madamjiDashboard .mj-setup-subject-nav button.active{background:#704563;color:#fff;border-color:#704563}
+#madamjiDashboard .mj-setup-subject-nav small{display:block;margin-top:3px;font-size:10px;opacity:.78}
+#madamjiDashboard .mj-setup-subject-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:15px 0 5px}
+#madamjiDashboard .mj-setup-subject-head h2{margin:4px 0;color:#603b58;font-size:22px}
+#madamjiDashboard .mj-setup-subject-head>span{font-size:11px;color:#8a7185;white-space:nowrap}
+#madamjiDashboard .mj-setup-help{font-size:12px;color:#927b8e;margin:0 0 13px}
+#madamjiDashboard .mj-setup-chapters{display:grid;gap:8px}
+#madamjiDashboard .mj-setup-chapter{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 13px;background:#fffdfd;border:1px solid #eadfea;border-radius:13px}
+#madamjiDashboard .mj-setup-chapter-name{display:flex;align-items:flex-start;gap:10px;min-width:0;color:#624b61;font-size:12px;line-height:1.45}
+#madamjiDashboard .mj-setup-chapter-name>span{color:#a987a3;font-size:10px;font-weight:800;padding-top:2px}
+#madamjiDashboard .mj-setup-chapter-name strong{font-weight:650}
+#madamjiDashboard .mj-setup-statuses{display:flex;gap:5px;flex:0 0 auto}
+#madamjiDashboard .mj-setup-statuses button{border:1px solid #e6d9e6;border-radius:9px;padding:7px 9px;background:#faf6fb;color:#806a7d;font-size:10px;font-weight:750;cursor:pointer}
+#madamjiDashboard .mj-setup-statuses button.active{background:#704563;border-color:#704563;color:#fff}
+#madamjiDashboard .mj-setup-message{color:#9b536c;font-size:12px;font-weight:700}
+#madamjiDashboard .mj-setup-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #e4d5e8}
+#madamjiDashboard .mj-setup-footer>span{font-size:10px;color:#987f94}
+#madamjiDashboard .mj-setup-footer button{border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750;cursor:pointer}
+#madamjiDashboard .mj-setup-back{background:#eee4ef;color:#72566e}
+#madamjiDashboard .mj-setup-next{background:linear-gradient(120deg,#80516f,#603b58);color:#fff}
+#madamjiDashboard .mj-setup-footer button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:620px){#madamjiDashboard .mj-setup-shell{margin:14px 10px 35px;padding:16px;border-radius:18px}#madamjiDashboard .mj-setup-chapter{align-items:flex-start;flex-direction:column;gap:9px}#madamjiDashboard .mj-setup-statuses{width:100%}#madamjiDashboard .mj-setup-statuses button{flex:1;padding:8px 5px}#madamjiDashboard .mj-setup-footer>span{order:3;width:100%;text-align:center}}
+
 
 /* Admin-only feedback inbox */
 .admin-feedback-card{margin-top:22px}.admin-feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.admin-feedback-head h2{margin:0 0 5px}.admin-feedback-head p{margin:0 0 12px}.admin-feedback-head button{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}.admin-feedback-item{padding:15px 0;border-top:1px solid var(--line)}.admin-feedback-meta{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap}.admin-feedback-meta strong{color:var(--ink)}.admin-feedback-meta span{font-size:11px;color:var(--muted);background:var(--soft, #f3f5f8);padding:4px 8px;border-radius:20px}.admin-feedback-meta time{margin-left:auto;font-size:11px;color:var(--muted)}.admin-feedback-item p{margin:10px 0 0;line-height:1.6;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}@media(max-width:600px){.admin-feedback-meta time{margin-left:0;width:100%}}
@@ -2649,10 +2682,27 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(ch){return {
 function todayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function dateKey(d){return d.toISOString().slice(0,10)}
 function dateLabel(d){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'}).format(d)}
-function getProfile(){if(!state.madamjiProfile){state.madamjiProfile={version:1,board:'ASSEB Division-I',classLevel:10,medium:'Assamese',elective:'Computer Science (E)',chapters:{},daily:{},practicals:{}};queueCloudSave()}return state.madamjiProfile}
+function getProfile(){if(!state.madamjiProfile){state.madamjiProfile={version:1,board:'ASSEB Division-I',classLevel:10,medium:'Assamese',elective:'Computer Science (E)',chapters:{},daily:{},practicals:{},chapterSetupComplete:false};queueCloudSave()}return state.madamjiProfile}
 function save(){profile.lastUpdated=new Date().toISOString();queueCloudSave()}
 function status(key,index){return profile.chapters[key+'|'+index]||'unset'}
 function progress(){var total=0,complete=0,partial=0,incomplete=0;subjects.forEach(function(s){s.chapters.forEach(function(_,i){total++;var v=status(s.key,i);if(v==='complete')complete++;else if(v==='partial')partial++;else if(v==='incomplete')incomplete++})});return {total:total,complete:complete,partial:partial,incomplete:incomplete,done:complete+partial*.5,pct:total?Math.round((complete+partial*.5)/total*100):0}}
+var setupSubjectIndex=0;
+function chapterSetupStats(){var total=0,marked=0;subjects.forEach(function(s){s.chapters.forEach(function(_,i){total++;if(status(s.key,i)!=='unset')marked++})});return {total:total,marked:marked}}
+function renderMadamJiChapterSetup(message){
+ var el=root(),subject=subjects[setupSubjectIndex],stats=chapterSetupStats(),subjectMarked=subject.chapters.filter(function(_,i){return status(subject.key,i)!=='unset'}).length;
+ el.style.display='block';document.querySelector('main.wrap').style.display='none';document.querySelector('header').style.display='flex';
+ var html='<section class="mj-setup-shell"><div class="mj-setup-top"><span class="mj-kicker">ONE-TIME STUDY SETUP · HSLC 2027</span><h1>Let’s map your syllabus first 🌷</h1><p>Before opening your study corner, tell us where you stand in each chapter. This helps us track your real progress and build a more useful plan.</p><div class="mj-setup-progress"><div><strong>'+stats.marked+' of '+stats.total+' chapters reviewed</strong><span>'+Math.round(stats.marked/stats.total*100)+'%</span></div><div class="mj-bar"><i style="width:'+(stats.marked/stats.total*100)+'%"></i></div></div></div><div class="mj-setup-subject-nav">'+subjects.map(function(s,i){var n=s.chapters.filter(function(_,j){return status(s.key,j)!=='unset'}).length;return '<button type="button" data-mj-setup-subject="'+i+'" class="'+(i===setupSubjectIndex?'active':'')+'">'+escapeHtml(s.name)+'<small>'+n+'/'+s.chapters.length+'</small></button>'}).join('')+'</div><div class="mj-setup-subject-head"><div><span class="mj-kicker">SUBJECT '+(setupSubjectIndex+1)+' OF '+subjects.length+'</span><h2>'+escapeHtml(subject.name)+'</h2></div><span>'+subjectMarked+'/'+subject.chapters.length+' reviewed</span></div><p class="mj-setup-help">Choose one status for every chapter. You can change any answer later from Chapter tracker.</p><div class="mj-setup-chapters">'+subject.chapters.map(function(ch,i){var value=status(subject.key,i);return '<article class="mj-setup-chapter"><div class="mj-setup-chapter-name"><span>'+(i+1).toString().padStart(2,'0')+'</span><strong>'+escapeHtml(ch)+'</strong></div><div class="mj-setup-statuses">'+[['complete','Full'],['partial','Partial'],['incomplete','Not started']].map(function(st){return '<button type="button" data-mj-setup-chapter="'+i+'" data-mj-setup-status="'+st[0]+'" class="'+(value===st[0]?'active':'')+'">'+st[1]+'</button>'}).join('')+'</div></article>'}).join('')+'</div>';
+ if(message)html+='<p class="mj-setup-message" role="status">'+escapeHtml(message)+'</p>';
+ html+='<div class="mj-setup-footer"><button type="button" class="mj-setup-back" data-mj-setup-prev '+(setupSubjectIndex===0?'disabled':'')+'>Previous</button><span>Changes are saved automatically</span>'+(setupSubjectIndex===subjects.length-1?'<button type="button" class="mj-setup-next" data-mj-setup-finish>Finish setup</button>':'<button type="button" class="mj-setup-next" data-mj-setup-next>Next subject</button>')+'</div></section>';
+ el.innerHTML=html;
+ el.querySelectorAll('[data-mj-setup-subject]').forEach(function(b){b.addEventListener('click',function(){setupSubjectIndex=Number(b.dataset.mjSetupSubject);renderMadamJiChapterSetup()})});
+ el.querySelectorAll('[data-mj-setup-status]').forEach(function(b){b.addEventListener('click',function(){profile.chapters[subject.key+'|'+b.dataset.mjSetupChapter]=b.dataset.mjSetupStatus;save();renderMadamJiChapterSetup()})});
+ var prev=el.querySelector('[data-mj-setup-prev]');if(prev)prev.addEventListener('click',function(){if(setupSubjectIndex>0){setupSubjectIndex--;renderMadamJiChapterSetup()}});
+ var next=el.querySelector('[data-mj-setup-next]');if(next)next.addEventListener('click',function(){if(setupSubjectIndex<subjects.length-1){setupSubjectIndex++;renderMadamJiChapterSetup()}});
+ var finish=el.querySelector('[data-mj-setup-finish]');if(finish)finish.addEventListener('click',function(){var missing=subjects.findIndex(function(s){return s.chapters.some(function(_,i){return status(s.key,i)==='unset'})});if(missing!==-1){setupSubjectIndex=missing;renderMadamJiChapterSetup('Please select a status for every chapter before finishing.');return}profile.chapterSetupComplete=true;save();activeTab='overview';render()});
+}
+window.madamJiNeedsChapterSetup=function(){profile=getProfile();return profile.chapterSetupComplete!==true};
+window.mountMadamJiChapterSetup=function(){profile=getProfile();renderMadamJiChapterSetup()};
 window.renderMadamJiAdminProgress=function(saved){
  if(!saved)return '<div class="card"><h3>MadamJi · ASSEB Class X</h3><p class="muted">No Class 10 chapter progress has been saved yet.</p></div>';
  var chapters=saved.chapters||{},full=0,partial=0,incomplete=0,total=0,done=0,html='';
