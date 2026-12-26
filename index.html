@@ -2272,6 +2272,37 @@ body.madamji-account .countdown-date{color:#ead5e5}
  -webkit-tap-highlight-color:transparent;
  user-select:none;-webkit-user-select:none;
 }
+
+/* Prevent MadamJi title, countdown and account controls from colliding */
+body.madamji-account header{
+ display:flex;flex-wrap:wrap;align-items:center;
+ column-gap:clamp(16px,2vw,28px);row-gap:16px;
+}
+body.madamji-account header .header-copy{
+ flex:1 1 340px;min-width:0;
+}
+body.madamji-account header .header-copy h1{
+ overflow-wrap:anywhere;
+}
+body.madamji-account header .header-tools{
+ flex:1 1 390px;min-width:0;
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+ gap:12px;
+}
+body.madamji-account header .board-countdown{
+ flex:1 1 250px;min-width:0;max-width:100%;
+}
+body.madamji-account header #accountActions{
+ flex:0 1 auto;min-width:0;max-width:100%;
+}
+@media(max-width:760px){
+ body.madamji-account header{align-items:stretch}
+ body.madamji-account header .header-copy,
+ body.madamji-account header .header-tools{flex:1 1 100%;width:100%}
+ body.madamji-account header .header-tools{display:grid;grid-template-columns:minmax(0,1fr)}
+ body.madamji-account header .board-countdown{width:100%;min-width:0}
+ body.madamji-account header #accountActions{width:100%}
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
