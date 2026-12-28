@@ -2714,7 +2714,7 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 (function(){
 var subjects=[
 {key:'Assamese',name:'অসমীয়া (MIL)',chapters:["উদ্যোগী হ'ত আহি","ভাৰতীয় সংস্কৃতি","অসমৰ জনগোষ্ঠীৰ গাঁথনি আৰু সংস্কৃতি","ইণ্টাৰনেটৰ তিতা-মিঠা","অবনিমা সিনহা","অবলা যাত্ৰা — পাৰস্যত ভ্ৰমণ","ববীতী — মাধৱদেৱ","জিকিৰ","প্ৰশস্তি","মই অসমীয়া","দুষ্যন্ত","সমাস, সন্ধি আৰু বাক্য পৰিৱৰ্তন","ৰচনা, প্ৰতিবেদন, আবেদন আৰু দ্ৰুতপাঠ"]},
-{key:'English',name:'English',chapters:["Nelson Mandela: Long Walk to Freedom","A Tiger in the Zoo","The Ball Poem","Amanda!","Animals","Coorg","Tea from Assam","Madam Rides the Bus","The Midnight Visitor","Footprints without Feet","A Question of Trust","The Hack Driver"]},
+{key:'English',name:'English',chapters:["Nelson Mandela: Long Walk to Freedom","A Tiger in the Zoo","The Ball Poem","Amanda!","Animals","Coorg","Tea from Assam","Madam Rides the Bus","The Midnight Visitor","Footprints without Feet","A Question of Trust","The Hack Driver","The Tale of Custard the Dragon"]},
 {key:'Math',name:'সাধাৰণ গণিত',chapters:["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Introduction to Trigonometry","Applications of Trigonometry","Coordinate Geometry","Triangles","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"]},
 {key:'Science',name:'সাধাৰণ বিজ্ঞান',chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Periodic Classification of Elements","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Sources of Energy","Our Environment","Management of Natural Resources"]},
 {key:'Social',name:'সমাজ বিজ্ঞান',chapters:["Partition of Bengal and Swadeshi Movement","Rise of Gandhi Era and Freedom Movement","Anti-British Uprisings in Assam and Agrarian Revolutions","Role of Assam in the Freedom Movement","Cultural Heritage of India and North-East","Economic Geography","Environment and Environmental Problems","Geography of the World","Geography of Assam","Indian Democracy","International Organisations, World Peace and Human Rights","Financial Literacy","Economic Development","Our Rights, Our Responsibility"]},
@@ -2744,7 +2744,8 @@ function migrateMadamJiEnglishSyllabus(p){
   oldStatus['The Midnight Visitor'],
   oldStatus['Footprints without Feet'],
   oldStatus['A Question of Trust'],
-  'unset'
+  'unset',
+  oldStatus['The Tale of Custard the Dragon']
  ];
  Object.keys(p.chapters||{}).forEach(function(key){if(/^English\|\d+$/.test(key))delete p.chapters[key]});
  keep.forEach(function(value,index){if(value&&value!=='unset')p.chapters['English|'+index]=value});
