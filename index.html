@@ -2714,7 +2714,7 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 (function(){
 var subjects=[
 {key:'Assamese',name:'অসমীয়া (MIL)',chapters:["উদ্যোগী হ'ত আহি","ভাৰতীয় সংস্কৃতি","অসমৰ জনগোষ্ঠীৰ গাঁথনি আৰু সংস্কৃতি","ইণ্টাৰনেটৰ তিতা-মিঠা","অবনিমা সিনহা","অবলা যাত্ৰা — পাৰস্যত ভ্ৰমণ","ববীতী — মাধৱদেৱ","জিকিৰ","প্ৰশস্তি","মই অসমীয়া","দুষ্যন্ত","সমাস, সন্ধি আৰু বাক্য পৰিৱৰ্তন","ৰচনা, প্ৰতিবেদন, আবেদন আৰু দ্ৰুতপাঠ"]},
-{key:'English',name:'English',chapters:["A Letter to God","Nelson Mandela: Long Walk to Freedom","Two Stories about Flying","From the Diary of Anne Frank","The Hundred Dresses – I","The Hundred Dresses – II","Glimpses of India","Mijbil the Otter","Madam Rides the Bus","The Sermon at Benares","The Proposal","Dust of Snow","Fire and Ice","A Tiger in the Zoo","How to Tell Wild Animals","The Ball Poem","Amanda!","The Trees","Fog","The Tale of Custard the Dragon","For Anne Gregory","A Triumph of Surgery","The Thief’s Story","The Midnight Visitor","A Question of Trust","Footprints without Feet","The Making of a Scientist","The Necklace","Bholi","The Book That Saved the Earth","Reading and writing skills"]},
+{key:'English',name:'English',chapters:["Nelson Mandela: Long Walk to Freedom","A Tiger in the Zoo","The Ball Poem","Amanda!","Animals","Coorg","Tea from Assam","Madam Rides the Bus","The Midnight Visitor","Footprints without Feet","A Question of Trust","The Hack Driver"]},
 {key:'Math',name:'সাধাৰণ গণিত',chapters:["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Introduction to Trigonometry","Applications of Trigonometry","Coordinate Geometry","Triangles","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"]},
 {key:'Science',name:'সাধাৰণ বিজ্ঞান',chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Periodic Classification of Elements","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Sources of Energy","Our Environment","Management of Natural Resources"]},
 {key:'Social',name:'সমাজ বিজ্ঞান',chapters:["Partition of Bengal and Swadeshi Movement","Rise of Gandhi Era and Freedom Movement","Anti-British Uprisings in Assam and Agrarian Revolutions","Role of Assam in the Freedom Movement","Cultural Heritage of India and North-East","Economic Geography","Environment and Environmental Problems","Geography of the World","Geography of Assam","Indian Democracy","International Organisations, World Peace and Human Rights","Financial Literacy","Economic Development","Our Rights, Our Responsibility"]},
@@ -2727,7 +2727,31 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(ch){return {
 function todayKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function dateKey(d){return d.toISOString().slice(0,10)}
 function dateLabel(d){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'}).format(d)}
-function getProfile(){if(!state.madamjiProfile){state.madamjiProfile={version:1,board:'ASSEB Division-I',classLevel:10,medium:'Assamese',elective:'Computer Science (E)',chapters:{},daily:{},practicals:{},chapterSetupComplete:false};queueCloudSave()}return state.madamjiProfile}
+function migrateMadamJiEnglishSyllabus(p){
+ if(!p||p.englishSyllabusVersion===2)return;
+ var previous=["A Letter to God","Nelson Mandela: Long Walk to Freedom","Two Stories about Flying","From the Diary of Anne Frank","The Hundred Dresses – I","The Hundred Dresses – II","Glimpses of India","Mijbil the Otter","Madam Rides the Bus","The Sermon at Benares","The Proposal","Dust of Snow","Fire and Ice","A Tiger in the Zoo","How to Tell Wild Animals","The Ball Poem","Amanda!","The Trees","Fog","The Tale of Custard the Dragon","For Anne Gregory","A Triumph of Surgery","The Thief’s Story","The Midnight Visitor","A Question of Trust","Footprints without Feet","The Making of a Scientist","The Necklace","Bholi","The Book That Saved the Earth","Reading and writing skills"];
+ var oldStatus={};previous.forEach(function(name,i){oldStatus[name]=p.chapters['English|'+i]||'unset'});
+ var glimpses=oldStatus['Glimpses of India']||'unset';
+ var keep=[
+  oldStatus['Nelson Mandela: Long Walk to Freedom'],
+  oldStatus['A Tiger in the Zoo'],
+  oldStatus['The Ball Poem'],
+  oldStatus['Amanda!'],
+  'unset',
+  glimpses,
+  glimpses,
+  oldStatus['Madam Rides the Bus'],
+  oldStatus['The Midnight Visitor'],
+  oldStatus['Footprints without Feet'],
+  oldStatus['A Question of Trust'],
+  'unset'
+ ];
+ Object.keys(p.chapters||{}).forEach(function(key){if(/^English\\|\\d+$/.test(key))delete p.chapters[key]});
+ keep.forEach(function(value,index){if(value&&value!=='unset')p.chapters['English|'+index]=value});
+ p.englishSyllabusVersion=2;
+ queueCloudSave();
+}
+function getProfile(){if(!state.madamjiProfile){state.madamjiProfile={version:1,board:'ASSEB Division-I',classLevel:10,medium:'Assamese',elective:'Computer Science (E)',chapters:{},daily:{},practicals:{},chapterSetupComplete:false};queueCloudSave()}migrateMadamJiEnglishSyllabus(state.madamjiProfile);return state.madamjiProfile}
 function save(){profile.lastUpdated=new Date().toISOString();queueCloudSave()}
 function status(key,index){return profile.chapters[key+'|'+index]||'unset'}
 function progress(){var total=0,complete=0,partial=0,incomplete=0;subjects.forEach(function(s){s.chapters.forEach(function(_,i){total++;var v=status(s.key,i);if(v==='complete')complete++;else if(v==='partial')partial++;else if(v==='incomplete')incomplete++})});return {total:total,complete:complete,partial:partial,incomplete:incomplete,done:complete+partial*.5,pct:total?Math.round((complete+partial*.5)/total*100):0}}
