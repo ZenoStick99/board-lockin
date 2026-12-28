@@ -2746,7 +2746,7 @@ function migrateMadamJiEnglishSyllabus(p){
   oldStatus['A Question of Trust'],
   'unset'
  ];
- Object.keys(p.chapters||{}).forEach(function(key){if(/^English\\|\\d+$/.test(key))delete p.chapters[key]});
+ Object.keys(p.chapters||{}).forEach(function(key){if(/^English\|\d+$/.test(key))delete p.chapters[key]});
  keep.forEach(function(value,index){if(value&&value!=='unset')p.chapters['English|'+index]=value});
  p.englishSyllabusVersion=2;
  queueCloudSave();
