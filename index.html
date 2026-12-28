@@ -144,6 +144,7 @@ main.wrap{min-height:calc(100vh - 110px)}
 #adminStats .card{border-top:3px solid #6d91c8;background:linear-gradient(180deg,#f5f8ff,#fff 72%)}
 #adminStats .card:nth-child(2){border-top-color:#39a392;background:linear-gradient(180deg,#f1faf7,#fff 72%)}
 #adminStats .card:nth-child(3){border-top-color:#d5a34d;background:linear-gradient(180deg,#fff9ed,#fff 72%)}
+.admin-syllabus-overview{margin:18px 0 22px;padding:17px;border:1px solid #e1e8f1;border-radius:14px;background:#f8fafc}.admin-syllabus-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.admin-syllabus-heading h3{margin:0;font-size:16px}.admin-syllabus-heading>span{font-size:11px;color:#718096}.admin-syllabus-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.admin-syllabus-user{min-width:0;padding:12px 13px;border:1px solid #e4eaf1;border-radius:11px;background:#fff}.admin-syllabus-user-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}.admin-syllabus-user-head strong{overflow-wrap:anywhere}.admin-syllabus-user-head b{color:#18776f;font-size:14px}.admin-syllabus-track{height:8px;margin:9px 0 7px;border-radius:20px;overflow:hidden;background:#e8edf3}.admin-syllabus-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3b8e91,#6ab8a4)}.admin-syllabus-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#778397;font-size:10px;line-height:1.4}
 #adminUserSelect{border:1px solid #d9e3ef;border-radius:10px;padding:10px 12px;background:#f8fafc;color:var(--ink);font:inherit}
 #adminMeta{display:inline-block;margin:12px 0;padding:7px 11px;border-radius:8px;background:#f1f5f9;color:#596b80;font-size:12px}
 #adminViewer>.card{border-left:3px solid #8ba4c9}
@@ -1061,6 +1062,7 @@ body.madamji-account #accountActions button{
 <section id="admin" class="page">
 <div class="card"><h2>Admin dashboard</h2><p class="muted">All registered accounts · read-only access</p>
 <div class="grid" id="adminStats"></div>
+<div id="adminSyllabusOverview" class="admin-syllabus-overview"></div>
 <label class="muted">Select student<select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
 
 <div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div>
@@ -1910,6 +1912,38 @@ async function sendStudentFeedback(form,program,statusNode,button){
 }
 let adminProgressRows=[];
 function dailyCompletion(s){let done=0;for(let i=ROADMAP_START_INDEX;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/ROADMAP_SLOT_COUNT*100)}
+function adminSyllabusProgress(row){
+ const username=String(row.username||'').toLowerCase(),saved=row.state||{};
+ if(username==='madamji'){
+  const p=saved.madamjiProfile;
+  if(!p||!p.chapters)return {ready:false,pct:0,done:0,total:0,label:'Setup not completed'};
+  const keys=Object.keys(p.chapters),values=keys.map(k=>p.chapters[k]);
+  const totals={complete:0,partial:0};
+  values.forEach(v=>{if(v==='complete')totals.complete++;else if(v==='partial')totals.partial++});
+  const total=window.getMadamJiAdminSyllabusTotal?window.getMadamJiAdminSyllabusTotal():0;
+  const marked=values.filter(v=>['complete','partial','incomplete'].includes(v)).length;
+  const expected=total||keys.length,done=totals.complete+totals.partial*.5;
+  return {ready:expected>0,pct:expected?Math.round(done/expected*100):0,done:done,total:expected,label:marked<expected?'Baseline in progress':'Chapter check-in progress'};
+ }
+ const stream=saved.stream;
+ if(!stream)return {ready:false,pct:0,done:0,total:0,label:'Stream not selected'};
+ const selected=stream==='PCM'?['Physics','Chemistry','Math']:stream==='PCB'?['Physics','Chemistry','Biology']:[];
+ if(!selected.length)return {ready:false,pct:0,done:0,total:0,label:'Stream not selected'};
+ let total=0,done=0,marked=0;
+ selected.forEach(subject=>(chapterSubjects[subject]||[]).forEach((_,i)=>{
+  total++;const v=saved['chapter|'+subject+'|'+i];
+  if(v==='complete'){done++;marked++}else if(v==='partial'){done+=.5;marked++}else if(v==='incomplete')marked++;
+ }));
+ return {ready:total>0,pct:total?Math.round(done/total*100):0,done,total,label:marked<total?'Chapter check-in in progress':'Chapter check-in progress'};
+}
+function renderAdminSyllabusOverview(users){
+ const host=document.getElementById('adminSyllabusOverview');if(!host)return;
+ host.innerHTML='<div class="admin-syllabus-heading"><h3>Syllabus progress by account</h3><span>'+users.length+' accounts</span></div>'+
+  (users.length?'<div class="admin-syllabus-list">'+users.map(function(row){
+   const p=adminSyllabusProgress(row),pct=p.pct;
+   return '<article class="admin-syllabus-user"><div class="admin-syllabus-user-head"><strong>'+escapeHtml(row.username||'Student')+'</strong><b>'+(p.ready?pct+'%':'—')+'</b></div><div class="admin-syllabus-track"><i style="width:'+pct+'%"></i></div><div class="admin-syllabus-meta"><span>'+(p.ready?(p.done+' / '+p.total+' chapter equivalents'):'No syllabus baseline yet')+'</span><span>'+p.label+'</span></div></article>';
+  }).join('')+'</div>':'<p class="muted">No student accounts yet.</p>');
+}
 async function loadAdminDashboard(){
  const {data,error}=await cloud.rpc('admin_list_all_progress');
  if(error){document.getElementById('adminTab').style.display='none';return}
@@ -1920,6 +1954,7 @@ async function loadAdminDashboard(){
   '<div class="card"><div class="muted">Registered students</div><div class="metric">'+users.length+'</div></div>'+
   '<div class="card"><div class="muted">Students with saved CBSE progress</div><div class="metric">'+withProgress.length+'</div></div>'+
   '<div class="card"><div class="muted">Average CBSE roadmap completion</div><div class="metric">'+(withProgress.length?Math.round(withProgress.reduce((a,u)=>a+dailyCompletion(u.state),0)/withProgress.length):0)+'%</div></div>';
+ renderAdminSyllabusOverview(users);
  const sel=document.getElementById('adminUserSelect');
  sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
  renderAdminSelected();
@@ -2713,6 +2748,7 @@ function renderMadamJiChapterSetup(message){
 }
 window.madamJiNeedsChapterSetup=function(){profile=getProfile();return profile.chapterSetupComplete!==true};
 window.mountMadamJiChapterSetup=function(){profile=getProfile();renderMadamJiChapterSetup()};
+window.getMadamJiAdminSyllabusTotal=function(){return subjects.reduce(function(n,sub){return n+sub.chapters.length},0)};
 window.renderMadamJiAdminProgress=function(saved){
  if(!saved)return '<div class="card"><h3>MadamJi · ASSEB Class X</h3><p class="muted">No Class 10 chapter progress has been saved yet.</p></div>';
  var chapters=saved.chapters||{},full=0,partial=0,incomplete=0,total=0,done=0,html='';
