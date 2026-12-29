@@ -10,7 +10,7 @@ const APP_SHELL_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(APP_SHELL_CACHE);
-    await cache.addAll(APP_SHELL_URLS.map((path) => new Request(path, { cache: "reload" })));
+    await cache.addAll(APP_SHELL_URLS.map((path) => new Request(new URL(path, self.registration.scope).href, { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
