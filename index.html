@@ -934,7 +934,7 @@ body.madamji-account #accountActions button{
 .admin-notification-history p{margin:4px 0;font-size:12px;color:#5d6c80}
 .admin-notification-history small{font-size:10px;color:#8792a1}
 @media(max-width:600px){.notification-panel{top:116px;right:10px}.notification-count{top:-5px;right:-5px}}
-</style></head><body>
+.admin-test-cleanup{margin-top:22px;padding:18px;border:1px solid #eadde7;border-radius:16px;background:#fbf8fc;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.admin-test-cleanup>div{flex:1;min-width:220px}.admin-test-cleanup p{margin:5px 0 0}.admin-test-cleanup button{border:0;border-radius:10px;padding:11px 15px;background:#8c526f;color:white;font-weight:650;cursor:pointer}.admin-test-cleanup button:disabled{opacity:.6;cursor:wait}#deleteTestAccountsStatus{flex-basis:100%}</style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
     <div class="login-brand">
@@ -1139,6 +1139,7 @@ body.madamji-account #accountActions button{
       </div>
       <div id="adminMeta" class="muted"></div>
       <div id="adminViewer" class="readonly-view"><p class="muted">Select an account to view its progress.</p></div>
+      <div class="admin-test-cleanup"><div><strong>Test account cleanup</strong><p class="muted">Permanently remove the six confirmed test accounts and their Auth-linked data.</p></div><button type="button" id="deleteTestAccountsBtn">Delete confirmed test accounts</button><p id="deleteTestAccountsStatus" class="muted" role="status" aria-live="polite"></p></div>
     </section>
   </div>
 
@@ -2160,6 +2161,21 @@ async function loadAdminNotificationHistory(){
   return '<article><strong>'+escapeHtml(x.title)+' · '+target+'</strong><p>'+escapeHtml(x.body)+'</p><small>'+escapeHtml(new Date(x.created_at).toLocaleString())+' · '+x.recipient_count+' inboxes · '+x.push_sent+' push sent · '+x.push_failed+' failed</small></article>';
  }).join(''):'<div class="muted">No notifications sent yet.</div>';
 }
+document.getElementById('deleteTestAccountsBtn')?.addEventListener('click',async function(){
+ const button=this,status=document.getElementById('deleteTestAccountsStatus');
+ const names='finalt, jyotishmeetaa., jyotishmeeta., ques, test, test5';
+ if(!confirm('Permanently delete these six test accounts and all Auth-linked data?\\n\\n'+names+'\\n\\nThis cannot be undone.'))return;
+ button.disabled=true;status.textContent='Deleting confirmed test accounts…';
+ try{
+  const {data,error}=await cloud.functions.invoke('delete-test-accounts',{body:{confirm:true}});
+  if(error||!data||!data.success)throw new Error(data?.error||error?.message||'Deletion failed.');
+  const deleted=(data.results||[]).filter(x=>x.deleted).map(x=>x.username);
+  const failed=(data.results||[]).filter(x=>!x.deleted).map(x=>x.username);
+  status.textContent='Deleted '+deleted.length+' account(s). Not found: '+(data.notFound||[]).join(', ')+(failed.length?'. Failed: '+failed.join(', '):'.');
+  if(deleted.length){await loadAdminDashboard();await loadAdminFeedback()}
+ }catch(error){status.textContent=error.message||'Could not delete the accounts.'}
+ finally{button.disabled=false}
+});
 document.getElementById('adminNotificationForm')?.addEventListener('submit',async function(event){
  event.preventDefault();
  const form=event.currentTarget,status=document.getElementById('adminNotificationStatus'),button=document.getElementById('sendAdminNotificationBtn');
