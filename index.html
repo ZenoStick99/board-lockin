@@ -2249,7 +2249,25 @@ document.querySelectorAll('[data-admin-view]').forEach(function(button){
   if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
  });
 });
-document.getElementById('refreshMadamJiPlannerPreview')?.addEventListener('click',renderAdminMadamJiPlannerPreview);
+document.getElementById('refreshMadamJiPlannerPreview')?.addEventListener('click',refreshMadamJiPlannerPreview);
+async function refreshMadamJiPlannerPreview(){
+ const button=document.getElementById('refreshMadamJiPlannerPreview');
+ const target=document.getElementById('madamJiPlannerPreviewContent');
+ if(!target)return;
+ if(button){button.disabled=true;button.textContent='Refreshing…'}
+ target.innerHTML='<p class="muted">Loading MadamJi’s latest saved chapter progress…</p>';
+ try{
+  const {data,error}=await cloud.rpc('admin_list_all_progress');
+  if(error)throw error;
+  adminProgressRows=data||[];
+  renderAdminMadamJiPlannerPreview();
+ }catch(error){
+  target.innerHTML='<p class="muted" role="alert">Could not refresh the saved progress. Please try again.</p>';
+  console.warn('MadamJi planner preview refresh failed:',error);
+ }finally{
+  if(button){button.disabled=false;button.textContent='Refresh preview'}
+ }
+}
 function renderAdminMadamJiPlannerPreview(){
  const target=document.getElementById('madamJiPlannerPreviewContent');if(!target)return;
  const row=adminProgressRows.find(r=>String(r.username||'').toLowerCase()==='madamji');
