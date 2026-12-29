@@ -2278,7 +2278,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     welcome.append(welcomeLabel,usernameEl);
     const bell=document.createElement('button');
     bell.id='notificationBellBtn';bell.type='button';bell.title='Notifications';bell.setAttribute('aria-label','Open notifications');
-    bell.innerHTML='♧<span class="notification-count" style="display:none">0</span>';
+    bell.innerHTML='🔔<span class="notification-count" style="display:none">0</span>';
     bell.addEventListener('click',async()=>{const panel=document.getElementById('notificationPanel');panel.hidden=!panel.hidden;if(!panel.hidden)await refreshNotificationCenter()});
     const signout=document.createElement('button');
     signout.id='signOutBtn';
