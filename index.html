@@ -2331,7 +2331,8 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     signout.addEventListener('click',async()=>{await removeCurrentPushSubscription();const {error}=await cloud.auth.signOut({scope:'local'});if(error)setAuthStatus('Sign-out issue: '+error.message)});
     accountActions.append(bell,welcome,signout);
     await registerAndSync();
-    await refreshNotificationCenter();
+    // Notification inbox is secondary: load it without holding up the planner.
+    refreshNotificationCenter().catch((error)=>console.warn('Notification inbox could not refresh yet:',error));
     maybePromptPushOptIn();
     const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();
     if(username==='zeno')await loadAdminDashboard();
