@@ -14,9 +14,11 @@ self.addEventListener("push", (event) => {
     payload = { title: "Board Lock-in", body: event.data ? event.data.text() : "You have a new update." };
   }
 
-  const title = String(payload.title || "Board Lock-in").slice(0, 90);
+  const title = String(payload.title || "Z LOCK-IN").slice(0, 90);
   const options = {
     body: String(payload.body || "You have a new update.").slice(0, 500),
+    icon: "./assets/z-lockin-notification.svg",
+    badge: "./assets/z-lockin-notification.svg",
     tag: "board-lockin-" + Date.now(),
     renotify: false,
     data: { url: String(payload.url || "./") }
