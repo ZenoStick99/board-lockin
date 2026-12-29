@@ -3135,6 +3135,10 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 .mj-admin-preview-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .mj-admin-preview-tasks>div{padding:8px 9px;border-radius:8px;background:#f8f5fa;color:#4f4856;font-size:11px;line-height:1.45}
 @media(max-width:680px){.mj-admin-preview-summary{grid-template-columns:1fr 1fr}.mj-admin-preview-day{grid-template-columns:1fr;gap:7px}.mj-admin-preview-tasks{grid-template-columns:1fr}}
+.mj-admin-preview-note{padding:13px 15px;margin:12px 0 16px;border-left:3px solid #9b7ab1;border-radius:9px;background:#f8f4fb;color:#55465e;font-size:12px;line-height:1.55}
+.mj-admin-preview-day{align-items:start}
+.mj-admin-preview-phase{display:block;margin-top:5px;font-size:8px;letter-spacing:.07em;font-weight:800;color:#9478a3}
+.mj-admin-preview-tasks>div:first-child{background:#f4eff8}
 /* Installable app support. The same app and account data remain shared with the website. */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -3283,7 +3287,7 @@ window.renderMadamJiPlannerPreview=function(savedProfile){
  }
  var revisionSubjects=['Math','Science','Social','Math','Science','Assamese','Social','English','Computer','Math'];
  function subjectByKey(key){return subjects.find(function(sub){return sub.key===key})}
- var startDate=new Date(Date.UTC(2026,11,30)),endDate=new Date(Date.UTC(2027,1,19)),days=[],cursor=0,dayNo=0;
+ var startDate=new Date(Date.UTC(2026,11,30)),endDate=new Date(Date.UTC(2027,1,19)),days=[],cursor=0,dayNo=0,revisionDay=0;
  for(var date=new Date(startDate);date<=endDate;date.setUTCDate(date.getUTCDate()+1),dayNo++){
   var tasks=[],phase='';
   if(cursor<ordered.length){
@@ -3295,7 +3299,7 @@ window.renderMadamJiPlannerPreview=function(savedProfile){
    tasks.push(practiceSubject+': written practice — solve textbook exercises and board-style questions; record doubts');
   }else{
    phase='REVISION & TEST PRACTICE';
-   var sub=subjectByKey(revisionSubjects[(dayNo- Math.ceil(ordered.length/2))%revisionSubjects.length]);
+   var sub=subjectByKey(revisionSubjects[revisionDay++%revisionSubjects.length]);
    if(!sub)sub=subjects[0];
    var names=sub.chapters.map(function(name){return name});
    tasks.push(sub.name+': revise key concepts, formulas / dates / definitions and important textbook points');
