@@ -1111,28 +1111,49 @@ body.madamji-account #accountActions button{
 <section id="subjects" class="page"><div class="card"><h2>Subject syllabus tracker</h2><p class="muted"><b>Main roadmap begins 1 January.</b> Use this tracker for subject-wise revision and practice. Your remaining syllabus chapters are listed as a note at the top of Daily plan.</p><div id="subjectlist"></div></div></section>
 <section id="chapters" class="page"><div class="card"><div class="chapter-toolbar"><div><h2>Chapter check-in</h2><p class="muted">Choose one status for every chapter. Your choices save to your account and sync across devices. These statuses determine the syllabus chapters listed in Daily plan and the personalised roadmap beginning 1 January.</p></div><button id="changeStreamBtn" type="button">Change stream</button></div><div class="chapter-legend"><span class="c">Fully complete</span><span class="p">Partially complete</span><span class="i">Incomplete</span></div><div class="chapter-summary" id="chapterSummary"></div><div id="chapterList"></div></div></section>
 <section id="papers" class="page"><div class="card"><h2>Paper scoreboard</h2><p class="muted">The main paper-practice roadmap starts on 1 January. Record each timed paper score and the three most important errors.</p><div id="paperlist"></div></div></section>
-<section id="admin" class="page">
-<div class="card"><h2>Admin dashboard</h2><p class="muted">All registered accounts · read-only access</p>
-<div class="grid" id="adminStats"></div>
-<div id="adminSyllabusOverview" class="admin-syllabus-overview"></div>
-<label class="muted">Select student<select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
+<section id="admin" class="page admin-page">
+  <header class="admin-page-heading">
+    <div><span class="admin-eyebrow">Z LOCK-IN · CONTROL CENTRE</span><h2>Admin dashboard</h2><p class="muted">Account activity, study progress and platform announcements.</p></div>
+    <span class="admin-access-note">READ ONLY · ADMIN</span>
+  </header>
 
-<div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div>
-<div class="card admin-feedback-card"><div class="admin-feedback-head"><div><h2>Student feedback inbox</h2><p class="muted">Private submissions from both study programs · newest first</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div><div id="adminFeedbackStatus" class="muted" role="status" aria-live="polite">Loading feedback…</div><div id="adminFeedbackList"></div></div></div>
+  <section class="admin-section admin-overview-section" aria-label="Platform overview">
+    <div class="admin-section-heading"><div><span class="admin-section-kicker">OVERVIEW</span><h3>Platform snapshot</h3></div></div>
+    <div class="grid admin-stats-grid" id="adminStats"></div>
+    <div id="adminSyllabusOverview" class="admin-syllabus-overview"></div>
+  </section>
 
-<div class="card admin-notification-card">
-  <h2>Send a notification</h2>
-  <p class="muted">Send an announcement to every account or target a study programme. Users receive it in their notification centre; push alerts go to devices where they enabled notifications.</p>
-  <form id="adminNotificationForm" class="admin-notification-form">
-    <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
-    <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
-    <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
-    <label>Open destination (optional)<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
-    <button type="submit" id="sendAdminNotificationBtn">Send notification</button>
-    <span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span>
-  </form>
-  <div class="admin-notification-history" id="adminNotificationHistory"></div>
-</div>
+  <section class="admin-section admin-students-section" aria-label="Student accounts">
+    <div class="admin-section-heading admin-student-heading">
+      <div><span class="admin-section-kicker">STUDENT MANAGEMENT</span><h3>Account progress</h3><p class="muted">Choose an account to inspect its saved study data.</p></div>
+      <label class="admin-select-wrap"><span>Select account</span><select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
+    </div>
+    <div id="adminMeta" class="muted"></div>
+    <div id="adminViewer" class="readonly-view"><p class="muted">Select an account to view its progress.</p></div>
+  </section>
+
+  <section class="admin-section admin-feedback-card" aria-label="Student feedback inbox">
+    <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
+    <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
+    <div id="adminFeedbackList"></div>
+  </section>
+
+  <section class="admin-section admin-notification-card" aria-label="Send platform notification">
+    <div class="admin-section-heading"><div><span class="admin-section-kicker">COMMUNICATION</span><h3>Notifications</h3><p class="muted">Send an announcement to all accounts or one study programme.</p></div></div>
+    <div class="admin-notification-layout">
+      <div class="admin-notification-compose">
+        <h4>Compose announcement</h4>
+        <form id="adminNotificationForm" class="admin-notification-form">
+          <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
+          <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
+          <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
+          <label>Open destination · optional<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
+          <div class="admin-send-row"><button type="submit" id="sendAdminNotificationBtn">Send notification</button><span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span></div>
+        </form>
+      </div>
+      <div class="admin-notification-history-wrap"><div class="admin-history-heading"><h4>Sent history</h4><span>Latest announcements</span></div><div class="admin-notification-history" id="adminNotificationHistory"></div></div>
+    </div>
+  </section>
 </section>
 <section id="guide" class="page"><div class="card"><h2>How your preparation is organised</h2><p><b>25–31 December · Syllabus wrap-up:</b> use the subject-wise note at the top of Daily plan to finish only chapters marked Incomplete. This is not a separate check-in column.</p><p><b>1 January–10 February · Board roadmap:</b> the daily schedule begins on 1 January. Fully complete chapters are revised, partially complete chapters are strengthened alongside revision, and unfinished syllabus is carried forward where necessary.</p><p>All roadmap completion indicators measure the 1 January onward schedule only.</p></div><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
 <section id="feedback" class="page"><div class="feedback-wrap"><div class="feedback-card"><div class="feedback-kicker">YOUR VOICE MATTERS</div><h2>Help us improve Board Lock-in.</h2><p>Share honest feedback about what is working, what feels confusing, or what should change next.</p><form id="mainFeedbackForm" class="feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Tell us what you think…" required></textarea></label><div class="feedback-form-foot"><span>Please do not include passwords or private information.</span><button type="submit">Send feedback</button></div><p class="feedback-status" id="mainFeedbackStatus" role="status" aria-live="polite"></p></form></div></div></section>
@@ -2119,7 +2140,7 @@ async function loadAdminNotificationHistory(){
  host.innerHTML='<div class="muted">Loading notification history…</div>';
  const {data,error}=await cloud.functions.invoke('send-push-notification',{method:'GET'});
  if(error){host.innerHTML='<div class="muted">Could not load notification history.</div>';return}
- const rows=data&&data.history?data.history:[];
+ const rows=(data&&data.history?data.history:[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  host.innerHTML=rows.length?rows.map(function(x){
   const target=x.target==='all'?'Everyone':x.target==='asseb'?'ASSEB Class X':'CBSE Class XII';
   return '<article><strong>'+escapeHtml(x.title)+' · '+target+'</strong><p>'+escapeHtml(x.body)+'</p><small>'+escapeHtml(new Date(x.created_at).toLocaleString())+' · '+x.recipient_count+' inboxes · '+x.push_sent+' push sent · '+x.push_failed+' failed</small></article>';
@@ -2180,6 +2201,7 @@ async function loadAdminDashboard(){
  if(error){document.getElementById('adminTab').style.display='none';return}
  adminProgressRows=data||[];
  document.getElementById('adminTab').style.display='inline-block';
+ adminProgressRows.sort((a,b)=>String(a.username||'').localeCompare(String(b.username||''),undefined,{sensitivity:'base'}));
  const users=adminProgressRows,cbseUsers=users.filter(u=>String(u.username||'').toLowerCase()!=='madamji'),withProgress=cbseUsers.filter(u=>u.state);
  document.getElementById('adminStats').innerHTML=
   '<div class="card"><div class="muted">Registered students</div><div class="metric">'+users.length+'</div></div>'+
@@ -2198,7 +2220,7 @@ async function loadAdminFeedback(){
  status.textContent='Loading feedback…';
  const {data,error}=await cloud.rpc('admin_list_student_feedback');
  if(error){status.textContent='Could not load feedback: '+error.message;list.innerHTML='';return}
- const rows=data||[];
+ const rows=(data||[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  status.textContent=rows.length?rows.length+' submission'+(rows.length===1?'':'s')+' received':'No feedback submissions yet.';
  list.innerHTML=rows.map(function(row){
   const date=row.created_at?new Date(row.created_at).toLocaleString():'Date unavailable';
@@ -2948,6 +2970,76 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 
 /* Admin-only feedback inbox */
 .admin-feedback-card{margin-top:22px}.admin-feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.admin-feedback-head h2{margin:0 0 5px}.admin-feedback-head p{margin:0 0 12px}.admin-feedback-head button{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}.admin-feedback-item{padding:15px 0;border-top:1px solid var(--line)}.admin-feedback-meta{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap}.admin-feedback-meta strong{color:var(--ink)}.admin-feedback-meta span{font-size:11px;color:var(--muted);background:var(--soft, #f3f5f8);padding:4px 8px;border-radius:20px}.admin-feedback-meta time{margin-left:auto;font-size:11px;color:var(--muted)}.admin-feedback-item p{margin:10px 0 0;line-height:1.6;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}@media(max-width:600px){.admin-feedback-meta time{margin-left:0;width:100%}}
+
+/* Admin dashboard layout refinement */
+#admin.admin-page{display:grid;gap:18px;max-width:1180px;margin-inline:auto}
+#admin .admin-page-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:5px 2px 2px}
+#admin .admin-page-heading h2{margin:5px 0 4px;font-size:clamp(23px,3vw,30px);letter-spacing:-.035em}
+#admin .admin-page-heading p{margin:0}
+#admin .admin-eyebrow,#admin .admin-section-kicker{display:block;color:#74839a;font-size:9px;font-weight:800;letter-spacing:.16em}
+#admin .admin-access-note{flex:none;border:1px solid #dce5ef;border-radius:999px;padding:7px 11px;background:#f8fafc;color:#61738b;font-size:9px;font-weight:800;letter-spacing:.1em}
+#admin .admin-section{min-width:0;margin:0;padding:20px;border:1px solid #e3e9f1;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgba(25,45,72,.035)}
+#admin .admin-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+#admin .admin-section-heading h3{margin:4px 0 3px;color:#1b2b43;font-size:18px;letter-spacing:-.02em}
+#admin .admin-section-heading p{margin:0;font-size:12px}
+#admin .admin-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#admin .admin-stats-grid>.card{min-width:0;margin:0;padding:16px;border:1px solid #e7edf4;border-top:3px solid #7895bd;border-radius:12px;box-shadow:none}
+#admin .admin-stats-grid .metric{margin-top:7px;font-size:27px;line-height:1.1;font-weight:800;color:#203653}
+#admin .admin-syllabus-overview{margin:15px 0 0;padding:15px;border:1px solid #e7edf4;border-radius:13px;background:#f8fafc}
+#admin .admin-syllabus-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+#admin .admin-student-heading{align-items:center}
+#admin .admin-select-wrap{display:grid;gap:6px;flex:0 1 310px;color:#64748b;font-size:11px;font-weight:700}
+#admin .admin-select-wrap .device-select{width:100%;max-width:none;margin:0;padding:11px 12px;border:1px solid #dbe4ee;border-radius:10px;background:#f9fbfd;color:#24364f;font:inherit}
+#admin #adminMeta{display:inline-flex;margin:0 0 12px;padding:7px 10px;border-radius:8px;background:#f3f6fa;font-size:11px}
+#admin #adminViewer{display:grid;gap:12px;min-width:0}
+#admin #adminViewer>.card{min-width:0;margin:0;padding:16px;border:1px solid #e7edf4;border-left:3px solid #8ba4c9;border-radius:12px;box-shadow:none}
+#admin #adminViewer>.card h3{margin:0 0 12px;font-size:15px}
+#admin #adminViewer .grid{gap:10px}
+#admin .admin-feedback-head{margin-bottom:12px}
+#admin .admin-feedback-head button{flex:none;border:1px solid #dce5ef;border-radius:9px;padding:9px 12px;background:#f8fafc;color:#344a66;font-size:11px;font-weight:750}
+#admin .admin-status-line{padding:9px 11px;border-radius:8px;background:#f7f9fc;font-size:11px}
+#admin .admin-feedback-item{padding:13px 2px;border-top:1px solid #edf1f5}
+#admin .admin-feedback-meta{display:grid;grid-template-columns:minmax(100px,1fr) auto auto auto;align-items:center;gap:8px 10px}
+#admin .admin-feedback-meta time{margin:0;text-align:right}
+#admin .admin-feedback-item p{margin:9px 0 0;padding:11px 12px;border-radius:9px;background:#f8fafc;font-size:13px}
+#admin .admin-notification-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#admin .admin-notification-compose,#admin .admin-notification-history-wrap{min-width:0;padding:15px;border:1px solid #e8edf3;border-radius:12px;background:#fafbfd}
+#admin .admin-notification-compose h4,#admin .admin-history-heading h4{margin:0 0 12px;color:#273b56;font-size:13px}
+#admin .admin-history-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#admin .admin-history-heading span{color:#8290a2;font-size:10px}
+#admin .admin-notification-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#admin .admin-notification-form label{min-width:0}
+#admin .admin-notification-form label:nth-child(1),#admin .admin-notification-form label:nth-child(3){grid-column:1/-1}
+#admin .admin-notification-form input,#admin .admin-notification-form select,#admin .admin-notification-form textarea{box-sizing:border-box;min-width:0;border-color:#dce4ed;background:#fff}
+#admin .admin-notification-form textarea{min-height:94px;resize:vertical}
+#admin .admin-send-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#admin .admin-notification-form button{justify-self:start;padding:10px 15px;border-radius:9px;background:#263c5a}
+#admin .admin-notification-form button:disabled{opacity:.65;cursor:wait}
+#admin .admin-notification-status{min-height:0}
+#admin .admin-notification-history{max-height:390px;overflow:auto;margin-top:0;padding-right:3px}
+#admin .admin-notification-history article{padding:12px;border-color:#e7edf3;background:#fff}
+#admin .admin-notification-history article strong{line-height:1.45}
+#admin .admin-notification-history article small{display:block;line-height:1.5}
+@media(max-width:850px){#admin .admin-syllabus-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #admin.admin-page{gap:13px}
+ #admin .admin-page-heading{align-items:flex-start}
+ #admin .admin-access-note{font-size:8px;padding:6px 8px}
+ #admin .admin-section{padding:14px;border-radius:14px}
+ #admin .admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin .admin-stats-grid>.card:last-child{grid-column:1/-1}
+ #admin .admin-stats-grid .metric{font-size:23px}
+ #admin .admin-syllabus-list{grid-template-columns:1fr}
+ #admin .admin-student-heading{align-items:stretch;flex-direction:column}
+ #admin .admin-select-wrap{flex-basis:auto;width:100%}
+ #admin .admin-feedback-meta{grid-template-columns:1fr auto;align-items:start}
+ #admin .admin-feedback-meta time{grid-column:1/-1;text-align:left}
+ #admin .admin-notification-layout{grid-template-columns:1fr}
+ #admin .admin-notification-form{grid-template-columns:1fr}
+ #admin .admin-notification-form label,#admin .admin-notification-form label:nth-child(1),#admin .admin-notification-form label:nth-child(3){grid-column:1}
+ #admin .admin-send-row{grid-column:1}
+}
+@media(max-width:380px){#admin .admin-page-heading{display:block}#admin .admin-access-note{display:inline-flex;margin-top:10px}#admin .admin-stats-grid{grid-template-columns:1fr}#admin .admin-stats-grid>.card:last-child{grid-column:auto}}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
