@@ -1123,6 +1123,29 @@ body.madamji-account #accountActions button{
     <button type="button" data-admin-jump="adminNotificationsSection">Notifications</button>
   </nav>
 
+  <section id="adminFeedbackSection" class="admin-section admin-feedback-card" aria-label="Student feedback inbox">
+    <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
+    <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
+    <div id="adminFeedbackList"></div>
+  </section>
+
+  <section id="adminNotificationsSection" class="admin-section admin-notification-card" aria-label="Send platform notification">
+    <div class="admin-section-heading"><div><span class="admin-section-kicker">COMMUNICATION</span><h3>Notifications</h3><p class="muted">Send an announcement to all accounts or one study programme.</p></div></div>
+    <div class="admin-notification-layout">
+      <div class="admin-notification-compose">
+        <h4>Compose announcement</h4>
+        <form id="adminNotificationForm" class="admin-notification-form">
+          <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
+          <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
+          <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
+          <label>Open destination · optional<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
+          <div class="admin-send-row"><button type="submit" id="sendAdminNotificationBtn">Send notification</button><span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span></div>
+        </form>
+      </div>
+      <div class="admin-notification-history-wrap"><div class="admin-history-heading"><h4>Sent history</h4><span>Latest announcements</span></div><div class="admin-notification-history" id="adminNotificationHistory"></div></div>
+    </div>
+  </section>
+
   <section id="adminOverviewSection" class="admin-section admin-overview-section" aria-label="Platform overview">
     <div class="admin-section-heading"><div><span class="admin-section-kicker">OVERVIEW</span><h3>Platform snapshot</h3></div></div>
     <div class="grid admin-stats-grid" id="adminStats"></div>
