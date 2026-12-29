@@ -1994,7 +1994,11 @@ async function refreshNotificationCenter(){
   if('serviceWorker' in navigator && 'PushManager' in window){
    const reg=await navigator.serviceWorker.getRegistration('./');
    const sub=reg?await reg.pushManager.getSubscription():null;
-   subscribed=!!sub;
+   if(sub&&Notification.permission==='granted'){
+    const json=sub.toJSON();
+    const {error:attachError}=await cloud.from('push_subscriptions').upsert({endpoint:sub.endpoint,user_id:cloudUser.id,p256dh:json.keys.p256dh,auth:json.keys.auth,updated_at:new Date().toISOString()},{onConflict:'endpoint'});
+    subscribed=!attachError;
+   }else subscribed=false;
   }
  }catch(_){}
  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
