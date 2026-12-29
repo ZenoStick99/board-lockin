@@ -1121,6 +1121,7 @@ body.madamji-account #accountActions button{
     <button type="button" data-admin-view="accounts">Accounts</button>
     <button type="button" data-admin-view="feedback">Feedback</button>
     <button type="button" data-admin-view="notifications">Notifications</button>
+    <button type="button" data-admin-view="planner">MadamJi plan</button>
   </nav>
 
   <div id="adminOverviewPage" class="admin-view-page">
@@ -1148,6 +1149,13 @@ body.madamji-account #accountActions button{
       <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
       <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
       <div id="adminFeedbackList"></div>
+    </section>
+  </div>
+
+  <div id="adminPlannerPage" class="admin-view-page" hidden>
+    <section class="admin-section admin-planner-preview" aria-label="MadamJi study plan preview">
+      <div class="admin-section-heading"><div><span class="admin-section-kicker">PRIVATE DRAFT</span><h3>MadamJi · Study planner preview</h3><p class="muted">Only visible inside your admin dashboard. MadamJi will continue seeing the review screen until you approve the plan.</p></div><button type="button" id="refreshMadamJiPlannerPreview">Refresh preview</button></div>
+      <div id="madamJiPlannerPreviewContent"><p class="muted">Loading MadamJi’s saved chapter progress…</p></div>
     </section>
   </div>
 
@@ -2230,16 +2238,25 @@ function renderAdminSyllabusOverview(users){
 document.querySelectorAll('[data-admin-view]').forEach(function(button){
  button.addEventListener('click',function(){
   const view=button.dataset.adminView;
-  const pages={overview:'adminOverviewPage',accounts:'adminAccountsPage',feedback:'adminFeedbackPage',notifications:'adminNotificationsPage'};
+  const pages={overview:'adminOverviewPage',accounts:'adminAccountsPage',feedback:'adminFeedbackPage',notifications:'adminNotificationsPage',planner:'adminPlannerPage'};
   Object.keys(pages).forEach(function(key){
    const page=document.getElementById(pages[key]);
    if(page)page.hidden=key!==view;
   });
   document.querySelectorAll('[data-admin-view]').forEach(function(item){item.classList.toggle('active',item===button)});
+  if(view==='planner')renderAdminMadamJiPlannerPreview();
   const panel=document.getElementById('admin');
   if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
  });
 });
+document.getElementById('refreshMadamJiPlannerPreview')?.addEventListener('click',renderAdminMadamJiPlannerPreview);
+function renderAdminMadamJiPlannerPreview(){
+ const target=document.getElementById('madamJiPlannerPreviewContent');if(!target)return;
+ const row=adminProgressRows.find(r=>String(r.username||'').toLowerCase()==='madamji');
+ if(!row||!row.state||!row.state.madamjiProfile){target.innerHTML='<p class="muted">MadamJi’s saved chapter check-in data is not available yet.</p>';return}
+ target.innerHTML=window.renderMadamJiPlannerPreview?window.renderMadamJiPlannerPreview(row.state.madamjiProfile):'<p class="muted">Planner preview is still loading. Refresh this page and try again.</p>';
+}
+
 async function loadAdminDashboard(){
  const {data,error}=await cloud.rpc('admin_list_all_progress');
  if(error){document.getElementById('adminTab').style.display='none';return}
@@ -3221,6 +3238,15 @@ function chapterTracker(){var p=progress(),html='<section class="mj-panel" data-
 function practical(){var done=practicals.filter(function(_,i){return profile.practicals[i]}).length,html='<section class="mj-panel" data-mj-panel="practical"><div class="mj-grid"><div class="mj-card"><div class="mj-muted">COMPUTER SCIENCE THEORY</div><div class="mj-metric">70 marks</div><div class="mj-muted">Written · pass mark 21</div></div><div class="mj-card"><div class="mj-muted">PRACTICAL EXAM</div><div class="mj-metric">30 marks</div><div class="mj-muted">Practical · pass mark 9</div></div></div><div class="mj-card"><h3>Practical preparation</h3><p class="mj-muted" data-mj-practical-count>'+done+'/'+practicals.length+' areas prepared</p>';practicals.forEach(function(t,i){html+='<label class="mj-practical-row"><input type="checkbox" data-mj-practical="'+i+'" '+(profile.practicals[i]?'checked':'')+'><span>'+t+'</span></label>'});html+='</div><div class="mj-card"><h3>Computer Science theory chapters</h3>';subjects.filter(function(s){return s.key==='Computer'})[0].chapters.forEach(function(ch,i){html+='<div class="mj-practical-row"><span class="mj-chip">CH '+(i+1)+'</span><span>'+escapeHtml(ch)+'</span></div>'});html+='<div class="mj-note">ASSEB specifies HTML, C programs, MySQL and viva for practicals. Chapter 9 is not required for HSLC; Chapter 11 may be handled through project work.</div></div></section>';return html}
 function feedbackPanel(){return '<section class="mj-panel'+(activeTab==='feedback'?' active':'')+'" data-mj-panel="feedback"><div class="mj-card mj-feedback-intro"><div class="mj-kicker">YOUR VOICE MATTERS</div><h2>A little note from you can help.</h2><p class="mj-muted">Tell us what feels helpful, what needs fixing, or what you would like to see in this study corner.</p></div><form id="madamjiFeedbackForm" class="mj-card mj-feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Write your feedback here…" required></textarea></label><p class="mj-feedback-note">Please do not include passwords or private information.</p><div class="mj-feedback-actions"><button type="submit">Send feedback</button><span id="madamjiFeedbackStatus" role="status" aria-live="polite"></span></div></form></section>'}
 function render(){var el=root(),previousTabs=el.querySelector('.mj-tabs'),savedTabScroll=previousTabs?previousTabs.scrollLeft:0,savedPageY=window.scrollY||window.pageYOffset||0;el.style.display='block';document.querySelector('main.wrap').style.display='none';document.querySelector('header').style.display='flex';el.innerHTML=tabHeader()+overview()+daily()+resources()+feedbackPanel()+chapterTracker()+practical()+'';var refreshedTabs=el.querySelector('.mj-tabs');if(refreshedTabs)refreshedTabs.scrollLeft=savedTabScroll;window.scrollTo(0,savedPageY);updateMadamJiCountdown();if(!madamjiCountdownTimer)madamjiCountdownTimer=setInterval(updateMadamJiCountdown,1000);el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.addEventListener('click',function(){activeTab=b.dataset.mjTab;el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(tab){tab.classList.toggle('active',tab.dataset.mjTab===activeTab)})})});el.querySelectorAll('[data-mj-subject]').forEach(function(b){b.addEventListener('click',function(){var key=b.dataset.mjSubject,index=b.dataset.mjIndex,row=b.closest('[data-mj-chapter-row]');profile.chapters[key+'|'+index]=b.dataset.status;save();if(row)row.querySelectorAll('[data-status]').forEach(function(button){button.classList.toggle('active',button.dataset.status===b.dataset.status)});var subject=subjects.filter(function(item){return item.key===key})[0],subjectCard=el.querySelector('[data-mj-subject-card="'+key+'"]');if(subject&&subjectCard){var full=0;subject.chapters.forEach(function(_,i){if(status(key,i)==='complete')full++});var count=subjectCard.querySelector('[data-mj-subject-count]');if(count)count.textContent=full+'/'+subject.chapters.length+' full'}var p=progress(),summary=el.querySelector('[data-mj-progress-summary]');if(summary){var pct=summary.querySelector('[data-mj-total-pct]'),bar=summary.querySelector('[data-mj-total-bar]');if(pct)pct.textContent=p.pct+'%';if(bar)bar.style.width=p.pct+'%'}var overviewPanel=el.querySelector('[data-mj-panel="overview"]');if(overviewPanel){var holder=document.createElement('div');holder.innerHTML=overview();var fresh=holder.firstElementChild;if(fresh){fresh.classList.toggle('active',activeTab==='overview');overviewPanel.replaceWith(fresh)}}})});el.querySelectorAll('[data-mj-day]').forEach(function(b){b.addEventListener('change',function(){profile.daily[b.dataset.mjDay]=b.checked;save();render()})});el.querySelectorAll('[data-mj-practical]').forEach(function(b){b.addEventListener('change',function(){profile.practicals[b.dataset.mjPractical]=b.checked;save();var count=Object.keys(profile.practicals).filter(function(k){return profile.practicals[k]===true}).length;var summary=el.querySelector('[data-mj-practical-count]');if(summary)summary.textContent=count+'/'+practicals.length+' areas prepared';var row=b.closest('.mj-practical-row');if(row)row.classList.toggle('done',b.checked)})});var mjFeedbackForm=el.querySelector('#madamjiFeedbackForm');if(mjFeedbackForm)mjFeedbackForm.addEventListener('submit',async function(event){event.preventDefault();var button=mjFeedbackForm.querySelector('button[type=submit]');await sendStudentFeedback(mjFeedbackForm,'ASSEB Class X',el.querySelector('#madamjiFeedbackStatus'),button)});el.querySelectorAll('[data-mj-resource]').forEach(function(card){function openResource(){var key=card.dataset.mjResource,panel=el.querySelector('[data-mj-panel="resources"]');if(!panel)return;var titles={timetable:'Exam timetable',pyq:'Previous Year Questions',sample:'Sample Papers',notes:'Additional Resources'},descriptions={timetable:'Your HSLC 2027 examination schedule.',pyq:'Choose a subject to explore previous-year questions.',sample:'Subject-wise sample papers for HSLC exam practice.',notes:'Revision notes and useful study material by subject.'},subjectsList=subjects.map(function(x){return x.name}),body='';if(key==='timetable'){body='<div class="mj-detail-exam-list">'+exams.map(function(ex,i){return '<div class="mj-exam-row"><span class="mj-exam-index">0'+(i+1)+'</span><time class="mj-exam-date">'+escapeHtml(ex[0])+'</time><strong>'+escapeHtml(ex[1])+'</strong></div>'}).join('')+'</div><div class="mj-timetable-note"><strong>Morning session · 9:00 a.m. – 12:00 noon</strong><br>Schedule shown from the programme provided for this account.</div>'}else{body='<div class="mj-detail-subject-grid">'+subjectsList.map(function(name){return '<article class="mj-detail-subject"><span>'+escapeHtml(name)+'</span><small>Materials being prepared</small></article>'}).join('')+'</div><div class="mj-resource-library-note"><span class="mj-resource-note-mark">i</span><span>Verified Assamese-medium study materials will appear here when the collection is ready.</span></div>'}panel.innerHTML='<div class="mj-resource-detail-page"><div class="mj-resource-detail-top"><button type="button" class="mj-resource-back">← All resources</button><span class="mj-kicker">HSLC 2027 · STUDY LIBRARY</span></div><div class="mj-resource-detail-heading"><span class="mj-resource-icon">'+(key==='timetable'?'▦':key==='pyq'?'PY':key==='sample'?'SP':'✦')+'</span><div><h2>'+titles[key]+'</h2><p>'+descriptions[key]+'</p></div></div>'+body+'</div>';panel.querySelector('.mj-resource-back').addEventListener('click',function(){render()});panel.scrollIntoView({behavior:'smooth',block:'start'})}card.addEventListener('click',openResource);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openResource()}})});el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.mjTab===activeTab)})}
+window.renderMadamJiPlannerPreview=function(savedProfile){
+ var live=profile,source=savedProfile||{};
+ profile=source;
+ var days=allDays(),html='<div class="mj-admin-preview-banner"><span class="mj-review-kicker">ADMIN ONLY · UNPUBLISHED DRAFT</span><strong>Not visible to MadamJi</strong><p>This preview is generated from her latest saved chapter check-ins. Refresh it after changing her tracker.</p></div><div class="mj-admin-preview-summary"><div><span>PLANNED DATES</span><strong>'+days.length+'</strong></div><div><span>FIRST EXAM</span><strong>26 Feb 2027</strong></div><div><span>CHAPTER STATUS</span><strong>'+progress().pct+'% complete</strong></div></div><div class="mj-admin-preview-days">';
+ days.forEach(function(d){html+='<article class="mj-admin-preview-day"><div class="mj-admin-preview-date">'+dateLabel(d.date)+'</div><div class="mj-admin-preview-tasks">'+d.tasks.map(function(t){return '<div>'+escapeHtml(t)+'</div>'}).join('')+'</div></article>'});
+ html+='</div>';
+ profile=live;
+ return html
+};
 window.mountMadamJiDashboard=function(){profile=getProfile();render()};
 window.renderMadamJiDashboard=function(){if(document.getElementById('madamjiDashboard')&&document.getElementById('madamjiDashboard').style.display!=='none')render()};
 })();
@@ -3228,6 +3254,21 @@ window.renderMadamJiDashboard=function(){if(document.getElementById('madamjiDash
 
 
 <script>
+/* Private admin-only MadamJi planner preview */
+.admin-planner-preview{border:1px solid #e5d9ef;border-top:3px solid #80639c;border-radius:16px;background:#fff;padding:clamp(16px,2vw,26px)}
+.mj-admin-preview-banner{padding:16px 18px;border:1px solid #e5d8e8;border-radius:13px;background:linear-gradient(120deg,#f8f0fa,#fff8f8);margin:14px 0}
+.mj-admin-preview-banner strong{display:block;color:#513c62;font-size:16px;margin:5px 0}
+.mj-admin-preview-banner p{margin:0;color:#75677b;font-size:12px}
+.mj-admin-preview-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mj-admin-preview-summary>div{padding:13px;border:1px solid #e9e3ed;border-radius:11px;background:#fcfaff}
+.mj-admin-preview-summary span{display:block;font-size:9px;letter-spacing:.1em;color:#85758f;font-weight:800}
+.mj-admin-preview-summary strong{display:block;margin-top:5px;color:#4f3c60;font-size:17px}
+.mj-admin-preview-days{display:grid;gap:9px}
+.mj-admin-preview-day{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #eee8f0;border-radius:11px;background:#fff}
+.mj-admin-preview-date{font-size:12px;font-weight:800;color:#604a70}
+.mj-admin-preview-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mj-admin-preview-tasks>div{padding:8px 9px;border-radius:8px;background:#f8f5fa;color:#4f4856;font-size:11px;line-height:1.45}
+@media(max-width:680px){.mj-admin-preview-summary{grid-template-columns:1fr 1fr}.mj-admin-preview-day{grid-template-columns:1fr;gap:7px}.mj-admin-preview-tasks{grid-template-columns:1fr}}
 /* Installable app support. The same app and account data remain shared with the website. */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
