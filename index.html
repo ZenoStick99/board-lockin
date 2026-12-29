@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Board Lock-in | Class XII</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Z LOCK-IN | Study Planner</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#142640">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Z LOCK-IN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./assets/z-lockin-notification.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/z-lockin-notification.svg">
 <style>
 :root{--bg:#f3f6fa;--card:#fff;--ink:#17243a;--muted:#68768a;--line:#e4eaf1;--navy:#142640;--teal:#168b91;--pale:#e8f5f4;--gold:#f5ead0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,Segoe UI,Arial}header{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--navy);color:white;padding:22px clamp(16px,3vw,42px)}header small{color:#b9c8d8;letter-spacing:.12em;text-transform:uppercase}h1{font-size:30px;margin:5px 0}header p{margin:0;color:#d4deea}.wrap{width:100%;max-width:1480px;margin:0 auto;padding:clamp(14px,2vw,30px) clamp(14px,2.5vw,36px)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button,.filter button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--ink);cursor:pointer}.tabs button.active,.filter button.active{background:var(--navy);color:white;border-color:var(--navy)}
 /* Keep each workflow tab's original colour; add a restrained left-to-right shine only. */
@@ -3062,4 +3070,15 @@ window.renderMadamJiDashboard=function(){if(document.getElementById('madamjiDash
 })();
 </script>
 
+
+<script>
+/* Installable app support. The same app and account data remain shared with the website. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
+      console.warn('Z LOCK-IN app shell could not be registered:', error);
+    });
+  });
+}
+</script>
 </body></html>
