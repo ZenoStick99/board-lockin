@@ -34,12 +34,21 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(APP_SHELL_CACHE);
-      try {
-        const response = await fetch(request);
+      const cachedPage = (await cache.match("./index.html")) || (await cache.match("./"));
+      const networkPage = fetch(request).then(async (response) => {
         if (response && response.ok) await cache.put("./index.html", response.clone());
         return response;
+      });
+      try {
+        // On repeat visits, don't leave mobile users waiting on a slow connection.
+        // The live page refreshes the cache in the background when the network responds.
+        if (cachedPage) {
+          const timeoutFallback = new Promise((resolve) => setTimeout(() => resolve(cachedPage), 1500));
+          return await Promise.race([networkPage, timeoutFallback]);
+        }
+        return await networkPage;
       } catch (_) {
-        return (await cache.match("./index.html")) || (await cache.match("./"));
+        return cachedPage || Response.error();
       }
     })());
     return;
