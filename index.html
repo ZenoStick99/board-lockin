@@ -3296,7 +3296,7 @@ window.renderMadamJiPlannerPreview=function(savedProfile){
  }
  function subjectByKey(key){return subjects.find(function(sub){return sub.key===key})}
  var revisionSubjects=['Math','Science','Social','Math','Science','Assamese','Social','English','Computer','Math'];
- var startDate=new Date(Date.UTC(2026,11,30)),endDate=new Date(Date.UTC(2027,1,19)),days=[],cursor=0,revisionDay=0;
+ var startDate=new Date(Date.UTC(2027,0,1)),endDate=new Date(Date.UTC(2027,1,19)),days=[],cursor=0,revisionDay=0;
  for(var date=new Date(startDate);date<=endDate;date.setUTCDate(date.getUTCDate()+1)){
   var tasks=[],phase='';
   if(cursor<ordered.length){
