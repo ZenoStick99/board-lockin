@@ -913,7 +913,7 @@ body.madamji-account #accountActions button{
 .notification-item strong{display:block;font-size:12px;margin-bottom:3px}
 .notification-item span{display:block;font-size:12px;line-height:1.45;color:#596a80;overflow-wrap:anywhere}
 .notification-item time{display:block;font-size:10px;color:#8994a3;margin-top:6px}
-.notification-empty{padding:22px 10px;text-align:center;color:#7b8796;font-size:12px}
+.notification-empty{padding:22px 10px;text-align:center;color:#7b8796;font-size:12px}.notification-reader-overlay{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:22px;background:rgba(8,10,20,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}.notification-reader-overlay[hidden]{display:none}.notification-reader-card{width:min(100%,520px);max-height:min(78vh,680px);overflow:auto;padding:28px;border:1px solid #dfd0f5;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f7f1ff 100%);box-shadow:0 28px 90px #0006;color:#202039}.notification-reader-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#8750bf}.notification-reader-card h2{margin:12px 0 6px;font-size:clamp(20px,4vw,27px);line-height:1.25;color:#24153a;overflow-wrap:anywhere}.notification-reader-time{margin:0 0 20px;color:#81768f;font-size:11px}.notification-reader-body{white-space:pre-wrap;overflow-wrap:anywhere;color:#3f3850;font-size:15px;line-height:1.75}.notification-reader-dismiss{margin-top:26px;padding-top:14px;border-top:1px solid #e8def2;color:#8a7c98;font-size:11px;text-align:center}@media(max-width:520px){.notification-reader-overlay{padding:16px}.notification-reader-card{padding:22px 19px;border-radius:18px}}
 .admin-notification-form{display:grid;gap:11px}
 .admin-notification-form label{display:grid;gap:5px;color:#5c6b80;font-size:11px;font-weight:650}
 .admin-notification-form input,.admin-notification-form select,.admin-notification-form textarea{width:100%;border:1px solid #dce4ed;border-radius:9px;padding:10px 11px;background:#fff;color:#17243a;font:inherit}
@@ -2026,11 +2026,39 @@ async function refreshNotificationCenter(){
  }).join('');
  list.querySelectorAll('[data-notification-id]').forEach(function(item){
   item.addEventListener('click',async function(){
-   const id=item.dataset.notificationId,url=item.dataset.notificationUrl||'./';
-   await cloud.from('notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('user_id',cloudUser.id);
-   window.location.href=url;
+   const id=item.dataset.notificationId;
+   const title=item.querySelector('strong')?.textContent||'Notification';
+   const body=item.querySelector('span')?.textContent||'';
+   const created=item.querySelector('time')?.textContent||'';
+   openNotificationReader(title,body,created);
+   if(item.classList.contains('unread')){
+    item.classList.remove('unread');
+    const badge=document.querySelector('#notificationBellBtn .notification-count');
+    const remaining=list.querySelectorAll('.notification-item.unread').length;
+    setNotificationBadge(remaining);
+    const {error:readError}=await cloud.from('notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('user_id',cloudUser.id);
+    if(readError)item.classList.add('unread');
+    if(readError)setNotificationBadge(list.querySelectorAll('.notification-item.unread').length);
+   }
   });
  });
+}
+function openNotificationReader(title,body,created){
+ let overlay=document.getElementById('notificationReaderOverlay');
+ if(!overlay){
+  overlay=document.createElement('div');
+  overlay.id='notificationReaderOverlay';
+  overlay.className='notification-reader-overlay';
+  overlay.innerHTML='<section class="notification-reader-card" role="dialog" aria-modal="true" aria-labelledby="notificationReaderTitle"><div class="notification-reader-kicker">Z LOCK-IN · NOTIFICATION</div><h2 id="notificationReaderTitle"></h2><p class="notification-reader-time"></p><div class="notification-reader-body"></div><div class="notification-reader-dismiss">Tap anywhere outside to close</div></section>';
+  overlay.addEventListener('click',function(){overlay.hidden=true});
+  overlay.querySelector('.notification-reader-card').addEventListener('click',function(event){event.stopPropagation()});
+  document.body.appendChild(overlay);
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&overlay&&!overlay.hidden)overlay.hidden=true});
+ }
+ overlay.querySelector('#notificationReaderTitle').textContent=title;
+ overlay.querySelector('.notification-reader-time').textContent=created;
+ overlay.querySelector('.notification-reader-body').textContent=body;
+ overlay.hidden=false;
 }
 
 function maybePromptPushOptIn(){
