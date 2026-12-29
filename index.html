@@ -1113,76 +1113,61 @@ body.madamji-account #accountActions button{
 <section id="papers" class="page"><div class="card"><h2>Paper scoreboard</h2><p class="muted">The main paper-practice roadmap starts on 1 January. Record each timed paper score and the three most important errors.</p><div id="paperlist"></div></div></section>
 <section id="admin" class="page admin-page">
   <header class="admin-page-heading">
-    <div><span class="admin-eyebrow">Z LOCK-IN · CONTROL CENTRE</span><h2>Admin dashboard</h2><p class="muted">Account activity, study progress and platform announcements.</p></div>
+    <div><span class="admin-eyebrow">Z LOCK-IN · CONTROL CENTRE</span><h2>Admin dashboard</h2><p class="muted">Manage platform activity from one clean workspace.</p></div>
     <span class="admin-access-note">READ ONLY · ADMIN</span>
   </header>
-  <nav class="admin-quick-nav" aria-label="Admin dashboard sections">
-    <button type="button" data-admin-jump="adminOverviewSection" class="active">Overview</button>
-    <button type="button" data-admin-jump="adminStudentsSection">Accounts</button>
-    <button type="button" data-admin-jump="adminFeedbackSection">Feedback</button>
-    <button type="button" data-admin-jump="adminNotificationsSection">Notifications</button>
+  <nav class="admin-quick-nav" aria-label="Admin dashboard pages">
+    <button type="button" data-admin-view="overview" class="active">Overview</button>
+    <button type="button" data-admin-view="accounts">Accounts</button>
+    <button type="button" data-admin-view="feedback">Feedback</button>
+    <button type="button" data-admin-view="notifications">Notifications</button>
   </nav>
 
-  <section id="adminFeedbackSection" class="admin-section admin-feedback-card" aria-label="Student feedback inbox">
-    <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
-    <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
-    <div id="adminFeedbackList"></div>
-  </section>
+  <div id="adminOverviewPage" class="admin-view-page">
+    <section id="adminOverviewSection" class="admin-section admin-overview-section" aria-label="Platform overview">
+      <div class="admin-section-heading"><div><span class="admin-section-kicker">OVERVIEW</span><h3>Platform snapshot</h3></div></div>
+      <div class="grid admin-stats-grid" id="adminStats"></div>
+      <div id="adminSyllabusOverview" class="admin-syllabus-overview"></div>
+    </section>
+  </div>
 
-  <section id="adminNotificationsSection" class="admin-section admin-notification-card" aria-label="Send platform notification">
-    <div class="admin-section-heading"><div><span class="admin-section-kicker">COMMUNICATION</span><h3>Notifications</h3><p class="muted">Send an announcement to all accounts or one study programme.</p></div></div>
-    <div class="admin-notification-layout">
-      <div class="admin-notification-compose">
-        <h4>Compose announcement</h4>
-        <form id="adminNotificationForm" class="admin-notification-form">
-          <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
-          <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
-          <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
-          <label>Open destination · optional<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
-          <div class="admin-send-row"><button type="submit" id="sendAdminNotificationBtn">Send notification</button><span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span></div>
-        </form>
+  <div id="adminAccountsPage" class="admin-view-page" hidden>
+    <section id="adminStudentsSection" class="admin-section admin-students-section" aria-label="Student accounts">
+      <div class="admin-section-heading admin-student-heading">
+        <div><span class="admin-section-kicker">STUDENT MANAGEMENT</span><h3>Account progress</h3><p class="muted">Choose an account to inspect its saved study data.</p></div>
+        <label class="admin-select-wrap"><span>Select account</span><select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
       </div>
-      <div class="admin-notification-history-wrap"><div class="admin-history-heading"><h4>Sent history</h4><span>Latest announcements</span></div><div class="admin-notification-history" id="adminNotificationHistory"></div></div>
-    </div>
-  </section>
+      <div id="adminMeta" class="muted"></div>
+      <div id="adminViewer" class="readonly-view"><p class="muted">Select an account to view its progress.</p></div>
+    </section>
+  </div>
 
-  <section id="adminOverviewSection" class="admin-section admin-overview-section" aria-label="Platform overview">
-    <div class="admin-section-heading"><div><span class="admin-section-kicker">OVERVIEW</span><h3>Platform snapshot</h3></div></div>
-    <div class="grid admin-stats-grid" id="adminStats"></div>
-    <div id="adminSyllabusOverview" class="admin-syllabus-overview"></div>
-  </section>
+  <div id="adminFeedbackPage" class="admin-view-page" hidden>
+    <section id="adminFeedbackSection" class="admin-section admin-feedback-card" aria-label="Student feedback inbox">
+      <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
+      <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
+      <div id="adminFeedbackList"></div>
+    </section>
+  </div>
 
-  <section id="adminStudentsSection" class="admin-section admin-students-section" aria-label="Student accounts">
-    <div class="admin-section-heading admin-student-heading">
-      <div><span class="admin-section-kicker">STUDENT MANAGEMENT</span><h3>Account progress</h3><p class="muted">Choose an account to inspect its saved study data.</p></div>
-      <label class="admin-select-wrap"><span>Select account</span><select id="adminUserSelect" class="device-select"><option value="">Loading accounts…</option></select></label>
-    </div>
-    <div id="adminMeta" class="muted"></div>
-    <div id="adminViewer" class="readonly-view"><p class="muted">Select an account to view its progress.</p></div>
-  </section>
-
-  <section id="adminFeedbackSection" class="admin-section admin-feedback-card" aria-label="Student feedback inbox">
-    <div class="admin-section-heading admin-feedback-head"><div><span class="admin-section-kicker">INBOX</span><h3>Student feedback</h3><p class="muted">Private submissions from both study programmes, newest first.</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div>
-    <div id="adminFeedbackStatus" class="muted admin-status-line" role="status" aria-live="polite">Loading feedback…</div>
-    <div id="adminFeedbackList"></div>
-  </section>
-
-  <section id="adminNotificationsSection" class="admin-section admin-notification-card" aria-label="Send platform notification">
-    <div class="admin-section-heading"><div><span class="admin-section-kicker">COMMUNICATION</span><h3>Notifications</h3><p class="muted">Send an announcement to all accounts or one study programme.</p></div></div>
-    <div class="admin-notification-layout">
-      <div class="admin-notification-compose">
-        <h4>Compose announcement</h4>
-        <form id="adminNotificationForm" class="admin-notification-form">
-          <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
-          <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
-          <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
-          <label>Open destination · optional<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
-          <div class="admin-send-row"><button type="submit" id="sendAdminNotificationBtn">Send notification</button><span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span></div>
-        </form>
+  <div id="adminNotificationsPage" class="admin-view-page" hidden>
+    <section id="adminNotificationsSection" class="admin-section admin-notification-card" aria-label="Send platform notification">
+      <div class="admin-section-heading"><div><span class="admin-section-kicker">COMMUNICATION</span><h3>Notifications</h3><p class="muted">Compose announcements and review delivery history.</p></div></div>
+      <div class="admin-notification-layout">
+        <div class="admin-notification-compose">
+          <h4>Compose announcement</h4>
+          <form id="adminNotificationForm" class="admin-notification-form">
+            <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
+            <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
+            <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
+            <label>Open destination · optional<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
+            <div class="admin-send-row"><button type="submit" id="sendAdminNotificationBtn">Send notification</button><span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span></div>
+          </form>
+        </div>
+        <div class="admin-notification-history-wrap"><div class="admin-history-heading"><h4>Sent history</h4><span>Latest announcements</span></div><div class="admin-notification-history" id="adminNotificationHistory"></div></div>
       </div>
-      <div class="admin-notification-history-wrap"><div class="admin-history-heading"><h4>Sent history</h4><span>Latest announcements</span></div><div class="admin-notification-history" id="adminNotificationHistory"></div></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </section>
 <section id="guide" class="page"><div class="card"><h2>How your preparation is organised</h2><p><b>25–31 December · Syllabus wrap-up:</b> use the subject-wise note at the top of Daily plan to finish only chapters marked Incomplete. This is not a separate check-in column.</p><p><b>1 January–10 February · Board roadmap:</b> the daily schedule begins on 1 January. Fully complete chapters are revised, partially complete chapters are strengthened alongside revision, and unfinished syllabus is carried forward where necessary.</p><p>All roadmap completion indicators measure the 1 January onward schedule only.</p></div><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
 <section id="feedback" class="page"><div class="feedback-wrap"><div class="feedback-card"><div class="feedback-kicker">YOUR VOICE MATTERS</div><h2>Help us improve Board Lock-in.</h2><p>Share honest feedback about what is working, what feels confusing, or what should change next.</p><form id="mainFeedbackForm" class="feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Tell us what you think…" required></textarea></label><div class="feedback-form-foot"><span>Please do not include passwords or private information.</span><button type="submit">Send feedback</button></div><p class="feedback-status" id="mainFeedbackStatus" role="status" aria-live="polite"></p></form></div></div></section>
@@ -2226,12 +2211,17 @@ function renderAdminSyllabusOverview(users){
   }).join('')+'</div>':'<p class="muted">No student accounts yet.</p>');
 }
 
-document.querySelectorAll('[data-admin-jump]').forEach(function(button){
+document.querySelectorAll('[data-admin-view]').forEach(function(button){
  button.addEventListener('click',function(){
-  const target=document.getElementById(button.dataset.adminJump);
-  if(!target)return;
-  target.scrollIntoView({behavior:'smooth',block:'start'});
-  document.querySelectorAll('[data-admin-jump]').forEach(function(item){item.classList.toggle('active',item===button)});
+  const view=button.dataset.adminView;
+  const pages={overview:'adminOverviewPage',accounts:'adminAccountsPage',feedback:'adminFeedbackPage',notifications:'adminNotificationsPage'};
+  Object.keys(pages).forEach(function(key){
+   const page=document.getElementById(pages[key]);
+   if(page)page.hidden=key!==view;
+  });
+  document.querySelectorAll('[data-admin-view]').forEach(function(item){item.classList.toggle('active',item===button)});
+  const panel=document.getElementById('admin');
+  if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
  });
 });
 async function loadAdminDashboard(){
@@ -3087,6 +3077,16 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 #admin .admin-quick-nav button.active{background:#263c5a;color:#fff}
 #admin .admin-section[id]{scroll-margin-top:84px}
 @media(max-width:650px){#admin .admin-quick-nav{top:6px;width:100%;gap:3px;padding:5px}#admin .admin-quick-nav button{flex:1;padding:9px 7px;font-size:10px}#admin .admin-section[id]{scroll-margin-top:72px}}
+
+/* Admin workspace: separate clean pages instead of one long scrolling dashboard */
+#admin .admin-view-page[hidden]{display:none!important}
+#admin .admin-quick-nav{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:6px;margin-bottom:16px;border:1px solid #e2e8f0;border-radius:13px;background:rgba(255,255,255,.96);box-shadow:0 6px 20px rgba(25,45,72,.09);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}
+#admin .admin-quick-nav::-webkit-scrollbar{display:none}
+#admin .admin-quick-nav button{flex:none;border:0;border-radius:9px;padding:10px 16px;background:transparent;color:#66758a;font:inherit;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease}
+#admin .admin-quick-nav button:hover{background:#f2f5fa;color:#263c5a}
+#admin .admin-quick-nav button.active{background:#263c5a;color:#fff}
+#admin .admin-view-page>.admin-section{margin-top:0}
+@media(max-width:650px){#admin .admin-quick-nav{top:6px;width:100%;gap:3px;padding:5px}#admin .admin-quick-nav button{flex:1;padding:10px 7px;font-size:11px}}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
