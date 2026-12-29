@@ -2032,6 +2032,14 @@ async function refreshNotificationCenter(){
   });
  });
 }
+
+function maybePromptPushOptIn(){
+ if(!cloudUser||!('Notification' in window)||Notification.permission==='denied')return;
+ const button=document.getElementById('enablePushNotifications'),panel=document.getElementById('notificationPanel');
+ if(!button||button.style.display==='none'||button.textContent!=='Enable notifications'||!panel)return;
+ try{if(localStorage.getItem('boardLockinPushPromptDismissed:'+cloudUser.id)==='1')return}catch(_){}
+ panel.hidden=false;
+}
 async function enablePushNotifications(){
  const button=document.getElementById('enablePushNotifications'),status=document.getElementById('notificationEnableStatus');
  if(!cloudUser){status.textContent='Please sign in again.';return}
@@ -2063,7 +2071,7 @@ async function enablePushNotifications(){
  finally{button.disabled=false;await refreshNotificationCenter()}
 }
 document.getElementById('enablePushNotifications')?.addEventListener('click',enablePushNotifications);
-document.getElementById('closeNotificationPanel')?.addEventListener('click',()=>{document.getElementById('notificationPanel').hidden=true});
+document.getElementById('closeNotificationPanel')?.addEventListener('click',()=>{document.getElementById('notificationPanel').hidden=true;try{if(cloudUser)localStorage.setItem('boardLockinPushPromptDismissed:'+cloudUser.id,'1')}catch(_){}});
 async function removeCurrentPushSubscription(){
  try{
   const reg=await navigator.serviceWorker.getRegistration('./'),sub=reg?await reg.pushManager.getSubscription():null;
@@ -2288,6 +2296,7 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     accountActions.append(bell,welcome,signout);
     await registerAndSync();
     await refreshNotificationCenter();
+    maybePromptPushOptIn();
     const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();
     if(username==='zeno')await loadAdminDashboard();
     if(cloudReady){if(username==='madamji'){document.getElementById('onboardingScreen').style.display='none';hideAccountLoading();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='none';if(window.madamJiNeedsChapterSetup&&window.madamJiNeedsChapterSetup()){window.mountMadamJiChapterSetup();return;}window.mountMadamJiDashboard();return;}const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
