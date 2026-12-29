@@ -3262,12 +3262,58 @@ function practical(){var done=practicals.filter(function(_,i){return profile.pra
 function feedbackPanel(){return '<section class="mj-panel'+(activeTab==='feedback'?' active':'')+'" data-mj-panel="feedback"><div class="mj-card mj-feedback-intro"><div class="mj-kicker">YOUR VOICE MATTERS</div><h2>A little note from you can help.</h2><p class="mj-muted">Tell us what feels helpful, what needs fixing, or what you would like to see in this study corner.</p></div><form id="madamjiFeedbackForm" class="mj-card mj-feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Write your feedback here…" required></textarea></label><p class="mj-feedback-note">Please do not include passwords or private information.</p><div class="mj-feedback-actions"><button type="submit">Send feedback</button><span id="madamjiFeedbackStatus" role="status" aria-live="polite"></span></div></form></section>'}
 function render(){var el=root(),previousTabs=el.querySelector('.mj-tabs'),savedTabScroll=previousTabs?previousTabs.scrollLeft:0,savedPageY=window.scrollY||window.pageYOffset||0;el.style.display='block';document.querySelector('main.wrap').style.display='none';document.querySelector('header').style.display='flex';el.innerHTML=tabHeader()+overview()+daily()+resources()+feedbackPanel()+chapterTracker()+practical()+'';var refreshedTabs=el.querySelector('.mj-tabs');if(refreshedTabs)refreshedTabs.scrollLeft=savedTabScroll;window.scrollTo(0,savedPageY);updateMadamJiCountdown();if(!madamjiCountdownTimer)madamjiCountdownTimer=setInterval(updateMadamJiCountdown,1000);el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.addEventListener('click',function(){activeTab=b.dataset.mjTab;el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(tab){tab.classList.toggle('active',tab.dataset.mjTab===activeTab)})})});el.querySelectorAll('[data-mj-subject]').forEach(function(b){b.addEventListener('click',function(){var key=b.dataset.mjSubject,index=b.dataset.mjIndex,row=b.closest('[data-mj-chapter-row]');profile.chapters[key+'|'+index]=b.dataset.status;save();if(row)row.querySelectorAll('[data-status]').forEach(function(button){button.classList.toggle('active',button.dataset.status===b.dataset.status)});var subject=subjects.filter(function(item){return item.key===key})[0],subjectCard=el.querySelector('[data-mj-subject-card="'+key+'"]');if(subject&&subjectCard){var full=0;subject.chapters.forEach(function(_,i){if(status(key,i)==='complete')full++});var count=subjectCard.querySelector('[data-mj-subject-count]');if(count)count.textContent=full+'/'+subject.chapters.length+' full'}var p=progress(),summary=el.querySelector('[data-mj-progress-summary]');if(summary){var pct=summary.querySelector('[data-mj-total-pct]'),bar=summary.querySelector('[data-mj-total-bar]');if(pct)pct.textContent=p.pct+'%';if(bar)bar.style.width=p.pct+'%'}var overviewPanel=el.querySelector('[data-mj-panel="overview"]');if(overviewPanel){var holder=document.createElement('div');holder.innerHTML=overview();var fresh=holder.firstElementChild;if(fresh){fresh.classList.toggle('active',activeTab==='overview');overviewPanel.replaceWith(fresh)}}})});el.querySelectorAll('[data-mj-day]').forEach(function(b){b.addEventListener('change',function(){profile.daily[b.dataset.mjDay]=b.checked;save();render()})});el.querySelectorAll('[data-mj-practical]').forEach(function(b){b.addEventListener('change',function(){profile.practicals[b.dataset.mjPractical]=b.checked;save();var count=Object.keys(profile.practicals).filter(function(k){return profile.practicals[k]===true}).length;var summary=el.querySelector('[data-mj-practical-count]');if(summary)summary.textContent=count+'/'+practicals.length+' areas prepared';var row=b.closest('.mj-practical-row');if(row)row.classList.toggle('done',b.checked)})});var mjFeedbackForm=el.querySelector('#madamjiFeedbackForm');if(mjFeedbackForm)mjFeedbackForm.addEventListener('submit',async function(event){event.preventDefault();var button=mjFeedbackForm.querySelector('button[type=submit]');await sendStudentFeedback(mjFeedbackForm,'ASSEB Class X',el.querySelector('#madamjiFeedbackStatus'),button)});el.querySelectorAll('[data-mj-resource]').forEach(function(card){function openResource(){var key=card.dataset.mjResource,panel=el.querySelector('[data-mj-panel="resources"]');if(!panel)return;var titles={timetable:'Exam timetable',pyq:'Previous Year Questions',sample:'Sample Papers',notes:'Additional Resources'},descriptions={timetable:'Your HSLC 2027 examination schedule.',pyq:'Choose a subject to explore previous-year questions.',sample:'Subject-wise sample papers for HSLC exam practice.',notes:'Revision notes and useful study material by subject.'},subjectsList=subjects.map(function(x){return x.name}),body='';if(key==='timetable'){body='<div class="mj-detail-exam-list">'+exams.map(function(ex,i){return '<div class="mj-exam-row"><span class="mj-exam-index">0'+(i+1)+'</span><time class="mj-exam-date">'+escapeHtml(ex[0])+'</time><strong>'+escapeHtml(ex[1])+'</strong></div>'}).join('')+'</div><div class="mj-timetable-note"><strong>Morning session · 9:00 a.m. – 12:00 noon</strong><br>Schedule shown from the programme provided for this account.</div>'}else{body='<div class="mj-detail-subject-grid">'+subjectsList.map(function(name){return '<article class="mj-detail-subject"><span>'+escapeHtml(name)+'</span><small>Materials being prepared</small></article>'}).join('')+'</div><div class="mj-resource-library-note"><span class="mj-resource-note-mark">i</span><span>Verified Assamese-medium study materials will appear here when the collection is ready.</span></div>'}panel.innerHTML='<div class="mj-resource-detail-page"><div class="mj-resource-detail-top"><button type="button" class="mj-resource-back">← All resources</button><span class="mj-kicker">HSLC 2027 · STUDY LIBRARY</span></div><div class="mj-resource-detail-heading"><span class="mj-resource-icon">'+(key==='timetable'?'▦':key==='pyq'?'PY':key==='sample'?'SP':'✦')+'</span><div><h2>'+titles[key]+'</h2><p>'+descriptions[key]+'</p></div></div>'+body+'</div>';panel.querySelector('.mj-resource-back').addEventListener('click',function(){render()});panel.scrollIntoView({behavior:'smooth',block:'start'})}card.addEventListener('click',openResource);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openResource()}})});el.querySelectorAll('[data-mj-panel]').forEach(function(p){p.classList.toggle('active',p.dataset.mjPanel===activeTab)});el.querySelectorAll('[data-mj-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.mjTab===activeTab)})}
 window.renderMadamJiPlannerPreview=function(savedProfile){
- var live=profile,source=savedProfile||{};
- profile=source;
- var days=allDays(),html='<div class="mj-admin-preview-banner"><span class="mj-review-kicker">ADMIN ONLY · UNPUBLISHED DRAFT</span><strong>Not visible to MadamJi</strong><p>This preview is generated from her latest saved chapter check-ins. Refresh it after changing her tracker.</p></div><div class="mj-admin-preview-summary"><div><span>PLANNED DATES</span><strong>'+days.length+'</strong></div><div><span>FIRST EXAM</span><strong>26 Feb 2027</strong></div><div><span>CHAPTER STATUS</span><strong>'+progress().pct+'% complete</strong></div></div><div class="mj-admin-preview-days">';
- days.forEach(function(d){html+='<article class="mj-admin-preview-day"><div class="mj-admin-preview-date">'+dateLabel(d.date)+'</div><div class="mj-admin-preview-tasks">'+d.tasks.map(function(t){return '<div>'+escapeHtml(t)+'</div>'}).join('')+'</div></article>'});
+ var source=savedProfile||{},chapterMap=source.chapters||{},queues={},priorityWheel=['Math','Science','Social','Math','Science','Assamese','Math','Science','Social','English','Math','Computer'],ordered=[],rank={incomplete:0,partial:1,unset:2,complete:3};
+ subjects.forEach(function(sub){
+  queues[sub.key]=sub.chapters.map(function(name,index){return {key:sub.key,subject:sub.name,name:name,index:index,status:chapterMap[sub.key+'|'+index]||'unset'}})
+   .sort(function(a,b){return (rank[a.status]??2)-(rank[b.status]??2)||a.index-b.index});
+ });
+ var remaining=subjects.reduce(function(n,sub){return n+queues[sub.key].length},0),pointers={};
+ subjects.forEach(function(sub){pointers[sub.key]=0});
+ while(ordered.length<remaining){
+  var added=false;
+  priorityWheel.forEach(function(key){
+   var q=queues[key],at=pointers[key]||0;
+   if(q&&at<q.length){ordered.push(q[at]);pointers[key]=at+1;added=true}
+  });
+  if(!added)break;
+ }
+ function chapterTask(item){
+  var action=item.status==='complete'?'Revise':'Complete / strengthen';
+  return item.subject+': '+item.name+' — '+action+' concepts, textbook work and key questions';
+ }
+ var revisionSubjects=['Math','Science','Social','Math','Science','Assamese','Social','English','Computer','Math'];
+ function subjectByKey(key){return subjects.find(function(sub){return sub.key===key})}
+ var startDate=new Date(Date.UTC(2026,11,30)),endDate=new Date(Date.UTC(2027,1,19)),days=[],cursor=0,dayNo=0;
+ for(var date=new Date(startDate);date<=endDate;date.setUTCDate(date.getUTCDate()+1),dayNo++){
+  var tasks=[],phase='';
+  if(cursor<ordered.length){
+   phase='SYLLABUS COVERAGE';
+   var first=ordered[cursor++],second=cursor<ordered.length?ordered[cursor++]:null;
+   tasks.push(chapterTask(first));
+   if(second)tasks.push(chapterTask(second));
+   var practiceSubject=first.subject;
+   tasks.push(practiceSubject+': written practice — solve textbook exercises and board-style questions; record doubts');
+  }else{
+   phase='REVISION & TEST PRACTICE';
+   var sub=subjectByKey(revisionSubjects[(dayNo- Math.ceil(ordered.length/2))%revisionSubjects.length]);
+   if(!sub)sub=subjects[0];
+   var names=sub.chapters.map(function(name){return name});
+   tasks.push(sub.name+': revise key concepts, formulas / dates / definitions and important textbook points');
+   tasks.push(sub.name+': timed chapter-wise question practice or a short mock section');
+   tasks.push('Error review: correct mistakes, update the weak-topic list and do active recall');
+  }
+  days.push({date:new Date(date),phase:phase,tasks:tasks});
+ }
+ var full=0,partial=0,incomplete=0,unset=0;
+ subjects.forEach(function(sub){sub.chapters.forEach(function(_,i){var v=chapterMap[sub.key+'|'+i]||'unset';if(v==='complete')full++;else if(v==='partial')partial++;else if(v==='incomplete')incomplete++;else unset++})});
+ var html='<div class="mj-admin-preview-banner"><span class="mj-review-kicker">ADMIN ONLY · UNPUBLISHED DRAFT</span><strong>Private preview — MadamJi cannot see this plan</strong><p>Built from her latest saved chapter check-ins. Refresh this preview after changing her tracker. Nothing here changes her live Daily Plan.</p></div>'+
+ '<div class="mj-admin-preview-summary"><div><span>PLANNED DATES</span><strong>'+days.length+' · 30 Dec–19 Feb</strong></div><div><span>FIRST EXAM</span><strong>26 Feb 2027</strong></div><div><span>CHAPTERS TO COVER</span><strong>'+ordered.length+' chapters</strong></div><div><span>CHECK-IN STATUS</span><strong>'+full+' full · '+partial+' partial</strong></div><div><span>NEED COMPLETION</span><strong>'+incomplete+' incomplete · '+unset+' unchecked</strong></div><div><span>PLAN STRUCTURE</span><strong>2 chapter blocks + practice</strong></div></div>'+
+ '<div class="mj-admin-preview-note"><strong>Priority:</strong> General Mathematics, General Science and Social Science receive the highest share of early chapter blocks. Other subjects are included throughout, followed by a dedicated revision and test-practice phase from 10–19 February.</div>'+
+ '<div class="mj-admin-preview-days">';
+ days.forEach(function(d,i){
+  html+='<article class="mj-admin-preview-day"><div class="mj-admin-preview-date"><strong>'+dateLabel(d.date)+'</strong><span class="mj-admin-preview-phase">'+d.phase+'</span></div><div class="mj-admin-preview-tasks">'+d.tasks.map(function(t){return '<div>'+escapeHtml(t)+'</div>'}).join('')+'</div></article>';
+ });
  html+='</div>';
- profile=live;
  return html
 };
 window.mountMadamJiDashboard=function(){profile=getProfile();render()};
