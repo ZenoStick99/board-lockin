@@ -3120,6 +3120,29 @@ body.madamji-account header #accountActions .account-username{max-width:150px}
 #admin .admin-quick-nav button.active{background:#263c5a;color:#fff}
 #admin .admin-view-page>.admin-section{margin-top:0}
 @media(max-width:650px){#admin .admin-quick-nav{top:6px;width:100%;gap:3px;padding:5px}#admin .admin-quick-nav button{flex:1;padding:10px 7px;font-size:11px}}
+/* Private admin-only MadamJi planner preview */
+.admin-planner-preview{border:1px solid #e5d9ef;border-top:3px solid #80639c;border-radius:16px;background:#fff;padding:clamp(16px,2vw,26px)}
+.mj-admin-preview-banner{padding:16px 18px;border:1px solid #e5d8e8;border-radius:13px;background:linear-gradient(120deg,#f8f0fa,#fff8f8);margin:14px 0}
+.mj-admin-preview-banner strong{display:block;color:#513c62;font-size:16px;margin:5px 0}
+.mj-admin-preview-banner p{margin:0;color:#75677b;font-size:12px}
+.mj-admin-preview-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mj-admin-preview-summary>div{padding:13px;border:1px solid #e9e3ed;border-radius:11px;background:#fcfaff}
+.mj-admin-preview-summary span{display:block;font-size:9px;letter-spacing:.1em;color:#85758f;font-weight:800}
+.mj-admin-preview-summary strong{display:block;margin-top:5px;color:#4f3c60;font-size:17px}
+.mj-admin-preview-days{display:grid;gap:9px}
+.mj-admin-preview-day{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #eee8f0;border-radius:11px;background:#fff}
+.mj-admin-preview-date{font-size:12px;font-weight:800;color:#604a70}
+.mj-admin-preview-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mj-admin-preview-tasks>div{padding:8px 9px;border-radius:8px;background:#f8f5fa;color:#4f4856;font-size:11px;line-height:1.45}
+@media(max-width:680px){.mj-admin-preview-summary{grid-template-columns:1fr 1fr}.mj-admin-preview-day{grid-template-columns:1fr;gap:7px}.mj-admin-preview-tasks{grid-template-columns:1fr}}
+/* Installable app support. The same app and account data remain shared with the website. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
+      console.warn('Z LOCK-IN app shell could not be registered:', error);
+    });
+  });
+}
 </style>
 <script id="madamji-tracker-v2-js">
 (function(){
@@ -3254,28 +3277,6 @@ window.renderMadamJiDashboard=function(){if(document.getElementById('madamjiDash
 
 
 <script>
-/* Private admin-only MadamJi planner preview */
-.admin-planner-preview{border:1px solid #e5d9ef;border-top:3px solid #80639c;border-radius:16px;background:#fff;padding:clamp(16px,2vw,26px)}
-.mj-admin-preview-banner{padding:16px 18px;border:1px solid #e5d8e8;border-radius:13px;background:linear-gradient(120deg,#f8f0fa,#fff8f8);margin:14px 0}
-.mj-admin-preview-banner strong{display:block;color:#513c62;font-size:16px;margin:5px 0}
-.mj-admin-preview-banner p{margin:0;color:#75677b;font-size:12px}
-.mj-admin-preview-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.mj-admin-preview-summary>div{padding:13px;border:1px solid #e9e3ed;border-radius:11px;background:#fcfaff}
-.mj-admin-preview-summary span{display:block;font-size:9px;letter-spacing:.1em;color:#85758f;font-weight:800}
-.mj-admin-preview-summary strong{display:block;margin-top:5px;color:#4f3c60;font-size:17px}
-.mj-admin-preview-days{display:grid;gap:9px}
-.mj-admin-preview-day{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #eee8f0;border-radius:11px;background:#fff}
-.mj-admin-preview-date{font-size:12px;font-weight:800;color:#604a70}
-.mj-admin-preview-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.mj-admin-preview-tasks>div{padding:8px 9px;border-radius:8px;background:#f8f5fa;color:#4f4856;font-size:11px;line-height:1.45}
-@media(max-width:680px){.mj-admin-preview-summary{grid-template-columns:1fr 1fr}.mj-admin-preview-day{grid-template-columns:1fr;gap:7px}.mj-admin-preview-tasks{grid-template-columns:1fr}}
-/* Installable app support. The same app and account data remain shared with the website. */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
-      console.warn('Z LOCK-IN app shell could not be registered:', error);
-    });
-  });
-}
+
 </script>
 </body></html>
