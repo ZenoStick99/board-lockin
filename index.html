@@ -893,6 +893,39 @@ body.madamji-account #accountActions button{
   pointer-events:none;
  }
 }
+
+/* Global notification centre and push opt-in */
+#notificationBellBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:36px;border:1px solid #ffffff38;background:#ffffff10;color:#fff;border-radius:10px;font-size:17px;cursor:pointer}
+#notificationBellBtn:hover{background:#ffffff20}
+.notification-count{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#e5a14c;color:#17243a;font-size:9px;font-weight:800;display:grid;place-items:center;border:2px solid var(--navy)}
+.notification-panel{position:fixed;z-index:1200;top:86px;right:18px;width:min(390px,calc(100vw - 28px));max-height:min(72vh,620px);overflow:auto;background:#fff;border:1px solid #dfe6ee;border-radius:17px;box-shadow:0 18px 55px #07142635;padding:15px;color:var(--ink)}
+.notification-panel[hidden]{display:none!important}
+.notification-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.notification-panel-head strong{font-size:13px;letter-spacing:.06em}
+.notification-panel-head button{border:0;background:#f0f3f7;color:#536176;border-radius:8px;width:30px;height:30px;font-size:17px;cursor:pointer}
+.notification-enable-card{margin:12px 0;padding:12px;border:1px solid #dce8f5;border-radius:12px;background:#f5f8fc}
+.notification-enable-card p{margin:0 0 9px;color:#5d6c80;font-size:12px;line-height:1.5}
+.notification-enable-card button{border:0;border-radius:8px;padding:9px 12px;background:#142640;color:#fff;font-weight:700;font-size:11px;cursor:pointer}
+.notification-enable-status{display:block;margin-top:7px;font-size:11px;color:#68768a}
+.notification-list{display:grid;gap:8px;margin-top:10px}
+.notification-item{width:100%;text-align:left;border:1px solid #e6ebf1;background:#fff;border-radius:11px;padding:11px 12px;cursor:pointer;color:var(--ink)}
+.notification-item.unread{background:#f3f7fc;border-color:#d4e1f1}
+.notification-item strong{display:block;font-size:12px;margin-bottom:3px}
+.notification-item span{display:block;font-size:12px;line-height:1.45;color:#596a80;overflow-wrap:anywhere}
+.notification-item time{display:block;font-size:10px;color:#8994a3;margin-top:6px}
+.notification-empty{padding:22px 10px;text-align:center;color:#7b8796;font-size:12px}
+.admin-notification-form{display:grid;gap:11px}
+.admin-notification-form label{display:grid;gap:5px;color:#5c6b80;font-size:11px;font-weight:650}
+.admin-notification-form input,.admin-notification-form select,.admin-notification-form textarea{width:100%;border:1px solid #dce4ed;border-radius:9px;padding:10px 11px;background:#fff;color:#17243a;font:inherit}
+.admin-notification-form textarea{min-height:88px}
+.admin-notification-form button{justify-self:start;border:0;border-radius:9px;padding:10px 15px;background:#142640;color:#fff;font-weight:700;cursor:pointer}
+.admin-notification-status{font-size:12px;color:#64748b;min-height:18px}
+.admin-notification-history{display:grid;gap:8px;margin-top:14px}
+.admin-notification-history article{padding:10px 12px;border:1px solid #e5eaf1;border-radius:10px;background:#fafbfd}
+.admin-notification-history strong{display:block;font-size:12px}
+.admin-notification-history p{margin:4px 0;font-size:12px;color:#5d6c80}
+.admin-notification-history small{font-size:10px;color:#8792a1}
+@media(max-width:600px){.notification-panel{top:116px;right:10px}.notification-count{top:-5px;right:-5px}}
 </style></head><body>
 <section id="loginScreen" class="login-screen">
   <div class="login-shell">
@@ -971,6 +1004,17 @@ body.madamji-account #accountActions button{
   </div>
 </div>
 <header><div class="header-copy"><small id="streamHeaderLabel">CBSE • Class XII · 2027</small><h1>Board Lock-in</h1><p>25 December 2026 — 10 February 2027 · 7-day syllabus phase + 41-day board preparation</p></div><div class="header-tools"><div class="board-countdown" aria-live="off"><div class="countdown-label">COUNTDOWN TO YOUR FIRST BOARD EXAM</div><div class="countdown-units"><div><b id="countdownDays">—</b><span>Days</span></div><div><b id="countdownHours">—</b><span>Hours</span></div><div><b id="countdownMinutes">—</b><span>Min</span></div><div><b id="countdownSeconds">—</b><span>Sec</span></div></div><div class="countdown-date">16 February 2027 · 10:30 AM IST</div></div><div id="accountActions"></div></div></header>
+
+<aside id="notificationPanel" class="notification-panel" hidden aria-label="Notification centre">
+  <div class="notification-panel-head"><strong>NOTIFICATION CENTRE</strong><button type="button" id="closeNotificationPanel" aria-label="Close notifications">×</button></div>
+  <div class="notification-enable-card">
+    <p id="notificationEnableCopy">Enable push alerts to receive important study updates on this device, even when Board Lock-in is closed.</p>
+    <button type="button" id="enablePushNotifications">Enable notifications</button>
+    <span class="notification-enable-status" id="notificationEnableStatus" role="status" aria-live="polite"></span>
+  </div>
+  <div class="notification-list" id="notificationList"><div class="notification-empty">Your notifications will appear here.</div></div>
+</aside>
+
 <main class="wrap">
 
 <div id="plannerLockNotice" class="authstatus" style="display:block;margin:12px 0">Sign in or create an account to unlock check-ins and save progress across your devices. Local-only check-ins are disabled.</div>
@@ -1067,6 +1111,20 @@ body.madamji-account #accountActions button{
 
 <div id="adminMeta" class="muted"></div><div id="adminViewer" class="readonly-view"><p class="muted">Admin data will appear here.</p></div>
 <div class="card admin-feedback-card"><div class="admin-feedback-head"><div><h2>Student feedback inbox</h2><p class="muted">Private submissions from both study programs · newest first</p></div><button type="button" id="refreshAdminFeedback">Refresh inbox</button></div><div id="adminFeedbackStatus" class="muted" role="status" aria-live="polite">Loading feedback…</div><div id="adminFeedbackList"></div></div></div>
+
+<div class="card admin-notification-card">
+  <h2>Send a notification</h2>
+  <p class="muted">Send an announcement to every account or target a study programme. Users receive it in their notification centre; push alerts go to devices where they enabled notifications.</p>
+  <form id="adminNotificationForm" class="admin-notification-form">
+    <label>Recipients<select name="target"><option value="all">All registered accounts</option><option value="cbse">CBSE Class XII</option><option value="asseb">ASSEB Class X · MadamJi</option></select></label>
+    <label>Notification title<input name="title" type="text" maxlength="90" placeholder="e.g. Important study update" required></label>
+    <label>Message<textarea name="body" maxlength="500" placeholder="Write your announcement…" required></textarea></label>
+    <label>Open destination (optional)<input name="url" type="text" maxlength="180" value="./" placeholder="./ or ./#daily"></label>
+    <button type="submit" id="sendAdminNotificationBtn">Send notification</button>
+    <span class="admin-notification-status" id="adminNotificationStatus" role="status" aria-live="polite"></span>
+  </form>
+  <div class="admin-notification-history" id="adminNotificationHistory"></div>
+</div>
 </section>
 <section id="guide" class="page"><div class="card"><h2>How your preparation is organised</h2><p><b>25–31 December · Syllabus wrap-up:</b> use the subject-wise note at the top of Daily plan to finish only chapters marked Incomplete. This is not a separate check-in column.</p><p><b>1 January–10 February · Board roadmap:</b> the daily schedule begins on 1 January. Fully complete chapters are revised, partially complete chapters are strengthened alongside revision, and unfinished syllabus is carried forward where necessary.</p><p>All roadmap completion indicators measure the 1 January onward schedule only.</p></div><div class="card"><h2>Daily execution rule</h2><p><b>Learn → Recall → Apply → Correct → Revisit → Track.</b></p><ul><li>Study the concept, then close the book and recall it.</li><li>Apply it through NCERT questions, PYQs and numericals.</li><li>Correct mistakes and add them to an error log.</li><li>Revisit weak points instead of repeatedly rereading strong topics.</li></ul></div><div class="card"><h2>Weekly rhythm</h2><p><b>Saturday:</b> timed test, analysis and error log.</p><p><b>Sunday:</b> recovery, light revision and pending corrections.</p><p><b>Non-negotiables:</b> active recall, written practice, formula / reaction revision, diagrams where relevant, and adequate sleep.</p></div><div class="hint">The schedule is a structured guide, not a reason to rush. If a slot runs over, finish the learning objective and adjust the next slot sensibly.</div></section>
 <section id="feedback" class="page"><div class="feedback-wrap"><div class="feedback-card"><div class="feedback-kicker">YOUR VOICE MATTERS</div><h2>Help us improve Board Lock-in.</h2><p>Share honest feedback about what is working, what feels confusing, or what should change next.</p><form id="mainFeedbackForm" class="feedback-form"><label>Feedback type<select name="feedback-category" required><option value="Suggestion">Suggestion</option><option value="Bug or issue">Bug or issue</option><option value="Study content">Study content</option><option value="Other">Other</option></select></label><label>Your feedback<textarea name="feedback-message" rows="6" minlength="10" maxlength="2000" placeholder="Tell us what you think…" required></textarea></label><div class="feedback-form-foot"><span>Please do not include passwords or private information.</span><button type="submit">Send feedback</button></div><p class="feedback-status" id="mainFeedbackStatus" role="status" aria-live="polite"></p></form></div></div></section>
@@ -1910,6 +1968,131 @@ async function sendStudentFeedback(form,program,statusNode,button){
   if(button){button.disabled=false;button.textContent='Send feedback'}
  }
 }
+
+const PUSH_VAPID_PUBLIC_KEY = "BAjm6HHuJC-pvqtn9YMcVwkAJTOjdvV6GdkTlJ-pi1Ts--o0S_odTdtO3kywYl5UjaRiUzq0-Sr8oiSUJi_Qcvc";
+function pushPublicKeyBytes(value){
+ const pad='='.repeat((4-value.length%4)%4),base=value.replace(/-/g,'+').replace(/_/g,'/')+pad;
+ const raw=atob(base),bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return bytes;
+}
+function setNotificationBadge(count){
+ const badge=document.querySelector('#notificationBellBtn .notification-count');
+ if(!badge)return;
+ badge.textContent=count>99?'99+':String(count);
+ badge.style.display=count?'grid':'none';
+}
+async function refreshNotificationCenter(){
+ if(!cloudUser)return;
+ const list=document.getElementById('notificationList');
+ const copy=document.getElementById('notificationEnableCopy');
+ const button=document.getElementById('enablePushNotifications');
+ const status=document.getElementById('notificationEnableStatus');
+ if(!list||!button||!status)return;
+ let subscribed=false;
+ try{
+  if('serviceWorker' in navigator && 'PushManager' in window){
+   const reg=await navigator.serviceWorker.getRegistration('./');
+   const sub=reg?await reg.pushManager.getSubscription():null;
+   subscribed=!!sub;
+  }
+ }catch(_){}
+ if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
+  copy.textContent='Push notifications are not supported by this browser. You can still read messages here.';
+  button.style.display='none';
+ }else if(Notification.permission==='denied'){
+  copy.textContent='Notifications are blocked in this browser. Change the site permission in your browser settings to enable push alerts.';
+  button.style.display='none';
+ }else if(subscribed){
+  copy.textContent='Push notifications are enabled on this device.';
+  button.textContent='Disable on this device';
+  button.style.display='inline-block';
+ }else{
+  copy.textContent='Enable push alerts to receive important study updates on this device, even when Board Lock-in is closed.';
+  button.textContent='Enable notifications';
+  button.style.display='inline-block';
+ }
+ const {data,error}=await cloud.from('notifications').select('id,title,body,target_url,created_at,read_at').order('created_at',{ascending:false}).limit(30);
+ if(error){list.innerHTML='<div class="notification-empty">Could not load notifications right now.</div>';return}
+ const rows=data||[];
+ setNotificationBadge(rows.filter(x=>!x.read_at).length);
+ if(!rows.length){list.innerHTML='<div class="notification-empty">You’re all caught up. No notifications yet.</div>';return}
+ list.innerHTML=rows.map(function(n){
+  return '<button type="button" class="notification-item '+(!n.read_at?'unread':'')+'" data-notification-id="'+escapeHtml(n.id)+'" data-notification-url="'+escapeHtml(n.target_url||'./')+'"><strong>'+escapeHtml(n.title)+'</strong><span>'+escapeHtml(n.body)+'</span><time>'+escapeHtml(n.created_at?new Date(n.created_at).toLocaleString():'')+'</time></button>';
+ }).join('');
+ list.querySelectorAll('[data-notification-id]').forEach(function(item){
+  item.addEventListener('click',async function(){
+   const id=item.dataset.notificationId,url=item.dataset.notificationUrl||'./';
+   await cloud.from('notifications').update({read_at:new Date().toISOString()}).eq('id',id).eq('user_id',cloudUser.id);
+   window.location.href=url;
+  });
+ });
+}
+async function enablePushNotifications(){
+ const button=document.getElementById('enablePushNotifications'),status=document.getElementById('notificationEnableStatus');
+ if(!cloudUser){status.textContent='Please sign in again.';return}
+ if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){status.textContent='Push notifications are not supported by this browser.';return}
+ const existingReg=await navigator.serviceWorker.getRegistration('./');
+ const existingSub=existingReg?await existingReg.pushManager.getSubscription():null;
+ if(existingSub){
+  button.disabled=true;button.textContent='Disabling…';
+  try{
+   await cloud.from('push_subscriptions').delete().eq('endpoint',existingSub.endpoint).eq('user_id',cloudUser.id);
+   await existingSub.unsubscribe();
+   status.textContent='Push notifications disabled on this device.';
+  }catch(e){status.textContent='Could not disable notifications: '+e.message}
+  button.disabled=false;await refreshNotificationCenter();return;
+ }
+ if(Notification.permission==='denied'){status.textContent='Notifications are blocked. Change this site’s permission in browser settings.';return}
+ button.disabled=true;button.textContent='Enabling…';status.textContent='Waiting for browser permission…';
+ try{
+  const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+  if(permission!=='granted'){status.textContent=permission==='denied'?'Permission was blocked. You can change it in browser settings.':'Permission was not granted.';return}
+  const registration=await navigator.serviceWorker.register('./sw.js');
+  await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription()||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushPublicKeyBytes(PUSH_VAPID_PUBLIC_KEY)});
+  const json=subscription.toJSON();
+  const {error}=await cloud.from('push_subscriptions').upsert({endpoint:subscription.endpoint,user_id:cloudUser.id,p256dh:json.keys.p256dh,auth:json.keys.auth,updated_at:new Date().toISOString()},{onConflict:'endpoint'});
+  if(error)throw error;
+  status.textContent='Notifications enabled on this device.';
+ }catch(e){status.textContent='Could not enable notifications: '+(e&&e.message?e.message:'Please try again.')}
+ finally{button.disabled=false;await refreshNotificationCenter()}
+}
+document.getElementById('enablePushNotifications')?.addEventListener('click',enablePushNotifications);
+document.getElementById('closeNotificationPanel')?.addEventListener('click',()=>{document.getElementById('notificationPanel').hidden=true});
+async function removeCurrentPushSubscription(){
+ try{
+  const reg=await navigator.serviceWorker.getRegistration('./'),sub=reg?await reg.pushManager.getSubscription():null;
+  if(sub&&cloudUser)await cloud.from('push_subscriptions').delete().eq('endpoint',sub.endpoint).eq('user_id',cloudUser.id);
+ }catch(_){}
+}
+async function loadAdminNotificationHistory(){
+ const host=document.getElementById('adminNotificationHistory');if(!host)return;
+ host.innerHTML='<div class="muted">Loading notification history…</div>';
+ const {data,error}=await cloud.functions.invoke('send-push-notification',{method:'GET'});
+ if(error){host.innerHTML='<div class="muted">Could not load notification history.</div>';return}
+ const rows=data&&data.history?data.history:[];
+ host.innerHTML=rows.length?rows.map(function(x){
+  const target=x.target==='all'?'Everyone':x.target==='asseb'?'ASSEB Class X':'CBSE Class XII';
+  return '<article><strong>'+escapeHtml(x.title)+' · '+target+'</strong><p>'+escapeHtml(x.body)+'</p><small>'+escapeHtml(new Date(x.created_at).toLocaleString())+' · '+x.recipient_count+' inboxes · '+x.push_sent+' push sent · '+x.push_failed+' failed</small></article>';
+ }).join(''):'<div class="muted">No notifications sent yet.</div>';
+}
+document.getElementById('adminNotificationForm')?.addEventListener('submit',async function(event){
+ event.preventDefault();
+ const form=event.currentTarget,status=document.getElementById('adminNotificationStatus'),button=document.getElementById('sendAdminNotificationBtn');
+ const title=form.elements.title.value.trim(),body=form.elements.body.value.trim(),target=form.elements.target.value,url=form.elements.url.value.trim()||'./';
+ if(!title||!body){status.textContent='Add a title and message first.';return}
+ button.disabled=true;button.textContent='Sending…';status.textContent='Sending to registered accounts…';
+ try{
+  const {data,error}=await cloud.functions.invoke('send-push-notification',{body:{title,body,target,url}});
+  if(error)throw error;
+  status.textContent='Sent to '+data.recipientCount+' accounts · '+data.pushSent+' push deliveries completed.';
+  form.elements.title.value='';form.elements.body.value='';
+  await loadAdminNotificationHistory();
+ }catch(e){status.textContent='Could not send notification: '+(e&&e.message?e.message:'Please try again.')}
+ finally{button.disabled=false;button.textContent='Send notification'}
+});
+
 let adminProgressRows=[];
 function dailyCompletion(s){let done=0;for(let i=ROADMAP_START_INDEX;i<48;i++)for(let j=0;j<3;j++)if(s&&s['d'+i+'s'+j])done++;return Math.round(done/ROADMAP_SLOT_COUNT*100)}
 function adminSyllabusProgress(row){
@@ -1959,6 +2142,7 @@ async function loadAdminDashboard(){
  sel.innerHTML=users.map(u=>'<option value="'+u.user_id+'">'+escapeHtml(u.username)+'</option>').join('')||'<option value="">No accounts yet</option>';
  renderAdminSelected();
  await loadAdminFeedback();
+ await loadAdminNotificationHistory();
 }
 async function loadAdminFeedback(){
  const status=document.getElementById('adminFeedbackStatus'),list=document.getElementById('adminFeedbackList');
@@ -2088,13 +2272,18 @@ cloud.auth.onAuthStateChange((_event,session)=>{
     usernameEl.className='account-username';
     usernameEl.textContent=cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'Student';
     welcome.append(welcomeLabel,usernameEl);
+    const bell=document.createElement('button');
+    bell.id='notificationBellBtn';bell.type='button';bell.title='Notifications';bell.setAttribute('aria-label','Open notifications');
+    bell.innerHTML='♧<span class="notification-count" style="display:none">0</span>';
+    bell.addEventListener('click',async()=>{const panel=document.getElementById('notificationPanel');panel.hidden=!panel.hidden;if(!panel.hidden)await refreshNotificationCenter()});
     const signout=document.createElement('button');
     signout.id='signOutBtn';
     signout.type='button';
     signout.textContent='Sign out';
-    signout.addEventListener('click',async()=>{const {error}=await cloud.auth.signOut({scope:'local'});if(error)setAuthStatus('Sign-out issue: '+error.message)});
-    accountActions.append(welcome,signout);
+    signout.addEventListener('click',async()=>{await removeCurrentPushSubscription();const {error}=await cloud.auth.signOut({scope:'local'});if(error)setAuthStatus('Sign-out issue: '+error.message)});
+    accountActions.append(bell,welcome,signout);
     await registerAndSync();
+    await refreshNotificationCenter();
     const username=(cloudUser.user_metadata?.username||cloudUser.email?.split('@')[0]||'').toLowerCase();
     if(username==='zeno')await loadAdminDashboard();
     if(cloudReady){if(username==='madamji'){document.getElementById('onboardingScreen').style.display='none';hideAccountLoading();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='none';if(window.madamJiNeedsChapterSetup&&window.madamJiNeedsChapterSetup()){window.mountMadamJiChapterSetup();return;}window.mountMadamJiDashboard();return;}const setupExempt=username==='zeno';if(!isChapterSetupComplete()&&!setupExempt){hideAccountLoading();showOnboarding()}else{document.getElementById('onboardingScreen').style.display='none';document.getElementById('streamHeaderLabel').textContent='CBSE • Class XII '+(state.stream||'PCM')+' + English • 2027';applyAccountAppearance(username);renderSubjects();renderChapterTracker();renderDays();document.querySelector('header').style.display='flex';document.querySelector('main.wrap').style.display='block';hideAccountLoading();}}else{hideAccountLoading();document.getElementById('loginScreen').style.display='grid';}
