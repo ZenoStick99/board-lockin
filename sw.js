@@ -1,5 +1,5 @@
 
-const APP_SHELL_CACHE = "z-lockin-shell-v2";
+const APP_SHELL_CACHE = "z-lockin-shell-v3";
 const APP_SHELL_URLS = [
   "./",
   "./index.html",
