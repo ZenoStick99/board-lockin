@@ -823,7 +823,7 @@ body.madamji-account #accountActions button{
 
 
 /* Overview countdown: same four-unit hierarchy as Board Lock-in header */
-#madamjiDashboard .mj-overview-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 2px 20px}
+#madamjiDashboard .mj-roadmap-lock-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:15px 17px;border:1px solid #cfe7dc;border-radius:14px;background:linear-gradient(110deg,#eef8f2,#f8fbf8);color:#245b43}.mj-roadmap-lock-card>div{display:flex;flex-direction:column;gap:3px}.mj-roadmap-lock-card .mj-stat-label{font-size:9px;letter-spacing:.1em;font-weight:800;color:#648575}.mj-roadmap-lock-card strong{font-size:17px;letter-spacing:.035em}.mj-roadmap-lock-card p{margin:0;color:#527361;font-size:12px}.mj-roadmap-lock-mark{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#d8eee1;color:#26764f;font-weight:900}.mj-roadmap-lock-card.is-pending{border-color:#e8dfc7;background:#fbf8ef;color:#79612d}.mj-roadmap-lock-card.is-pending p{color:#87754b}.mj-roadmap-lock-card.is-pending .mj-roadmap-lock-mark{background:#f3ead0;color:#8c6b2a}@media(max-width:560px){.mj-roadmap-lock-card{align-items:flex-start;padding:13px;gap:10px}.mj-roadmap-lock-card p{font-size:11px;max-width:250px}}.mj-overview-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 2px 20px}
 #madamjiDashboard .mj-overview-welcome h2{font-size:clamp(23px,3vw,30px);margin:5px 0;color:#56334f;letter-spacing:-.025em}
 #madamjiDashboard .mj-overview-welcome p{margin:0;color:#817483}
 #madamjiDashboard .mj-overview-today{display:block;font-size:10px;color:#927f91;margin-top:9px}
@@ -3262,6 +3262,7 @@ function updateMadamJiCountdown(){
  ['days','hours','minutes','seconds'].forEach(function(k,i){var node=document.querySelector('#madamjiDashboard [data-countdown="'+k+'"]');if(node)node.textContent=String(vals[i]).padStart(2,'0')});
 }
 function overview(){
+ var feb=profile.febRoadmap||{},febLocked=feb.status==='locked';
  var p=progress(),days=allDays(),today=todayKey(),todayDone=0,todayTotal=0;
  days.forEach(function(d){d.tasks.forEach(function(_,i){if(d.key===today){todayTotal++;if(profile.daily[d.key+'|'+i])todayDone++}})});
  var stats=subjects.map(function(sub){var value=0,full=0,partial=0;sub.chapters.forEach(function(_,i){var v=status(sub.key,i);if(v==='complete'){value++;full++}else if(v==='partial'){value+=.5;partial++}});return {subject:sub,value:value,full:full,partial:partial,pct:Math.round(value/sub.chapters.length*100)}});
@@ -3273,6 +3274,7 @@ function overview(){
  '<div class="mj-overview-stat"><span class="mj-stat-label">FULLY COMPLETED</span><strong>'+p.complete+'<small> chapters</small></strong><span class="mj-stat-foot">'+p.partial+' partially completed</span></div>'+
  '<div class="mj-overview-stat"><span class="mj-stat-label">STILL TO COMPLETE</span><strong>'+(p.total-p.done)+'<small> equivalents</small></strong><span class="mj-stat-foot">'+p.incomplete+' marked incomplete</span></div>'+
  '<div class="mj-overview-stat"><span class="mj-stat-label">TODAY’S TASKS</span><strong>'+todayDone+'<small>/'+todayTotal+'</small></strong><span class="mj-stat-foot">'+(todayTotal&&todayDone===todayTotal?'All tasks checked off':(todayTotal-todayDone)+' tasks left for today')+'</span></div></div>'+
+ '<div class="mj-roadmap-lock-card '+(febLocked?'is-locked':'is-pending')+'"><div><span class="mj-stat-label">FEBRUARY ROADMAP</span><strong>'+(febLocked?'LOCKED':'STATUS NOT AVAILABLE')+'</strong></div><p>'+(febLocked?'Exam preparation only · No new chapter learning · 1 February–17 March 2027.':'The February roadmap status has not loaded. Refresh after signing in to sync the saved roadmap.')+'</p><span class="mj-roadmap-lock-mark">'+(febLocked?'✓':'…')+'</span></div>'+
  '<div class="mj-overview-section mj-overview-subjects"><div class="mj-section-heading"><h3>Subject progress</h3></div>';
  stats.forEach(function(x){html+='<div class="mj-overview-subject"><div class="mj-overview-subject-top"><strong>'+escapeHtml(x.subject.name)+'</strong><span>'+x.pct+'%</span></div><div class="mj-bar"><i style="width:'+x.pct+'%"></i></div><div class="mj-overview-subject-meta">'+x.full+' full · '+x.partial+' partial · '+(x.subject.chapters.length-x.full-x.partial)+' remaining</div></div>'});
  html+='</div></section>';return html
