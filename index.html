@@ -1273,7 +1273,9 @@ function buildSchedule(){
   for(let slot=0;slot<3;slot++){
    const planKey='plan|'+keys[slot];
    if(dateState==='past'||dateState==='today'){
-    if(!state[planKey])state[planKey]=generated[slot];
+    const savedTask=state[planKey];
+    const wrongStreamTask=dateState==='today'&&savedTask&&(state.stream==='PCB'?/^Math\\s*:/.test(savedTask):/^Biology\\s*:/.test(savedTask));
+    if(!savedTask||wrongStreamTask)state[planKey]=generated[slot];
     row[slot+1]=state[planKey];
    }else{
     state[planKey]=generated[slot];
